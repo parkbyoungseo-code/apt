@@ -1,0 +1,13 @@
+{
+  "name": "apt",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    {
+      "pattern": "apt.bscosmos.com",
+      "custom_domain": true
+    }
+  ]
+}

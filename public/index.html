@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>서울·경기 40평대 저평가 레이더 · APT Radar</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #121b2f;
+    --surface-2: #17223a;
+    --line: rgba(148, 163, 184, 0.16);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --gold: #eab308;
+    --deal: #34d399;
+    --warn: #fb7185;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap {
+    max-width: 1180px; margin: 0 auto;
+    padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    align-items: flex-end; justify-content: space-between;
+    padding-bottom: 16px; border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  header h1 {
+    margin: 0; font-size: 21px; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .badge {
+    font-size: 11px; font-weight: 700;
+    padding: 3px 8px; border-radius: 999px;
+    background: rgba(52, 211, 153, 0.14); color: var(--deal);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .meta-line { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+  }
+  .chip {
+    padding: 5px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+    background: var(--surface); border: 1px solid var(--line); color: #cbd5e1;
+  }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px; margin-bottom: 16px;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 14px;
+  }
+  .kpi .lbl { font-size: 12px; color: var(--muted); }
+  .kpi .val { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi .sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin-bottom: 14px;
+  }
+  .controls button {
+    min-height: 40px; padding: 0 13px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface);
+    color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .controls button.active {
+    background: var(--accent); color: #0b1120; border-color: var(--accent);
+  }
+  .controls select {
+    min-height: 40px; padding: 0 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    font-size: 13px; margin-left: auto;
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .card.top-deal { border-color: rgba(52, 211, 153, 0.45); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-title { margin: 0; font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .card-loc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .deal-badge {
+    flex: 0 0 auto; padding: 4px 9px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700;
+    background: rgba(52, 211, 153, 0.16); color: var(--deal);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+  }
+  .deal-badge.gold {
+    background: rgba(234, 179, 8, 0.16); color: var(--gold);
+    border-color: rgba(234, 179, 8, 0.4);
+  }
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    background: var(--surface-2); border-radius: 10px; padding: 10px;
+    text-align: center;
+  }
+  .stats .s-lbl { font-size: 11px; color: var(--muted); }
+  .stats .s-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
+  .up-deal { color: var(--deal); }
+  .info-line { font-size: 12.5px; color: #cbd5e1; }
+  details {
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 12px;
+  }
+  summary { cursor: pointer; font-size: 13px; font-weight: 600; color: #e2e8f0; min-height: 28px; display: flex; align-items: center; }
+  details ul { margin: 8px 0 4px; padding-left: 16px; font-size: 12.5px; color: #cbd5e1; }
+  details li { margin-bottom: 4px; }
+  .section-box {
+    margin-top: 22px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 16px;
+  }
+  .section-box h2 { margin: 0 0 10px; font-size: 15.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--muted); font-weight: 600; }
+  .miss { color: var(--warn); font-weight: 600; }
+  footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🏠 서울·경기 40평대 저평가 레이더 <span class="badge" id="date-badge">2026-12-24</span></h1>
+      <div class="meta-line" id="meta-line">데이터 불러오는 중...</div>
+    </div>
+    <button id="refresh-btn" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;">↻ 새로고침</button>
+  </header>
+
+  <div class="filter-bar">
+    <span class="chip">매매</span>
+    <span class="chip">4~5억대</span>
+    <span class="chip">40평대 (132~165㎡)</span>
+    <span class="chip">방4 · 욕2</span>
+    <span class="chip">1,000세대+</span>
+    <span class="chip">준공 15년 이하 (2011년~)</span>
+  </div>
+
+  <div class="kpis" id="kpi-row"></div>
+
+  <div class="controls">
+    <div id="district-btns" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+    <select id="sort-select" aria-label="정렬">
+      <option value="discount">3년 최고 대비 할인율 큰 순</option>
+      <option value="price">최저 호가 낮은 순</option>
+      <option value="age">신축(준공 최근) 순</option>
+      <option value="hh">세대수 큰 순</option>
+      <option value="listings">매물 많은 순</option>
+    </select>
+  </div>
+
+  <div class="grid" id="complex-grid"></div>
+
+  <div class="section-box">
+    <h2>❌ 기존 동탄·오산 후보 재검증 결과 (새 기준 미충족)</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>단지</th><th>세대수</th><th>사용승인</th><th>판정</th></tr></thead>
+        <tbody id="ref-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <h2>🗺️ 서울·경기 스캔 현황 &amp; 유의사항</h2>
+    <ul id="caveat-list" style="margin:6px 0 0;padding-left:18px;font-size:13px;color:#cbd5e1;"></ul>
+    <div id="sweep-note" style="margin-top:10px;font-size:12.5px;color:var(--muted);"></div>
+  </div>
+
+  <footer>
+    출처: 네이버페이 부동산(`fin.land.naver.com`) 직접 조회 · 실매물 가격은 호가 기준이며, 전화 확인·실제 계약 조건은 별도 확인 필요 · 정적 JSON(`public/data.json`) 기반 자동 배포
+  </footer>
+</div>
+
+<script id="seed" type="application/json">{
+  "generated_at": "2026-12-24",
+  "source": "네이버페이 부동산 (fin.land.naver.com) 지도 필터 + 지역 매물 목록 + 단지 상세 페이지 (2026-12-24 직접 확인)",
+  "query_filters": {
+    "trade_types": "매매 (A1)",
+    "real_estate_types": "아파트, 재건축, 아파트 분양권 (A01-A04-B01)",
+    "deal_price": "4억 ~ 5억 9,999만원 (400000000-599990000)",
+    "space": "공급면적 132 ~ 165㎡ (40평대, space=132-165)",
+    "room_count": "방 4개 이상 (RCF04)",
+    "bath_room_count": "욕실 2개 (RCF02)",
+    "household_number": "1,000세대 이상 (householdNumber=1000-Infinity)",
+    "approval_elapsed_year": "사용승인 15년 이하 (approvalElapsedYear=0-15, 2011년 이후)",
+    "url_example": "https://fin.land.naver.com/map?tradeTypes=A1&realEstateTypes=A01-A04-B01&dealPrice=400000000-599990000&space=132-165&roomCount=RCF04&bathRoomCount=RCF02&householdNumber=1000-Infinity&approvalElapsedYear=0-15"
+  },
+  "summary": {
+    "districts_with_matches": 5,
+    "complexes_with_matches": 10,
+    "listings_total": 174,
+    "by_district": [
+      {"district": "경기도 평택시", "listings": 38, "complexes": 2},
+      {"district": "경기도 김포시", "listings": 93, "complexes": 2},
+      {"district": "경기도 파주시", "listings": 22, "complexes": 3},
+      {"district": "경기도 양주시", "listings": 16, "complexes": 1},
+      {"district": "경기도 용인시 처인구", "listings": 5, "complexes": 2}
+    ]
+  },
+  "complexes": [
+    {
+      "name": "평택효성해링턴플레이스2단지",
+      "complex_id": 114272,
+      "link": "https://fin.land.naver.com/complexes/114272",
+      "region": "경기도 평택시 소사동",
+      "address": "경기도 평택시 소사3로 22 (소사동)",
+      "households": 2530,
+      "approval_date": "2019.6.25 (8년차)",
+      "buildings": 28,
+      "floors": "10~30층",
+      "parking": "3,054대 (세대당 1.2대)",
+      "far_bcr": "용적률 193% / 건폐율 13%",
+      "heating": "지역난방/열병합",
+      "builder": "효성중업(주)",
+      "total_listings": {"매매": 233, "전세": 12, "월세": 7},
+      "matched_listings": 28,
+      "matched_price_range": "4억 4,000 ~ 5억 5,000",
+      "matched_types": [
+        {"type": "138.76A㎡ (전용 103.98A)", "rooms_baths": "4/2", "households_of_type": 77, "listings_in_type": 14},
+        {"type": "139.82B㎡ (전용 103.74B)", "rooms_baths": "4/2", "households_of_type": 77, "listings_in_type": 17}
+      ],
+      "recent_transactions": {
+        "138.76A": ["2026.8.8 4억 7,000 (최근)", "2026.6.2 211동 25층 4억 5,000 (3년 최저)", "2026.3.16 226동 12층 4억 7,000", "3년 최고 5억 2,000 (24.5)"],
+        "139.82B": ["2026.11.27 6층 4억 7,000 (최근)", "2026.10.26 211동 20층 4억 6,000", "2026.9.12 226동 11층 4억 4,700 (3년 최저)", "3년 최고 5억 1,300 (24.8)"]
+      },
+      "market_price_kr": "2026.12 한국부동산원: 138.76A·139.82B 모두 최고 5억 3,000 / 최저 4억 5,000 / 일반평균 4억 9,000, 전세가율 68~69%",
+      "representative_listings": [
+        "211동 138A㎡(전용103.98A) 21/30층 남동향, 매매 4억 6,000, 집주인확인매물 2026.12.18, 중개사 9곳",
+        "211동 138A㎡ 29/30층 남동향, 매매 4억 5,500, 2026.12.18, 2곳",
+        "221동 138A㎡ 저/30층 남동향, 매매 4억 4,000, 2026.12.08",
+        "211동 139B㎡ 저/30층 남동향, 매매 4억 6,000, 2026.12.21, 2곳",
+        "226동 139B㎡ 4/19층 남동향, 매매 4억 7,000, 2026.12.22, 6곳",
+        "221동 139B㎡ 28/30층 남동향, 매매 4억 8,000, 2026.12.21, 5곳",
+        "221동 139B㎡ 고/30층 남동향, 매매 5억 5,000, 2026.12.04 (최고가)"
+      ],
+      "notes": "평택시 매물 38건 중 28건. 전 매물 남동향·30층 내외."
+    },
+    {
+      "name": "평택장안마을코오롱하늘채",
+      "complex_id": 103105,
+      "link": "https://fin.land.naver.com/complexes/103105",
+      "region": "경기도 평택시 장안동",
+      "address": "경기도 평택시 장안동 (도로명 주소 상세 미확인)",
+      "households": 1943,
+      "approval_date": "2013.4 (14년차)",
+      "buildings": null,
+      "parking": null,
+      "far_bcr": "용적률 193% / 건폐율 16%",
+      "total_listings": {"매매": 126, "전세": 11, "월세": 10},
+      "matched_listings": 10,
+      "matched_price_range": "4억 ~ 4억 2,000",
+      "matched_types": [
+        {"type": "138.9㎡ (전용 114.31)", "rooms_baths": "4/2", "households_of_type": 140, "fee": "관리비 32만4,982원(2026.7), 공시가격 2억1,000~2억3,900"}
+      ],
+      "recent_transactions": {
+        "138.9": ["2026.9.10 1018동 8층 3억 8,000 (최근)", "2026.8.20 1005동 18층 3억 8,000", "2026.3.6 1005동 7층 3억 9,800", "3년 최고 4억 4,500 (24.8) / 최저 3억 5,000 (26.2)"]
+      },
+      "market_price_kr": "2026.12 한국부동산원: 최고 4억 1,500 / 최저 3억 5,500 / 일반평균 3억 8,500, 전세가율 69~70%",
+      "representative_listings": [
+        "1005동 138㎡ 9/18층 남동향, 매매 4억, 2026.12.21, 중개사 2곳",
+        "1005동 138㎡ 2/18층 남동향, 매매 4억 2,000, 2026.12.18, 2곳",
+        "1018동 138㎡ 16/18층 남동향, 매매 4억, 2026.12.18, 3곳",
+        "1005동 138㎡ 16/18층 남동향, 매매 4억 1,000, 2026.12.14, 3곳",
+        "1018동 138㎡ 9/18층 남동향, 매매 4억, 2026.12.07, 2곳"
+      ],
+      "notes": "평택시 매물 38건 중 10건. 전 매물 18층 단지, 남동향."
+    },
+    {
+      "name": "한강신도시중흥S-클래스파크애비뉴",
+      "complex_id": 116199,
+      "link": "https://fin.land.naver.com/complexes/116199",
+      "region": "경기도 김포시 장기동",
+      "address": "경기도 김포시 김포한강2로 362 (장기동)",
+      "households": 1007,
+      "approval_date": "2012.2.8 (15년차)",
+      "buildings": 15,
+      "floors": "15~26층",
+      "parking": "1,577대 (세대당 1.56대)",
+      "far_bcr": "용적률 219% / 건폐율 17%",
+      "heating": "지역난방/열병합",
+      "builder": "중흥종합건설",
+      "total_listings": {"매매": 89, "전세": 4, "월세": 2},
+      "matched_listings": 73,
+      "matched_price_range": "4억 5,000 ~ 5억 7,000",
+      "matched_types": [
+        {"type": "133.21A㎡ (전용 107.59A)", "rooms_baths": "4/2", "households_of_type": 420, "fee": "관리비 32만103원(2026.8), 공시가격 2억4,900~2억9,800, 해당면적 매매 38·전세 3·월세 1"},
+        {"type": "133.25C/133.47B/139.47㎡", "rooms_baths": "필터(방4·욕2)로 검증된 매물", "households_of_type": null}
+      ],
+      "recent_transactions": {
+        "133.21A": ["2026.11.8 7층 5억 (최근)", "2026.10.24 21층 4억 6,000", "2026.8.6 607동 18층 4억 7,300", "3년 최고 5억 9,250 (24.2) / 최저 4억 3,900 (26.4)"],
+        "3개월_평균": "4억 8,000"
+      },
+      "market_price_kr": "2026.12 한국부동산원: 최고 4억 9,000 / 최저 4억 5,000 / 일반평균 4억 7,000, 전세가율 71~75%",
+      "representative_listings": [
+        "606동 133C㎡(전용107.57C) 저/26층 남향, 매매 4억 5,000 (일부 중개사 등록, 방4개·욕실2개 명시)",
+        "606동 133A㎡(전용107.59A) 저/26층 남향, 매매 4억 5,000",
+        "615동 133A㎡ 저/18층 남동향, 매매 4억 5,000",
+        "611동 139㎡(전용112.46) 2/22층 남향, 매매 5억 2,500, 2026.12.24, 4곳",
+        "608동 139㎡ 10/25층 남향, 매매 5억 6,000, 2026.12.24, 2곳",
+        "607동 133A㎡ 저/26층 남향, 매매 5억 7,000 (최고가)"
+      ],
+      "notes": "김포시 조건 충족 93건 중 73건. 매물 다수(4.5~5.7억)."
+    },
+    {
+      "name": "중봉마을신안실크밸리",
+      "complex_id": 101735,
+      "link": "https://fin.land.naver.com/complexes/101735",
+      "region": "경기도 김포시 감정동",
+      "address": "경기도 김포시 중봉로 1-1 (감정동)",
+      "households": 1074,
+      "approval_date": "2012.12.27 (14년차)",
+      "buildings": 15,
+      "floors": "8~18층",
+      "parking": "1,780대 (세대당 1.65대)",
+      "far_bcr": "용적률 215% / 건폐율 24%",
+      "heating": "개별난방/도시가스",
+      "builder": "신안건설산업",
+      "total_listings": {"매매": 64, "전세": 2, "월세": 1},
+      "matched_listings": 20,
+      "matched_price_range": "5억 ~ 5억 8,000",
+      "matched_types": [
+        {"type": "156.73㎡ (전용 118.01)", "rooms_baths": "필터(방4·욕2)로 검증된 매물 (단지정보 방수 직접 확인은 생략)", "households_of_type": null}
+      ],
+      "recent_transactions": {
+        "156.73": ["2026.5.9 312동 8층 5억 1,000 (최근)", "2026.3.14 301동 9층 5억 5,000", "2025.12.25 301동 6층 5억 4,000", "3년 최고 5억 8,500 (25.8) / 최저 4억 8,000 (25.8)"]
+      },
+      "market_price_kr": "2026.12 한국부동산원: 최고 5억 7,000 / 최저 5억 / 일반평균 5억 3,500, 전세가율 62~63%",
+      "representative_listings": [
+        "301동 156㎡ 4/18층 남향, 매매 5억 (최저가)",
+        "312동 156㎡ 6/17층 남서향, 매매 5억 1,000, 중개사 8곳",
+        "304동 156㎡ 14/18층 남동향, 매매 5억 2,000, 중개사 3곳",
+        "313동 156㎡ 11/17층 남동향, 매매 5억 5,800, 2026.12.24, 3곳",
+        "308동 156㎡ 15/17층 남동향, 매매 5억 8,000, 2026.12.22 (최고가)"
+      ],
+      "notes": "김포시 조건 충족 93건 중 20건. 단일 타입 156.73㎡."
+    },
+    {
+      "name": "해솔마을7단지롯데캐슬",
+      "complex_id": 103338,
+      "link": "https://fin.land.naver.com/complexes/103338",
+      "region": "경기도 파주시 와동동",
+      "address": "경기도 파주시 가온로 205 (와동동)",
+      "households": 1880,
+      "approval_date": "2014.11.29 (13년차)",
+      "buildings": 20,
+      "floors": "18~30층",
+      "parking": "3,033대 (세대당 1.61대)",
+      "far_bcr": "용적률 208% / 건폐율 16%",
+      "heating": "지역난방/열병합",
+      "builder": "롯데건설",
+      "total_listings": {"매매": null, "note": "단지 전체 매매 범위 4.2억~8.2억 (단지 목록 기준)"},
+      "matched_listings": 18,
+      "matched_price_range": "5억 3,000 ~ 5억 9,000",
+      "matched_types": [
+        {"type": "142.8A㎡ (전용 113.72A)", "rooms_baths": "필터 검증"},
+        {"type": "144B/144C㎡ (전용 113.99/113.97)", "rooms_baths": "필터 검증"},
+        {"type": "159B㎡ (전용 126.86B)", "rooms_baths": "필터 검증"}
+      ],
+      "recent_transactions": {
+        "142.8A": ["2026.11.28 8층 5억 8,300 (최근)", "3개월 평균 5억 7,650", "2026.11.21 22층 5억 3,000 (최저)", "2026.11.9 28층 6억 1,500", "3년 최고 6억 4,500 (23.12) / 최저 5억 2,000 (26.5)"]
+      },
+      "market_price_kr": "2026.12 한국부동산원: 최고 6억 1,000 / 최저 5억 2,000 / 일반평균 5억 6,500, 전세가율 70~73%",
+      "representative_listings": [
+        "713동 144C㎡ 2/30층 남동향, 매매 5억 3,000, 2026.12.23, 중개사 5곳 (최저가)",
+        "708동 142A㎡ 15/30층 남서향, 매매 5억 4,000, 초급매 판상형 인테리어 입주협의",
+        "712동 144C㎡ 14/30층 남동향, 매매 5억 6,000, '세안고 타워형 호수사이조망'",
+        "713동 142A㎡ 10/30층 남서향, 매매 5억 6,000, 2026.12.23, 7곳",
+        "716동 159B㎡ 저/23층 남동향, 매매 5억 8,500, 2026.12.23, 2곳",
+        "709동 144B㎡ 7/30층 남향, 매매 5억 9,000 (최고가)"
+      ],
+      "notes": "파주시 조건 충족 22건 중 18건. 세안고 매물·급매 포함."
+    },
+    {
+      "name": "한빛마을5단지캐슬앤칸타빌",
+      "complex_id": 100751,
+      "link": "https://fin.land.naver.com/complexes/100751",
+      "region": "경기도 파주시 야당동",
+      "address": "경기도 파주시 한빛로 70 (야당동)",
+      "households": 2190,
+      "approval_date": "2012.7.27 (15년차)",
+      "buildings": 22,
+      "floors": "20~30층",
+      "parking": "3,590대 (세대당 1.63대)",
+      "far_bcr": "용적률 208% / 건폐율 13%",
+      "heating": "지역난방/열병합",
+      "builder": "대원·롯데건설",
+      "total_listings": {"note": "단지 목록 기준 매매 4.2억~8.2억"},
+      "matched_listings": 2,
+      "matched_price_range": "5억 8,000 ~ 6억",
+      "matched_types": [
+        {"type": "150.52A㎡ (전용 118.72A)", "rooms_baths": "단지정보 표기 3/2개 이나 중개사 매물 설명은 '방4개' (표기 엇갈림)", "households_of_type": 294, "fee": "관리비 36만6,733원(2026.8), 공시가격 3억2,900~4억1,700, 해당면적 매매 48"}
+      ],
+      "recent_transactions": null,
+      "market_price_kr": null,
+      "representative_listings": [
+        "520동 150A㎡ 21/29층 남서향, 매매 5억 8,000 ~ 6억, 2026.12.24, 중개사 4곳 (매물설명 '방4개')",
+        "521동 150A㎡ 3/29층 남서향, 매매 5억 8,500 ~ 5억 9,000, 2026.12.24, 중개사 5곳 (매물설명 '방4개')"
+      ],
+      "notes": "주의: 단지정보의 방/욕실 표기(3/2)와 매물 등록 방수(4개)가 다름."
+    },
+    {
+      "name": "파주한양수자인리버팰리스",
+      "complex_id": null,
+      "link": null,
+      "region": "경기도 파주시",
+      "address": "미확인",
+      "households": 1006,
+      "approval_date": "2015.10 (12년차)",
+      "buildings": null,
+      "parking": null,
+      "total_listings": null,
+      "matched_listings": 2,
+      "matched_price_range": "4억 ~ 4억 5,000",
+      "matched_types": [
+        {"type": "136㎡ (전용 101.81)", "rooms_baths": "필터 검증"},
+        {"type": "156㎡ (전용 117.19)", "rooms_baths": "필터 검증"}
+      ],
+      "recent_transactions": null,
+      "market_price_kr": null,
+      "representative_listings": [
+        "106동 156㎡ 15/21층 남향, 매매 4억 5,000, 매물설명 '수자인 가장 큰 평수, 남향, 커뮤니티 연결동'",
+        "114동 136㎡ 3/16층 남서향, 매매 4억, 매물설명 '시스템에어컨4대, 펜트리, 드레스룸 설치, 욕실줄눈, LED등, 식기세척기'"
+      ],
+      "notes": "단지번호·주소·주차는 이번 조사에서 직접 확인하지 못했습니다(단지 목록의 세대수/준공은 확인)."
+    },
+    {
+      "name": "양주옥정신도시디에트르프레스티지",
+      "complex_id": null,
+      "link": null,
+      "region": "경기도 양주시 옥정동",
+      "address": "미확인 (양주옥정신도시, 옥정동)",
+      "households": 1859,
+      "approval_date": "2022.10 (5년차)",
+      "buildings": null,
+      "parking": null,
+      "far_bcr": "용적률 199% / 건폐율 11%",
+      "total_listings": {"매매": 265, "전세": 35, "월세": 13},
+      "matched_listings": 16,
+      "matched_price_range": "5억 4,000 ~ 6억 1,000",
+      "matched_types": [
+        {"type": "132A㎡ (전용 106.35A)", "rooms_baths": "필터 검증"},
+        {"type": "133B/C㎡ (전용 108.25B/C)", "rooms_baths": "필터 검증"}
+      ],
+      "recent_transactions": {
+        "112.48B_30평대": "2026.10.30 23층 4억 8,500 (최근), 시세 최고 5억 3,000 / 최저 4억 7,000 / 평균 5억"
+      },
+      "representative_listings": [
+        "210동 133B㎡ 16/29층 남동향, 매매 5억 8,500, 2026.12.24, 중개사 2곳",
+        "210동 133B㎡ 7/29층 남동향, 매매 5억 8,000, 2026.12.24, 중개사 12곳",
+        "210동 133B㎡ 25/29층 남동향, 매매 5억 8,000 ~ 6억, 2026.12.24",
+        "211동 133B㎡ 저/24층, 매매 5억 4,000 (최저가)",
+        "211동 132A㎡ 12/25층, 매매 5억 9,500 ~ 6억 1,000 (최고가)"
+      ],
+      "notes": "양주시 유일 단지. 단지번호·주소·주차·40평대 실거래는 이번에 직접 확인하지 못했습니다."
+    },
+    {
+      "name": "e편한세상용인한숲시티3단지",
+      "complex_id": 112130,
+      "link": "https://fin.land.naver.com/complexes/112130",
+      "region": "경기도 용인시 처인구 남사읍",
+      "address": "미확인 (남사읍)",
+      "households": 1449,
+      "approval_date": "2018.6 (9년차)",
+      "buildings": null,
+      "parking": null,
+      "total_listings": {"매매": 91, "전세": 5, "월세": 12, "매매범위": "2억 4,500 ~ 7억 1,000"},
+      "matched_listings": 2,
+      "matched_price_range": "5억 4,000 ~ 6억",
+      "matched_types": [
+        {"type": "133A㎡ (전용 97.94A)", "rooms_baths": "필터 검증"}
+      ],
+      "recent_transactions": null,
+      "market_price_kr": null,
+      "representative_listings": [
+        "308동 133A㎡ 20/26층 남동향, 매매 5억 7,000 ~ 6억",
+        "308동 133A㎡ 24/26층 남동향, 매매 5억 4,000 ~ 5억 6,000"
+      ],
+      "notes": "처인구 조건 충족 5건 중 2건."
+    },
+    {
+      "name": "e편한세상용인한숲시티6단지",
+      "complex_id": 112133,
+      "link": "https://fin.land.naver.com/complexes/112133",
+      "region": "경기도 용인시 처인구 남사읍",
+      "address": "미확인 (남사읍)",
+      "households": 1784,
+      "approval_date": "2018.6 (9년차)",
+      "buildings": null,
+      "parking": null,
+      "total_listings": {"매매": 111, "전세": 6, "월세": 5, "매매범위": "3억 3,000 ~ 7억 5,000"},
+      "matched_listings": 3,
+      "matched_price_range": "5억 5,000 ~ 5억 8,000",
+      "matched_types": [
+        {"type": "132A㎡ (전용 97.94A)", "rooms_baths": "필터 검증"},
+        {"type": "132C㎡ (전용 97.67C)", "rooms_baths": "필터 검증"}
+      ],
+      "recent_transactions": null,
+      "market_price_kr": null,
+      "representative_listings": [
+        "609동 132A㎡ 29/29층 남동향, 매매 5억 8,000",
+        "609동 132C㎡ 17/29층 남동향, 매매 5억 5,000",
+        "609동 132C㎡ 4/29층 남동향, 매매 5억 5,000"
+      ],
+      "notes": "처인구 조건 충족 5건 중 3건."
+    }
+  ],
+  "reference_complexes_check": [
+    {"name": "세교데시앙포레", "complex_id": 100689, "households": 1060, "approval_date": "2010.9 (17년차)", "verdict": "미충족 - 사용승인 15년 초과(2010년)"},
+    {"name": "꿈에그린더센트럴", "complex_id": 102621, "households": 297, "approval_date": "2011.4 (16년차)", "verdict": "미충족 - 세대수 1,000 미만(297세대)"},
+    {"name": "서해더블루팍스(주상복합)", "complex_id": 26143, "households": 90, "approval_date": "2010.6 (17년차)", "verdict": "미충족 - 90세대·2010년"},
+    {"name": "서해더블루스페이스(주상복합)", "complex_id": 100497, "households": 40, "approval_date": "2009.6 (18년차)", "verdict": "미충족 - 40세대·2009년"},
+    {"name": "오산시티자이2차", "complex_id": 116003, "households": 1090, "approval_date": "2019.10 (8년차)", "verdict": "세대수·연식은 충족하나 최대 타입이 129.78㎡(39평)로 132~165㎡(40평대) 타입이 없어 미충족"},
+    {"name": "세마e편한세상", "complex_id": 26988, "households": 1646, "approval_date": "2010.2 (17년차)", "verdict": "미충족 - 사용승인 15년 초과(2010년)"},
+    {"name": "동탄2신도시하우스디더레이크", "complex_id": 109078, "households": 1552, "approval_date": "2016.11 (11년차)", "verdict": "4~5억대 매매 0건 - 81.23A(59.99) 실거래 9억 8,000~10억, 시세 9억 7,000 (2026.12)"},
+    {"name": "e편한세상동탄", "complex_id": 111626, "households": 1526, "approval_date": "2018.1 (9년차)", "verdict": "4~5억대 매매 0건 - 109.97A(84.2) 최근 실거래 7억 9,000 (26.12.12)"}
+  ],
+  "sweep": {
+    "direct_region_select_with_full_filters": [
+      {"region": "경기도 평택시", "result": "매물 38 / 단지 2"},
+      {"region": "경기도 김포시", "result": "매물 93 / 단지 2 (세대수 필터 포함 재확인 완료)"},
+      {"region": "경기도 파주시", "result": "매물 22 / 단지 3"},
+      {"region": "경기도 양주시", "result": "매물 16 / 단지 1"},
+      {"region": "경기도 용인시 처인구", "result": "매물 5 / 단지 2"},
+      {"region": "경기도 오산시", "result": "0건"},
+      {"region": "경기도 남양주시", "result": "0건"},
+      {"region": "경기도 포천시", "result": "0건"},
+      {"region": "경기도 이천시", "result": "0건"},
+      {"region": "경기도 고양시 일산동구", "result": "0건"},
+      {"region": "서울특별시 강남구", "result": "0건"}
+    ],
+    "zero_by_map_region_summary_buttons_zoom10": [
+      "서울특별시 전역(강남 중심, 고양 중심, 남양주 중심 지도에 서울 어느 구에도 요약 버튼 없음)",
+      "경기 남부권(화성시 일원, 수원시 일원, 안산시, 시흥시, 군포시, 의왕시, 과천시, 안양시, 성남시, 하남시, 광주시, 부천시, 광명시, 구리시, 의정부시, 동두천시, 연천군, 가평군, 양평군, 여주시, 안성시 — 각 중심부 지도 범위에서 요약 버튼 없음)",
+      "동탄2·화성 동탄구: 0건 (필터 지도 표시 없음)"
+    ],
+    "unverified_note": "지도 '주변지역 매물정보' 요약 버튼이 보이는 범위(줌10 기준)로 0건 여부를 판단한 권역이 일부 포함되어 있으며(안성·여주·양평 등 일부 외곽은 시 중심이 화면 가장자리였음), 지역을 직접 선택해 0건을 확인한 구역은 위 direct 목록에 한정됩니다. 서울은 강남구만 직접 선택 확인했습니다."
+  },
+  "caveats": [
+    "방 4개 이상 필터는 매물(중개사 등록) 기준으로 적용됩니다. 한빛마을5단지캐슬앤칸타빌 150.52A(전용 118.72A)는 단지정보의 방/욕실이 '3/2개'로 표기되나 매물 설명은 '방4개'로 등록되어 필터에 포함됩니다(표기 엇갈림).",
+    "김포시 1차 조회 시 세대수(1,000세대~) 필터가 일시적으로 풀려 194건/7단지가 나왔으나, 세대수 필터를 다시 적용해 93건/2단지로 확정했습니다.",
+    "파주한양수자인리버팰리스, 양주옥정신도시디에트르프레스티지의 네이버 단지번호·주소·주차대수·40평대 실거래는 이번 조사에서 직접 확인하지 못했습니다.",
+    "지도 필터 조회는 확대 수준/화면 위치에 따라 잡히는 범위가 달라질 수 있어, 0건 권역은 확인된 범위 안의 결론입니다."
+  ]
+}
+</script>
+<script>
+function parseMan(str) {
+  if (!str) return null;
+  const s = String(str).replace(/,/g, '');
+  let total = 0;
+  const eok = s.match(/(\d+)\s*억/);
+  const man = s.match(/억\s*(\d+)/);
+  if (eok) total += Number(eok[1]) * 10000;
+  if (man) total += Number(man[1]);
+  return total > 0 ? total : null;
+}
+
+function fmtMan(m) {
+  if (!m) return '—';
+  const e = Math.floor(m / 10000);
+  const r = m % 10000;
+  return r > 0 ? `${e}억 ${r.toLocaleString('ko-KR')}` : `${e}억`;
+}
+
+function parseAge(str) {
+  const m = String(str || '').match(/(\d+)\s*년차/);
+  return m ? Number(m[1]) : 99;
+}
+
+function parseDistrict(region) {
+  if (!region) return '기타';
+  const m = region.match(/경기도\s+([^\s]+(?:시|군)(?:\s+[^\s]+구)?)/);
+  return m ? m[1] : region;
+}
+
+function extractMetrics(c) {
+  const parts = String(c.matched_price_range || '').split('~');
+  const minPrice = parseMan(parts[0]);
+  const maxPrice = parseMan(parts[1] || parts[0]);
+  // Look for 3년 최고 in recent_transactions
+  let peak3y = null;
+  let jeonseRatio = null;
+  const txStr = JSON.stringify(c.recent_transactions || '');
+  const peakMatches = [...txStr.matchAll(/3년\s*최고\s*([\d억,\s]+?)(?:\(|"|\/|,|$)/g)];
+  for (const pm of peakMatches) {
+    const val = parseMan(pm[1]);
+    if (val && (!peak3y || val > peak3y)) peak3y = val;
+  }
+  const mkt = String(c.market_price_kr || '');
+  const jm = mkt.match(/전세가율\s*([\d~%]+)/);
+  if (jm) jeonseRatio = jm[1];
+  const discountPct = (minPrice && peak3y && peak3y > minPrice)
+    ? Math.round((peak3y - minPrice) / peak3y * 1000) / 10
+    : null;
+  return { minPrice, maxPrice, peak3y, discountPct, jeonseRatio, age: parseAge(c.approval_date), district: parseDistrict(c.region) };
+}
+
+function el(tag, attrs = {}, children = []) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v;
+    else n.setAttribute(k, v);
+  }
+  for (const ch of children) {
+    if (ch === null || ch === undefined) continue;
+    n.appendChild(typeof ch === 'string' ? document.createTextNode(ch) : ch);
+  }
+  return n;
+}
+
+let RAW = null;
+let curDistrict = 'ALL';
+let curSort = 'discount';
+
+function render() {
+  const d = RAW;
+  document.getElementById('date-badge').textContent = (d.generated_at || '').slice(0, 10) || 'LIVE';
+  document.getElementById('meta-line').textContent = `기준: ${d.generated_at || ''} · 서울 전역 0건 · 경기 5개 시·구 10개 단지 확인`;
+
+  const enriched = (d.complexes || []).map(c => ({ ...c, _m: extractMetrics(c) }));
+  const bestDiscount = enriched.reduce((a, b) => ((b._m.discountPct || 0) > (a._m.discountPct || 0) ? b : a), enriched[0]);
+  const newest = enriched.reduce((a, b) => (b._m.age < a._m.age ? b : a), enriched[0]);
+  const cheapest = enriched.reduce((a, b) => ((b._m.minPrice || 999999) < (a._m.minPrice || 999999) ? b : a), enriched[0]);
+
+  const kpiRow = document.getElementById('kpi-row');
+  kpiRow.innerHTML = '';
+  [
+    { lbl: '조건 충족 단지', val: `${d.summary?.complexes_with_matches || enriched.length}개`, sub: `총 매물 ${d.summary?.listings_total || 0}건 (서울 0건)` },
+    { lbl: '최대 할인(3년 최고比)', val: bestDiscount?._m.discountPct ? `-${bestDiscount._m.discountPct}%` : '—', sub: bestDiscount?.name || '' },
+    { lbl: '최저 진입가', val: fmtMan(cheapest?._m.minPrice), sub: cheapest?.name || '' },
+    { lbl: '최신 준공', val: `${newest?._m.age}년차`, sub: newest?.name || '' },
+  ].forEach(k => {
+    kpiRow.appendChild(el('div', { class: 'kpi' }, [
+      el('div', { class: 'lbl' }, [k.lbl]),
+      el('div', { class: 'val' }, [k.val]),
+      el('div', { class: 'sub' }, [k.sub]),
+    ]));
+  });
+
+  // District buttons
+  const dists = ['ALL', ...new Set(enriched.map(c => c._m.district))];
+  const db = document.getElementById('district-btns');
+  db.innerHTML = '';
+  dists.forEach(dist => {
+    const b = el('button', { class: dist === curDistrict ? 'active' : '' }, [dist === 'ALL' ? `전체 (${enriched.length})` : dist]);
+    b.addEventListener('click', () => { curDistrict = dist; render(); });
+    db.appendChild(b);
+  });
+
+  // Filter & sort
+  let list = enriched.filter(c => curDistrict === 'ALL' || c._m.district === curDistrict);
+  list.sort((a, b) => {
+    if (curSort === 'discount') return (b._m.discountPct ?? -1) - (a._m.discountPct ?? -1) || (a._m.minPrice ?? 999999) - (b._m.minPrice ?? 999999);
+    if (curSort === 'price') return (a._m.minPrice ?? 999999) - (b._m.minPrice ?? 999999);
+    if (curSort === 'age') return a._m.age - b._m.age;
+    if (curSort === 'hh') return (b.households || 0) - (a.households || 0);
+    if (curSort === 'listings') return (b.matched_listings || 0) - (a.matched_listings || 0);
+    return 0;
+  });
+
+  const grid = document.getElementById('complex-grid');
+  grid.innerHTML = '';
+  list.forEach(c => {
+    const m = c._m;
+    const isTop = (m.discountPct || 0) >= 15;
+    const badgeNode = m.discountPct
+      ? el('span', { class: `deal-badge${m.discountPct >= 15 ? '' : ' gold'}` }, [`최고比 -${m.discountPct}%`])
+      : el('span', { class: 'deal-badge gold' }, [`${m.age}년차`]);
+
+    const txLines = [];
+    if (c.recent_transactions && typeof c.recent_transactions === 'object') {
+      if (Array.isArray(c.recent_transactions)) txLines.push(...c.recent_transactions);
+      else {
+        for (const [k, v] of Object.entries(c.recent_transactions)) {
+          if (Array.isArray(v)) txLines.push(`${k}: ${v.join(' / ')}`);
+          else txLines.push(`${k}: ${v}`);
+        }
+      }
+    }
+
+    const repLines = (c.representative_listings || []);
+    const card = el('div', { class: `card${isTop ? ' top-deal' : ''}` }, [
+      el('div', { class: 'card-head' }, [
+        el('div', {}, [
+          el('h3', { class: 'card-title' }, [c.name]),
+          el('div', { class: 'card-loc' }, [`${c.region} · ${Number(c.households).toLocaleString('ko-KR')}세대 · ${c.approval_date}`])
+        ]),
+        badgeNode
+      ]),
+      el('div', { class: 'stats' }, [
+        el('div', {}, [el('div', { class: 's-lbl' }, ['최저 호가']), el('div', { class: 's-val up-deal' }, [fmtMan(m.minPrice)])]),
+        el('div', {}, [el('div', { class: 's-lbl' }, ['전세가율']), el('div', { class: 's-val' }, [m.jeonseRatio || '미확인'])]),
+        el('div', {}, [el('div', { class: 's-lbl' }, ['조건 매물']), el('div', { class: 's-val' }, [`${c.matched_listings || 0}건`])]),
+      ]),
+      el('div', { class: 'info-line' }, [`호가 범위: ${c.matched_price_range || '—'}${m.peak3y ? ` · 3년 최고 ${fmtMan(m.peak3y)}` : ''}`]),
+      c.market_price_kr ? el('div', { class: 'info-line', style: 'color:#94a3b8;font-size:12px;' }, [c.market_price_kr]) : null,
+      repLines.length ? el('details', {}, [
+        el('summary', {}, [`대표 실매물 (${repLines.length}건)`]),
+        el('ul', {}, repLines.map(x => el('li', {}, [x])))
+      ]) : null,
+      txLines.length ? el('details', {}, [
+        el('summary', {}, ['최근 실거래 내역']),
+        el('ul', {}, txLines.map(x => el('li', {}, [x])))
+      ]) : null,
+      el('div', { style: 'display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px;font-size:12.5px;' }, [
+        el('span', { style: 'color:var(--muted);' }, [c.parking || '']),
+        el('a', { href: c.link, target: '_blank', rel: 'noopener', style: 'font-weight:600;' }, ['네이버 부동산 ↗'])
+      ])
+    ]);
+    grid.appendChild(card);
+  });
+
+  // Reference check table
+  const rb = document.getElementById('ref-body');
+  rb.innerHTML = '';
+  (d.reference_complexes_check || []).forEach(rc => {
+    rb.appendChild(el('tr', {}, [
+      el('td', {}, [rc.name]),
+      el('td', {}, [rc.households ? `${Number(rc.households).toLocaleString('ko-KR')}세대` : '—']),
+      el('td', {}, [rc.approval_date || '—']),
+      el('td', { class: 'miss' }, [rc.verdict || '—']),
+    ]));
+  });
+
+  // Caveats
+  const cl = document.getElementById('caveat-list');
+  cl.innerHTML = '';
+  (d.caveats || []).forEach(cv => cl.appendChild(el('li', {}, [cv])));
+  const scannedRegions = (d.sweep?.direct_region_select_with_full_filters || []).map(r => `${r.region}(${r.result})`).join(' · ');
+  document.getElementById('sweep-note').textContent = scannedRegions ? `스캔 결과: ${scannedRegions}` : '';
+}
+
+document.getElementById('sort-select').addEventListener('change', e => {
+  curSort = e.target.value; render();
+});
+
+function getSeed() {
+  const n = document.getElementById('seed');
+  return n ? JSON.parse(n.textContent) : null;
+}
+
+async function loadData() {
+  try {
+    const res = await fetch('data.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    RAW = await res.json();
+    render();
+    return;
+  } catch (err) {
+    const seed = getSeed();
+    if (seed) { RAW = seed; render(); return; }
+    document.getElementById('meta-line').textContent = '데이터 로드 오류: ' + err.message;
+  }
+}
+
+document.getElementById('refresh-btn').addEventListener('click', () => loadData());
+loadData();
+</script>
+</body>
+</html>
