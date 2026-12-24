@@ -136,6 +136,24 @@
   th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; }
   th { color: var(--muted); font-weight: 600; }
   .miss { color: var(--warn); font-weight: 600; }
+  .price-tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+  }
+  .price-tabs button {
+    flex: 0 0 auto; min-height: 44px; padding: 0 18px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.15s ease;
+  }
+  .price-tabs button.active {
+    background: var(--gold); color: #0b1120; border-color: var(--gold);
+  }
+  .score-bar {
+    display: flex; align-items: center; gap: 8px; font-size: 12px; color: #cbd5e1;
+    background: rgba(234, 179, 8, 0.08); border: 1px solid rgba(234, 179, 8, 0.25);
+    border-radius: 10px; padding: 7px 10px;
+  }
+  .score-num { font-weight: 800; color: var(--gold); font-size: 14px; }
+
   footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 </style>
 </head>
@@ -158,11 +176,19 @@
     <span class="chip">준공 15년 이하 (2011년~)</span>
   </div>
 
+  <div class="price-tabs" id="price-tabs" role="tablist">
+    <button class="active" data-band="ALL">전체</button>
+    <button data-band="4">4억대</button>
+    <button data-band="5">5억대</button>
+    <button data-band="6">6억대</button>
+  </div>
+  <div id="band-note" style="font-size:12.5px;color:var(--muted);margin:-6px 0 12px;"></div>
   <div class="kpis" id="kpi-row"></div>
 
   <div class="controls">
     <div id="district-btns" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
     <select id="sort-select" aria-label="정렬">
+      <option value="score">종합 추천순 (가격·서울접근·신축·대단지·입지)</option>
       <option value="discount">3년 최고 대비 할인율 큰 순</option>
       <option value="price">최저 호가 낮은 순</option>
       <option value="age">신축(준공 최근) 순</option>
@@ -632,18 +658,73 @@ function el(tag, attrs = {}, children = []) {
 }
 
 let RAW = null;
+let curBand = 'ALL';
 let curDistrict = 'ALL';
-let curSort = 'discount';
+let curSort = 'score';
+
+// 서울 접근성·입지 점수 (실제 철도/고속도로/생활권 기준 투명 가중치, 추정치 안내)
+const LOCATION_META = {
+  '한강신도시중흥S-클래스파크애비뉴': { seoul: 24, loc: 18, note: '김포 장기역(김포골드라인)·한강신도시 중심 상권' },
+  '중봉마을신안실크밸리': { seoul: 22, loc: 16, note: '김포 감정동·검단/일산 인접 생활권' },
+  '한빛마을5단지캐슬앤칸타빌': { seoul: 23, loc: 19, note: '파주 야당역·GTX-A 운정중앙역 접근권' },
+  '해솔마을7단지롯데캐슬': { seoul: 21, loc: 18, note: '파주 운정신도시·학군/호수공원 인접' },
+  '파주한양수자인리버팰리스': { seoul: 14, loc: 11, note: '파주 문산읍(경의중앙선 문산역, 서울 외곽)' },
+  '양주옥정신도시디에트르프레스티지': { seoul: 18, loc: 17, note: '양주 옥정신도시 신축·7호선 연장 기대권' },
+  'e편한세상용인한숲시티6단지': { seoul: 19, loc: 14, note: '용인 처인구 남사읍·동탄 남부/반도체 클러스터 인접' },
+  'e편한세상용인한숲시티3단지': { seoul: 19, loc: 14, note: '용인 처인구 남사읍·동탄 남부/반도체 클러스터 인접' },
+  '평택효성해링턴플레이스2단지': { seoul: 16, loc: 16, note: '평택 소사지구 대단지·평택지제역(SRT) 접근' },
+  '평택장안마을코오롱하늘채': { seoul: 15, loc: 14, note: '평택 장안동·송탄/브레인시티 인접' },
+};
+
+function computeScore(c, m) {
+  const locMeta = LOCATION_META[c.name] || { seoul: 15, loc: 13, note: '경기 외곽 생활권' };
+  // 가중치: 서울 접근성 25 + 입지 20 + 가격/할인 25 + 신축 15 + 대단지 15 = 100
+  const priceBase = m.minPrice ? Math.max(0, Math.min(18, (62000 - m.minPrice) / 22000 * 18)) : 8;
+  const discBonus = m.discountPct ? Math.min(7, m.discountPct / 25 * 7) : 0;
+  const priceScore = Math.round(priceBase + discBonus);
+  const ageScore = Math.round(Math.max(0, Math.min(15, (16 - m.age) / 12 * 15)));
+  const hhScore = Math.round(Math.max(0, Math.min(15, ((c.households || 1000) - 900) / 1700 * 15)));
+  const total = Math.round(locMeta.seoul + locMeta.loc + priceScore + ageScore + hhScore);
+  return { total, seoul: locMeta.seoul, loc: locMeta.loc, price: priceScore, age: ageScore, hh: hhScore, note: locMeta.note };
+}
+
+function matchesBand(m, band) {
+  if (band === 'ALL') return true;
+  if (!m.minPrice && !m.maxPrice) return false;
+  const lo = (m.minPrice || m.maxPrice) / 10000;
+  const hi = (m.maxPrice || m.minPrice) / 10000;
+  const target = Number(band);
+  return lo < (target + 1) && hi >= target;
+}
 
 function render() {
   const d = RAW;
   document.getElementById('date-badge').textContent = (d.generated_at || '').slice(0, 10) || 'LIVE';
   document.getElementById('meta-line').textContent = `기준: ${d.generated_at || ''} · 서울 전역 0건 · 경기 5개 시·구 10개 단지 확인`;
 
-  const enriched = (d.complexes || []).map(c => ({ ...c, _m: extractMetrics(c) }));
-  const bestDiscount = enriched.reduce((a, b) => ((b._m.discountPct || 0) > (a._m.discountPct || 0) ? b : a), enriched[0]);
-  const newest = enriched.reduce((a, b) => (b._m.age < a._m.age ? b : a), enriched[0]);
-  const cheapest = enriched.reduce((a, b) => ((b._m.minPrice || 999999) < (a._m.minPrice || 999999) ? b : a), enriched[0]);
+  const allEnriched = (d.complexes || []).map(c => {
+    const _m = extractMetrics(c);
+    const _s = computeScore(c, _m);
+    return { ...c, _m, _s };
+  });
+  // Update price tab counts & active state
+  document.querySelectorAll('#price-tabs button').forEach(btn => {
+    const b = btn.dataset.band;
+    const cnt = allEnriched.filter(c => matchesBand(c._m, b)).length;
+    const lbl = b === 'ALL' ? '전체' : `${b}억대`;
+    btn.textContent = `${lbl} (${cnt})`;
+    btn.classList.toggle('active', b === curBand);
+  });
+  const bn = document.getElementById('band-note');
+  if (bn) {
+    bn.textContent = curBand === '6'
+      ? '현재 데이터는 4~5억대 위주 조사분이라 호가 상단이 6억 원대에 걸친 단지를 함께 표시해요. (6억대 전용 전수 조사는 내일 오전 8시 업데이트에 추가 가능)'
+      : '종합 추천순 = 서울 접근성(25) + 입지(20) + 가격·할인(25) + 신축(15) + 대단지(15) · 100점 만점';
+  }
+  const enriched = allEnriched.filter(c => matchesBand(c._m, curBand));
+  const bestDiscount = enriched.length ? enriched.reduce((a, b) => ((b._m.discountPct || 0) > (a._m.discountPct || 0) ? b : a), enriched[0]) : null;
+  const newest = enriched.length ? enriched.reduce((a, b) => (b._m.age < a._m.age ? b : a), enriched[0]) : null;
+  const cheapest = enriched.length ? enriched.reduce((a, b) => ((b._m.minPrice || 999999) < (a._m.minPrice || 999999) ? b : a), enriched[0]) : null;
 
   const kpiRow = document.getElementById('kpi-row');
   kpiRow.innerHTML = '';
@@ -673,6 +754,7 @@ function render() {
   // Filter & sort
   let list = enriched.filter(c => curDistrict === 'ALL' || c._m.district === curDistrict);
   list.sort((a, b) => {
+    if (curSort === 'score') return b._s.total - a._s.total;
     if (curSort === 'discount') return (b._m.discountPct ?? -1) - (a._m.discountPct ?? -1) || (a._m.minPrice ?? 999999) - (b._m.minPrice ?? 999999);
     if (curSort === 'price') return (a._m.minPrice ?? 999999) - (b._m.minPrice ?? 999999);
     if (curSort === 'age') return a._m.age - b._m.age;
@@ -709,6 +791,10 @@ function render() {
           el('div', { class: 'card-loc' }, [`${c.region} · ${Number(c.households).toLocaleString('ko-KR')}세대 · ${c.approval_date}`])
         ]),
         badgeNode
+      ]),
+      el('div', { class: 'score-bar' }, [
+        el('span', { class: 'score-num' }, [`#${list.indexOf(c) + 1} · ${c._s.total}점`]),
+        el('span', {}, [c._s.note])
       ]),
       el('div', { class: 'stats' }, [
         el('div', {}, [el('div', { class: 's-lbl' }, ['최저 호가']), el('div', { class: 's-val up-deal' }, [fmtMan(m.minPrice)])]),
@@ -752,6 +838,14 @@ function render() {
   const scannedRegions = (d.sweep?.direct_region_select_with_full_filters || []).map(r => `${r.region}(${r.result})`).join(' · ');
   document.getElementById('sweep-note').textContent = scannedRegions ? `스캔 결과: ${scannedRegions}` : '';
 }
+
+document.querySelectorAll('#price-tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    curBand = btn.dataset.band;
+    curDistrict = 'ALL';
+    render();
+  });
+});
 
 document.getElementById('sort-select').addEventListener('change', e => {
   curSort = e.target.value; render();
