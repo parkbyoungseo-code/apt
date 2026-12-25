@@ -223,6 +223,200 @@
     background: rgba(15, 23, 42, 0.55); border-left: 3px solid var(--gold); padding: 8px 10px; border-radius: 6px;
   }
 
+  /* Main view navigation */
+  .main-nav {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 0 0 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .main-nav button {
+    flex: 0 0 auto; min-height: 42px; padding: 0 16px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.15s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .main-nav button.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+  .nav-new { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: rgba(234,179,8,0.18); color: var(--gold); border: 1px solid rgba(234,179,8,0.4); }
+  .main-nav button.active .nav-new { background: rgba(11,17,32,0.16); color: #0b1120; border-color: rgba(11,17,32,0.25); }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Cheongyak (청약 공고) */
+  .cy-panel {
+    background: linear-gradient(180deg, #131e36 0%, #10192d 100%);
+    border: 1px solid rgba(52, 211, 153, 0.28); border-radius: 16px; padding: 18px;
+    box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .cy-head { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .cy-head h2 { margin: 0; font-size: 17px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cy-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .cy-filter-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .cy-crit {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3); color: #bae6fd;
+  }
+  .cy-crit.strong { background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.35); color: #a7f3d0; }
+  .cy-guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .cy-guide-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .cy-guide-card h3 { margin: 0 0 4px; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+  .cy-guide-lead { font-size: 12.5px; color: #e2e8f0; font-weight: 600; }
+  .cy-guide-detail { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+  .cy-status-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+  .cy-status-tabs button {
+    flex: 0 0 auto; min-height: 40px; padding: 0 16px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    font-size: 13.5px; font-weight: 700; cursor: pointer; transition: 0.15s ease;
+  }
+  .cy-status-tabs button.active { background: var(--deal); color: #0b1120; border-color: var(--deal); }
+  .cy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+  .cy-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+  }
+  .cy-card.f-partial { border-color: rgba(52, 211, 153, 0.5); }
+  .cy-card.f-low { border-color: rgba(148, 163, 184, 0.22); }
+  .cy-name { margin: 0; font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .cy-region { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .cy-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cy-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: #cbd5e1; }
+  .cy-tag.st-open { background: rgba(52,211,153,0.16); color: #6ee7b7; border-color: rgba(52,211,153,0.4); }
+  .cy-tag.st-upcoming { background: rgba(56,189,248,0.16); color: #7dd3fc; border-color: rgba(56,189,248,0.4); }
+  .cy-tag.st-closed { background: rgba(148,163,184,0.12); color: #cbd5e1; border-color: rgba(148,163,184,0.25); }
+  .cy-tag.fit-partial { background: rgba(234,179,8,0.16); color: #fde047; border-color: rgba(234,179,8,0.4); }
+  .cy-tag.fit-low { background: rgba(148,163,184,0.12); color: #94a3b8; border-color: rgba(148,163,184,0.25); }
+  .cy-tag.track { background: rgba(56,189,248,0.12); color: #7dd3fc; border-color: rgba(56,189,248,0.3); }
+  .cy-fit { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5; }
+  .cy-fit-verdict { font-weight: 800; font-size: 12.5px; margin-bottom: 3px; }
+  .cy-fit-verdict.partial { color: var(--gold); }
+  .cy-fit-verdict.low { color: var(--muted); }
+  .cy-fit-reason { color: #cbd5e1; }
+  .cy-facts { display: grid; grid-template-columns: 1fr; gap: 6px; font-size: 12.5px; }
+  .cy-fact { display: flex; gap: 8px; }
+  .cy-fact .k { flex: 0 0 54px; color: var(--muted); }
+  .cy-fact .v { flex: 1; min-width: 0; color: #e2e8f0; word-break: break-word; }
+  .cy-details { background: var(--surface-2); border-radius: 10px; padding: 8px 12px; }
+  .cy-details summary { font-size: 12.5px; }
+  .cy-details ul { margin: 6px 0 2px; padding-left: 16px; font-size: 12px; color: #cbd5e1; }
+  .cy-details li { margin-bottom: 4px; }
+  .cy-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 4px; font-size: 12px; }
+  .cy-card-foot a { font-weight: 700; }
+  .cy-note {
+    margin-top: 12px; font-size: 11.5px; color: #94a3b8;
+    background: rgba(15, 23, 42, 0.55); border-left: 3px solid var(--gold); padding: 8px 10px; border-radius: 6px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .cy-empty { padding: 20px; text-align: center; color: var(--muted); font-size: 13px; grid-column: 1 / -1; }
+  @media (max-width: 560px) {
+    .cy-grid { grid-template-columns: 1fr; }
+    .cy-head h2 { font-size: 16px; }
+    .cy-panel { padding: 14px; }
+  }
+
+  /* Auction (경매 권리분석) */
+  .au-panel {
+    background: linear-gradient(180deg, #131e36 0%, #10192d 100%);
+    border: 1px solid rgba(234, 179, 8, 0.30); border-radius: 16px; padding: 18px;
+    box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .au-head { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .au-head h2 { margin: 0; font-size: 17px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .au-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .au-privacy {
+    background: rgba(52, 211, 153, 0.10); border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #a7f3d0; border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 600; line-height: 1.45;
+    margin-bottom: 14px;
+  }
+  .au-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .au-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .au-card h3 { margin: 0 0 10px; font-size: 14.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .au-mini { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .au-drop {
+    border: 1.5px dashed rgba(56,189,248,0.45); border-radius: 12px; padding: 16px 12px;
+    text-align: center; cursor: pointer; background: rgba(56,189,248,0.05);
+    transition: 0.15s ease; user-select: none;
+  }
+  .au-drop:hover, .au-drop.dragover { background: rgba(56,189,248,0.13); border-color: var(--accent); }
+  .au-drop-ico { font-size: 22px; line-height: 1.2; }
+  .au-drop-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .au-filemsg { font-size: 12px; margin: 8px 0 0; color: #fde047; line-height: 1.5; white-space: pre-line; }
+  .au-filemsg.ok { color: #6ee7b7; }
+  .au-filemsg.warn { color: #fde047; }
+  .au-filemsg.err { color: #fda4af; }
+  #auc-text {
+    width: 100%; min-height: 130px; margin-top: 10px; resize: vertical;
+    background: #0c1425; color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; font-size: 12.5px; line-height: 1.5; font-family: inherit;
+  }
+  .au-btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .au-btn {
+    min-height: 40px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .au-btn:hover { border-color: rgba(148,163,184,0.4); }
+  .au-btn.primary { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+  .au-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .au-form label, .au-calc-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .au-form input[type="date"], .au-form input[type="number"], .au-form select, .au-calc-grid input {
+    min-height: 40px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line);
+    background: #0c1425; color: var(--text); font-size: 13px; width: 100%; font-family: inherit;
+  }
+  .au-form label.au-check { flex-direction: row; align-items: center; gap: 7px; font-size: 12.5px; color: #cbd5e1; min-height: 40px; grid-column: 1 / -1; }
+  .au-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .au-rights { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; }
+  .au-right {
+    display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 10px;
+    border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2);
+    font-size: 12px; color: #e2e8f0; cursor: pointer; font-weight: 600;
+  }
+  .au-right input { width: 17px; height: 17px; accent-color: var(--accent); flex: 0 0 auto; }
+  .au-right.r-assume { border-color: rgba(251, 113, 133, 0.3); }
+  .au-right.r-check { border-color: rgba(234, 179, 8, 0.28); }
+  .au-result-wrap { margin-bottom: 12px; }
+  .au-verdict { border-radius: 14px; padding: 14px 16px; border: 1px solid var(--line); background: var(--surface); }
+  .au-verdict.v-green { background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.5); }
+  .au-verdict.v-yellow { background: rgba(234,179,8,0.12); border-color: rgba(234,179,8,0.5); }
+  .au-verdict.v-red { background: rgba(251,113,133,0.14); border-color: rgba(251,113,133,0.55); }
+  .au-verdict.v-idle { background: var(--surface); }
+  .au-verdict-main { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+  .au-verdict.v-green .au-verdict-main { color: #6ee7b7; }
+  .au-verdict.v-yellow .au-verdict-main { color: #fde047; }
+  .au-verdict.v-red .au-verdict-main { color: #fda4af; }
+  .au-verdict-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 5px; line-height: 1.5; }
+  .au-datecmp { margin-top: 10px; font-size: 12.5px; color: #cbd5e1; background: var(--surface-2); border-radius: 9px; padding: 8px 10px; line-height: 1.5; }
+  .au-reasons { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
+  .au-reason { font-size: 12.5px; line-height: 1.45; padding: 6px 10px; border-radius: 8px; background: rgba(15,23,42,0.55); border-left: 3px solid var(--line); }
+  .au-reason.red { border-left-color: var(--warn); color: #fecdd3; }
+  .au-reason.yellow { border-left-color: var(--gold); color: #fef08a; }
+  .au-reason.green { border-left-color: var(--deal); color: #a7f3d0; }
+  .au-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 12px; }
+  .au-col { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .au-col h4 { margin: 0 0 6px; font-size: 13px; }
+  .au-col-ext h4 { color: #6ee7b7; }
+  .au-col-assume h4 { color: #fda4af; }
+  .au-col ul { margin: 0; padding-left: 16px; font-size: 12px; color: #cbd5e1; }
+  .au-col li { margin-bottom: 5px; line-height: 1.45; }
+  .au-col .none { color: var(--muted); font-size: 12px; }
+  .au-parseinfo { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .au-calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+  .au-calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
+  .au-calc-stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .au-calc-stat span { display: block; font-size: 11px; color: var(--muted); }
+  .au-calc-stat b { display: block; font-size: 16px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .au-calc-stat b.neg { color: #fda4af; }
+  .au-calc-stat b.pos { color: #6ee7b7; }
+  .au-calc-note { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+  .au-checklist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px; }
+  .au-checklist li { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: #cbd5e1; padding: 6px 8px; border-radius: 8px; background: var(--surface-2); line-height: 1.45; }
+  .au-checklist input { width: 17px; height: 17px; margin-top: 1px; accent-color: var(--deal); flex: 0 0 auto; }
+  .au-links { margin-top: 10px; font-size: 12.5px; }
+  .au-legal { margin-top: 12px; font-size: 11.5px; color: #94a3b8; background: rgba(15,23,42,0.55); border-left: 3px solid var(--gold); padding: 8px 10px; border-radius: 6px; line-height: 1.5; }
+  @media (max-width: 560px) {
+    .au-panel { padding: 14px; }
+    .au-grid { grid-template-columns: 1fr; }
+    .au-rights { grid-template-columns: 1fr; }
+    .au-verdict-main { font-size: 16px; }
+  }
+
   footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 </style>
 </head>
@@ -236,6 +430,14 @@
     <button id="refresh-btn" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;">↻ 새로고침</button>
   </header>
 
+  <nav class="main-nav" id="main-nav" role="tablist" aria-label="화면 메뉴">
+    <button type="button" class="active" data-view="radar" role="tab" aria-selected="true">🏠 매매 레이더</button>
+    <button type="button" data-view="forecast" role="tab" aria-selected="false">📉 동탄 예측</button>
+    <button type="button" data-view="cheongyak" role="tab" aria-selected="false">📋 청약 공고 <span class="nav-new">NEW</span></button>
+    <button type="button" data-view="auction" role="tab" aria-selected="false">⚖️ 경매 권리분석 <span class="nav-new">NEW</span></button>
+  </nav>
+
+  <div id="view-radar" class="view active">
   <section class="forecast-section" id="dongtan-forecast-box" style="display:none;">
     <div class="fc-head">
       <div>
@@ -272,6 +474,7 @@
     <div class="fc-note" id="fc-disclaimer"></div>
   </section>
 
+  <div id="radar-only">
   <div class="filter-bar">
     <span class="chip">매매</span>
     <span class="chip">4~5억대</span>
@@ -319,13 +522,109 @@
     <ul id="caveat-list" style="margin:6px 0 0;padding-left:18px;font-size:13px;color:#cbd5e1;"></ul>
     <div id="sweep-note" style="margin-top:10px;font-size:12.5px;color:var(--muted);"></div>
   </div>
+  </div><!-- /#radar-only -->
+  </div><!-- /#view-radar -->
+
+  <section id="view-cheongyak" class="view" aria-label="청약 공고">
+    <div class="cy-panel">
+      <div class="cy-head">
+        <div>
+          <h2>📋 맞춤 청약 공고 <span class="badge" id="cy-badge">2026-12-25</span></h2>
+          <div class="cy-sub" id="cy-sub">청약홈·LH 청약플러스 공개 공고 조회 · 매일 오전 8시 갱신</div>
+        </div>
+      </div>
+      <div class="cy-filter-badges" id="cy-criteria"></div>
+      <div class="cy-guide" id="cy-guide"></div>
+      <div class="cy-status-tabs" id="cy-status-tabs" role="tablist" aria-label="청약 상태 필터">
+        <button type="button" class="active" data-status="all">전체</button>
+        <button type="button" data-status="active">접수 중·예정</button>
+        <button type="button" data-status="closed">최근 마감</button>
+      </div>
+      <div class="cy-grid" id="cy-grid"></div>
+      <div class="cy-note" id="cy-notes"></div>
+    </div>
+  </section>
+
+  <section id="view-auction" class="view" aria-label="경매 권리분석">
+    <div class="au-panel">
+      <div class="au-head">
+        <div>
+          <h2>⚖️ 경매 권리분석 <span class="badge">1차 스크리닝</span></h2>
+          <div class="au-sub">등기부등본·매각물건명세서를 올리거나 붙여 넣고, 아래 체크만으로도 말소기준권리·인수 위험·손익을 바로 판정해요.</div>
+        </div>
+      </div>
+      <div class="au-privacy" role="note">🔒 100% 브라우저 로컬(Client-side) 분석 — 올린 파일과 입력·분석 내용은 서버·GitHub로 전송·저장되지 않습니다. (새로고침하면 사라짐)</div>
+
+      <div class="au-grid">
+        <div class="au-card">
+          <h3>1) 파일 업로드 / 원문 붙여넣기</h3>
+          <div id="auc-drop" class="au-drop" tabindex="0" role="button" aria-label="파일 선택 또는 끌어다 놓기">
+            <div class="au-drop-ico">📄</div>
+            <div><strong>파일을 여기로 끌어다 놓거나 클릭해서 선택</strong></div>
+            <div class="au-drop-sub">.txt · .csv · .json · .pdf · 이미지 — 브라우저 안에서만 읽으며 업로드되지 않습니다</div>
+            <input type="file" id="auc-file" accept=".txt,.csv,.json,.md,.tsv,.pdf,image/*" multiple hidden>
+          </div>
+          <div id="auc-filemsg" class="au-filemsg"></div>
+          <textarea id="auc-text" aria-label="등기부등본·매각물건명세서 원문 붙여넣기" placeholder="등기부등본(갑구·을구)·매각물건명세서·현황조사서 내용을 그대로 복사해 붙여 넣으세요."></textarea>
+          <div class="au-btnrow">
+            <button id="auc-run" class="au-btn primary" type="button">🔍 자동 권리분석 실행</button>
+            <button id="auc-sample-safe" class="au-btn" type="button">🟢 안전 사례 예시</button>
+            <button id="auc-sample-risk" class="au-btn" type="button">🔴 주의 사례 예시</button>
+            <button id="auc-clear" class="au-btn" type="button">지우기</button>
+          </div>
+        </div>
+
+        <div class="au-card">
+          <h3>2) 수동 권리·임차인 체크 <span class="au-mini">텍스트 없이 클릭만으로 판정</span></h3>
+          <div class="au-form">
+            <label for="auc-baseline">말소기준권리 설정일<input type="date" id="auc-baseline"></label>
+            <label for="auc-movein">임차인 전입일<input type="date" id="auc-movein"></label>
+            <label for="auc-fixed">확정일자<input type="date" id="auc-fixed"></label>
+            <label for="auc-dividend">배당요구 여부<select id="auc-dividend"><option value="unknown">미확인</option><option value="yes">신청함</option><option value="no">미신청</option></select></label>
+            <label for="auc-deposit">임차인 보증금(만원)<input type="number" id="auc-deposit" inputmode="numeric" min="0" placeholder="예: 24000"></label>
+            <label class="au-check" for="auc-notenant"><input type="checkbox" id="auc-notenant">임차인·전입세대 없음</label>
+          </div>
+          <div class="au-rights" id="auc-rights"></div>
+        </div>
+      </div>
+
+      <div class="au-result-wrap">
+        <div class="au-verdict v-idle" id="auc-verdict"></div>
+      </div>
+
+      <div class="au-card" style="margin-bottom:12px;">
+        <h3>3) 입찰가 손익·안전마진 계산기 <span class="au-mini">만원 단위 · 입력 즉시 계산</span></h3>
+        <div class="au-calc-grid">
+          <label for="auc-appraisal">감정가<input type="number" id="auc-appraisal" inputmode="numeric" min="0" placeholder="예: 52000"></label>
+          <label for="auc-minbid">최저입찰가<input type="number" id="auc-minbid" inputmode="numeric" min="0" placeholder="예: 36400"></label>
+          <label for="auc-bid">입찰예정가<input type="number" id="auc-bid" inputmode="numeric" min="0" placeholder="예: 40500"></label>
+          <label for="auc-market">예상 시세<input type="number" id="auc-market" inputmode="numeric" min="0" placeholder="예: 52000"></label>
+          <label for="auc-repair">수리비<input type="number" id="auc-repair" inputmode="numeric" min="0" placeholder="예: 1500"></label>
+          <label for="auc-eviction">명도비<input type="number" id="auc-eviction" inputmode="numeric" min="0" placeholder="예: 300"></label>
+          <label for="auc-unpaid">미납 관리비<input type="number" id="auc-unpaid" inputmode="numeric" min="0" placeholder="예: 312"></label>
+          <label for="auc-assumedeposit">인수 위험 보증금<input type="number" id="auc-assumedeposit" inputmode="numeric" min="0" placeholder="선순위 임차 보증금"></label>
+          <label for="auc-tax-manual">취득세율(%) 직접 입력<input type="number" id="auc-tax-manual" inputmode="decimal" min="0" step="0.1" placeholder="비우면 자동 추정"></label>
+        </div>
+        <div class="au-calc-out" id="auc-calc-out"></div>
+        <div class="au-calc-note" id="auc-calc-note"></div>
+      </div>
+
+      <div class="au-card">
+        <h3>4) 입찰 전 필수 현장 체크리스트</h3>
+        <ul class="au-checklist" id="auc-checklist"></ul>
+        <div class="au-links"><a href="https://www.courtauction.go.kr" target="_blank" rel="noopener">⚖️ 대법원 법원경매정보 바로가기 ↗</a></div>
+      </div>
+
+      <div class="au-legal">법적 고지: 본 분석은 공개된 규칙 기반의 참고용 1차 스크리닝이며 법률 자문이 아닙니다. 실제 입찰 전 매각물건명세서·등기부 원문 및 법무사/변호사 최종 확인이 필수입니다.</div>
+    </div>
+  </section>
 
   <footer>
-    출처: 네이버페이 부동산(`fin.land.naver.com`) 직접 조회 · 실매물 가격은 호가 기준이며, 전화 확인·실제 계약 조건은 별도 확인 필요 · 정적 JSON(`public/data.json`) 기반 자동 배포
+    출처: 네이버페이 부동산(`fin.land.naver.com`) 직접 조회 · 실매물 가격은 호가 기준이며, 전화 확인·실제 계약 조건은 별도 확인 필요 · 정적 JSON(`public/data.json`) 기반 자동 배포 · 청약 공고: 청약홈(한국부동산원)·LH 청약플러스 공개 공고 2026-12-25 조회
   </footer>
 </div>
 
-<script id="seed" type="application/json">{"generated_at":"2026-12-25","source":"네이버페이 부동산 (fin.land.naver.com) 지도 필터 + 지역 매물 목록(가격순) + 단지 탭 (2026-12-25 07:45~08:00 KST 직접 확인)","query_filters":{"trade_types":"매매 (A1)","real_estate_types":"아파트, 재건축, 아파트 분양권 (A01-A04-B01)","deal_price":"4억 ~ 5억 9,999만원 (400000000-599990000)","space":"공급면적 132 ~ 165㎡ (40평대, space=132-165)","room_count":"방 4개 이상 (RCF04)","bath_room_count":"욕실 2개 (RCF02)","household_number":"1,000세대 이상 (householdNumber=1000-Infinity)","approval_elapsed_year":"사용승인 15년 이하 (approvalElapsedYear=0-15, 2011년 이후)","url_example":"https://fin.land.naver.com/map?tradeTypes=A1&realEstateTypes=A01-A04-B01&dealPrice=400000000-599990000&space=132-165&roomCount=RCF04&bathRoomCount=RCF02&householdNumber=1000-Infinity&approvalElapsedYear=0-15"},"summary":{"districts_with_matches":5,"complexes_with_matches":10,"listings_total":172,"by_district":[{"district":"경기도 평택시","listings":38,"complexes":2,"prev_listings":38,"delta":0},{"district":"경기도 김포시","listings":88,"complexes":2,"prev_listings":93,"delta":-5},{"district":"경기도 파주시","listings":23,"complexes":3,"prev_listings":22,"delta":1},{"district":"경기도 양주시","listings":18,"complexes":1,"prev_listings":16,"delta":2},{"district":"경기도 용인시 처인구","listings":5,"complexes":2,"prev_listings":5,"delta":0}],"seoul":"오늘 서울 전역 재확인 미완 (12/24: 0건 기준 유지, 아래 sweep 참조)"},"complexes":[{"name":"평택효성해링턴플레이스2단지","complex_id":114272,"link":"https://fin.land.naver.com/complexes/114272","region":"경기도 평택시 소사동","address":"경기도 평택시 소사3로 22 (소사동)","households":2530,"approval_date":"2019.6.25 (8년차)","buildings":28,"floors":"10~30층","parking":"3,054대 (세대당 1.2대)","far_bcr":"용적률 193% / 건폐율 13%","heating":"지역난방/열병합","builder":"효성중업(주)","total_listings":{"매매":233,"전세":12,"월세":7},"matched_listings":28,"matched_price_range":"4억 4,000 ~ 5억 5,000 (12/25 가격순 목록 최저 221동 138A 저층 4억 4,000 — 전일과 동일)","matched_types":[{"type":"138.76A㎡ (전용 103.98A)","rooms_baths":"4/2","households_of_type":77,"listings_in_type":14},{"type":"139.82B㎡ (전용 103.74B)","rooms_baths":"4/2","households_of_type":77,"listings_in_type":17}],"recent_transactions":{"138.76A":["2026.8.8 4억 7,000 (최근)","2026.6.2 211동 25층 4억 5,000 (3년 최저)","2026.3.16 226동 12층 4억 7,000","3년 최고 5억 2,000 (24.5)"],"139.82B":["2026.11.27 6층 4억 7,000 (최근)","2026.10.26 211동 20층 4억 6,000","2026.9.12 226동 11층 4억 4,700 (3년 최저)","3년 최고 5억 1,300 (24.8)"]},"market_price_kr":"2026.12 한국부동산원: 138.76A·139.82B 모두 최고 5억 3,000 / 최저 4억 5,000 / 일반평균 4억 9,000, 전세가율 68~69%","representative_listings":["221동 138A㎡ 저/30층 남동향, 매매 4억 4,000 (최저가, 전일과 동일 — 12/25 가격순 목록 최상단)","211동 138A㎡ 29/30층 남동향, 매매 4억 5,500 (전일과 동일)","211동 138A㎡ 21/30층 남동향, 매매 4억 6,000, 집주인확인매물 2026.12.25 (전일 12.18)","226동 138A㎡ 4억 7,000 (12/25 목록 상위)","221동 139B㎡ 28/30층 남동향, 매매 4억 8,000 (전일과 동일)","221동 139B㎡ 고/30층 남동향, 매매 5억 5,000 (최고가 표본, 전일과 동일)"],"notes":"평택시 매물 38건 중 28건. 전 매물 남동향·30층 내외.","matched_listings_note":"12/25: 평택시 합계 38건(2단지, 전일과 동일), 단지별 재확인 미실시(전일 28건)","change_vs_prev_day":"최저 호가 4억 4,000 유지(변동 없음). 급매 추가 하락 없음. 집주인확인 일자만 12.25로 갱신된 매물 있음."},{"name":"평택장안마을코오롱하늘채","complex_id":103105,"link":"https://fin.land.naver.com/complexes/103105","region":"경기도 평택시 장안동","address":"경기도 평택시 장안동 (도로명 주소 상세 미확인)","households":1943,"approval_date":"2013.4 (14년차)","buildings":null,"parking":null,"far_bcr":"용적률 193% / 건폐율 16%","total_listings":{"매매":126,"전세":11,"월세":10},"matched_listings":10,"matched_price_range":"4억 ~ 4억 2,000","matched_types":[{"type":"138.9㎡ (전용 114.31)","rooms_baths":"4/2","households_of_type":140,"fee":"관리비 32만4,982원(2026.7), 공시가격 2억1,000~2억3,900"}],"recent_transactions":{"138.9":["2026.9.10 1018동 8층 3억 8,000 (최근)","2026.8.20 1005동 18층 3억 8,000","2026.3.6 1005동 7층 3억 9,800","3년 최고 4억 4,500 (24.8) / 최저 3억 5,000 (26.2)"]},"market_price_kr":"2026.12 한국부동산원: 최고 4억 1,500 / 최저 3억 5,500 / 일반평균 3억 8,500, 전세가율 69~70%","representative_listings":["1005동 138㎡ 9/18층 남동향, 매매 4억, 2026.12.21, 중개사 2곳","1005동 138㎡ 2/18층 남동향, 매매 4억 2,000, 2026.12.18, 2곳","1018동 138㎡ 16/18층 남동향, 매매 4억, 2026.12.18, 3곳","1005동 138㎡ 16/18층 남동향, 매매 4억 1,000, 2026.12.14, 3곳","1018동 138㎡ 9/18층 남동향, 매매 4억, 2026.12.07, 2곳"],"notes":"평택시 매물 38건 중 10건. 전 매물 18층 단지, 남동향.","matched_listings_note":"12/25: 평택시 합계 38건(2단지, 전일과 동일)","change_vs_prev_day":"최저 호가 4억 유지(1005동 4억, 1018동 4억 다수 — 전일과 동일). 변동 없음."},{"name":"한강신도시중흥S-클래스파크애비뉴","complex_id":116199,"link":"https://fin.land.naver.com/complexes/116199","region":"경기도 김포시 장기동","address":"경기도 김포시 김포한강2로 362 (장기동)","households":1007,"approval_date":"2012.2.8 (15년차)","buildings":15,"floors":"15~26층","parking":"1,577대 (세대당 1.56대)","far_bcr":"용적률 219% / 건폐율 17%","heating":"지역난방/열병합","builder":"중흥종합건설","total_listings":{"매매":85,"전세":3,"월세":2,"note":"12/25 단지 탭 기준 (전일 89/4/2 → 매매 -4, 전세 -1)"},"matched_listings":null,"matched_price_range":"4억 5,000 ~ 미확인 (필터 상한 5억 9,999만 이내; 전일 상한 5억 7,000)","matched_types":[{"type":"133.21A㎡ (전용 107.59A)","rooms_baths":"4/2","households_of_type":420,"fee":"관리비 32만103원(2026.8), 공시가격 2억4,900~2억9,800, 해당면적 매매 38·전세 3·월세 1"},{"type":"133.25C/133.47B/139.47㎡","rooms_baths":"필터(방4·욕2)로 검증된 매물","households_of_type":null}],"recent_transactions":{"133.21A":["2026.11.8 7층 5억 (최근)","2026.10.24 21층 4억 6,000","2026.8.6 607동 18층 4억 7,300","3년 최고 5억 9,250 (24.2) / 최저 4억 3,900 (26.4)"],"3개월_평균":"4억 8,000"},"market_price_kr":"2026.12 한국부동산원: 최고 4억 9,000 / 최저 4억 5,000 / 일반평균 4억 7,000, 전세가율 71~75%","representative_listings":["606동 133C㎡(전용107.57C) 저/26층 남향, 매매 4억 5,000, 집주인확인매물 2026.12.23 — '확장형 만기협의, 입구동, 남향, 안방화장실 올수리' (최저가, 전일과 동일 매물)","606동 133C㎡ 저/26층 남향, 매매 4억 5,000, 집주인확인매물 2026.12.16 — '화이트톤 수리, 세끼고'","606동 133A㎡ 저/26층 남향, 매매 4억 5,000, 집주인확인매물 2026.11.27 — '방4 남향'","609동 133C㎡ 2/26층, 매매 4억 5,500, 2026.12.11 — '세끼고'","601동 139㎡(전용112.46) 2/20층 남향, 매매 4억 5,500, 2026.12.01 — '세끼고, 채광 좋은 남동향, 입구동, 확장형, 올수리'","613동 133A㎡ 저/20층 남동향, 매매 4억 6,000, 집주인확인매물 2026.12.24 — '세끼고, 채광좋은 남동향 입구동, 확장형, 올수리'","603동 133A㎡ 저/26층 남향, 매매 4억 6,000, 2026.12.15 — '세끼고, 올수리'","616동 133A㎡ 저/24층 남서향, 매매 4억 6,000, 2026.12.07 — '세끼고, 확장형, 남서향'","611동 133C㎡ 15/22층 남향, 매매 4억 6,800, 집주인확인매물 2026.12.24","608동 133A㎡ 6/25층 남동향, 매매 4억 7,000, 2026.12.04 — '세끼고, 올수리, 남동향, 수리 깨끗'"],"notes":"김포시 조건 충족 93건 중 73건. 매물 다수(4.5~5.7억).","matched_listings_note":"12/25 김포시 합계 88건(2단지, 전일 93건 → -5). 중흥 단독 매칭 수는 미확인(전일 73).","change_vs_prev_day":"최저 호가 4억 5,000 유지(전일과 동일한 606동 133C 저/26 매물). 전일 4.5억 매물 중 615동 133A 저/18층(4억 5,000)은 12/25 가격순 상위 30건에서 사라짐(615동 133A 2/18 4억 8,000·7/18 4억 9,000만 남음). 거래/철회 여부는 미확인. 김포시 전체 매물 93→88건(-5). 급매 추가 하락은 없음."},{"name":"중봉마을신안실크밸리","complex_id":101735,"link":"https://fin.land.naver.com/complexes/101735","region":"경기도 김포시 감정동","address":"경기도 김포시 중봉로 1-1 (감정동)","households":1074,"approval_date":"2012.12.27 (14년차)","buildings":15,"floors":"8~18층","parking":"1,780대 (세대당 1.65대)","far_bcr":"용적률 215% / 건폐율 24%","heating":"개별난방/도시가스","builder":"신안건설산업","total_listings":{"매매":64,"전세":2,"월세":1,"note":"12/25 단지 탭 기준 (전일과 동일)"},"matched_listings":20,"matched_price_range":"5억 ~ 5억 8,000","matched_types":[{"type":"156.73㎡ (전용 118.01)","rooms_baths":"필터(방4·욕2)로 검증된 매물 (단지정보 방수 직접 확인은 생략)","households_of_type":null}],"recent_transactions":{"156.73":["2026.5.9 312동 8층 5억 1,000 (최근)","2026.3.14 301동 9층 5억 5,000","2025.12.25 301동 6층 5억 4,000","3년 최고 5억 8,500 (25.8) / 최저 4억 8,000 (25.8)"]},"market_price_kr":"2026.12 한국부동산원: 최고 5억 7,000 / 최저 5억 / 일반평균 5억 3,500, 전세가율 62~63%","representative_listings":["301동 156㎡ 4/18층 남향, 매매 5억 (최저가)","312동 156㎡ 6/17층 남서향, 매매 5억 1,000, 중개사 8곳","304동 156㎡ 14/18층 남동향, 매매 5억 2,000, 중개사 3곳","313동 156㎡ 11/17층 남동향, 매매 5억 5,800, 2026.12.24, 3곳","308동 156㎡ 15/17층 남동향, 매매 5억 8,000, 2026.12.22 (최고가)"],"notes":"김포시 조건 충족 93건 중 20건. 단일 타입 156.73㎡.","matched_listings_note":"12/25: 김포시 합계 88건에 포함(단지별 배분 미확인, 전일 20건)","change_vs_prev_day":"단지 목록 최상단 매물이 314동 156.73㎡ 9/15층 남서향 5억 2,000(집주인확인 12.24) / 304동 14/18 남동향 5억 2,000으로, 전일 최저가 301동 4/18층 5억 매물이 목록에서 사라짐 → 최저 호가 5억 → 5억 2,000 상향 가능성(가격순 정렬로는 미확인)."},{"name":"해솔마을7단지롯데캐슬","complex_id":103338,"link":"https://fin.land.naver.com/complexes/103338","region":"경기도 파주시 와동동","address":"경기도 파주시 가온로 205 (와동동)","households":1880,"approval_date":"2014.11.29 (13년차)","buildings":20,"floors":"18~30층","parking":"3,033대 (세대당 1.61대)","far_bcr":"용적률 208% / 건폐율 16%","heating":"지역난방/열병합","builder":"롯데건설","total_listings":{"매매":151,"전세":6,"월세":1,"note":"12/25 단지 탭 기준, 매매 범위 4억~9억"},"matched_listings":18,"matched_price_range":"5억 3,000 ~ 5억 9,000","matched_types":[{"type":"142.8A㎡ (전용 113.72A)","rooms_baths":"필터 검증"},{"type":"144B/144C㎡ (전용 113.99/113.97)","rooms_baths":"필터 검증"},{"type":"159B㎡ (전용 126.86B)","rooms_baths":"필터 검증"}],"recent_transactions":{"142.8A":["2026.11.28 8층 5억 8,300 (최근)","3개월 평균 5억 7,650","2026.11.21 22층 5억 3,000 (최저)","2026.11.9 28층 6억 1,500","3년 최고 6억 4,500 (23.12) / 최저 5억 2,000 (26.5)"]},"market_price_kr":"2026.12 한국부동산원: 최고 6억 1,000 / 최저 5억 2,000 / 일반평균 5억 6,500, 전세가율 70~73%","representative_listings":["713동 144C㎡ 2/30층 남동향, 매매 5억 3,000, 2026.12.23, 중개사 5곳 (최저가)","708동 142A㎡ 15/30층 남서향, 매매 5억 4,000, 초급매 판상형 인테리어 입주협의","712동 144C㎡ 14/30층 남동향, 매매 5억 6,000, '세안고 타워형 호수사이조망'","713동 142A㎡ 10/30층 남서향, 매매 5억 6,000, 2026.12.23, 7곳","716동 159B㎡ 저/23층 남동향, 매매 5억 8,500, 2026.12.23, 2곳","709동 144B㎡ 7/30층 남향, 매매 5억 9,000 (최고가)"],"notes":"파주시 조건 충족 22건 중 18건. 세안고 매물·급매 포함.","change_vs_prev_day":"12/25: 단지별 개별 재확인 미실시 (지역 지도 필터 집계만 확인)","verified_2026_12_25":"단지 총매물수·가격범위만"},{"name":"한빛마을5단지캐슬앤칸타빌","complex_id":100751,"link":"https://fin.land.naver.com/complexes/100751","region":"경기도 파주시 야당동","address":"경기도 파주시 한빛로 70 (야당동)","households":2190,"approval_date":"2012.7.27 (15년차)","buildings":22,"floors":"20~30층","parking":"3,590대 (세대당 1.63대)","far_bcr":"용적률 208% / 건폐율 13%","heating":"지역난방/열병합","builder":"대원·롯데건설","total_listings":{"매매":219,"전세":5,"월세":3,"note":"12/25 단지 탭 기준, 매매 범위 4억 2,000~8억 2,000"},"matched_listings":2,"matched_price_range":"5억 8,000 ~ 6억","matched_types":[{"type":"150.52A㎡ (전용 118.72A)","rooms_baths":"단지정보 표기 3/2개 이나 중개사 매물 설명은 '방4개' (표기 엇갈림)","households_of_type":294,"fee":"관리비 36만6,733원(2026.8), 공시가격 3억2,900~4억1,700, 해당면적 매매 48"}],"recent_transactions":null,"market_price_kr":null,"representative_listings":["520동 150A㎡ 21/29층 남서향, 매매 5억 8,000 ~ 6억, 2026.12.24, 중개사 4곳 (매물설명 '방4개')","521동 150A㎡ 3/29층 남서향, 매매 5억 8,500 ~ 5억 9,000, 2026.12.24, 중개사 5곳 (매물설명 '방4개')"],"notes":"주의: 단지정보의 방/욕실 표기(3/2)와 매물 등록 방수(4개)가 다름.","change_vs_prev_day":"12/25: 단지별 개별 재확인 미실시 (지역 지도 필터 집계만 확인)","verified_2026_12_25":"단지 총매물수·가격범위만"},{"name":"파주한양수자인리버팰리스","complex_id":108512,"link":"https://fin.land.naver.com/complexes/108512","region":"경기도 파주시 문산읍","address":"경기도 파주시 문산읍 (도로명 상세 미확인)","households":1006,"approval_date":"2015.10 (12년차)","buildings":null,"parking":null,"far_bcr":"용적률 198% / 건폐율 18%","total_listings":{"매매":98,"전세":2,"월세":1,"매매범위":"2.1억~4.5억","note":"12/25 단지 탭 매매 범위 2억 1,000~4억 5,000 (6단지 아님, 매매 건수는 미확인)"},"matched_listings":2,"matched_price_range":"4억 ~ 4억 5,000","matched_types":[{"type":"136㎡ (전용 101.81)","rooms_baths":"필터 검증"},{"type":"156㎡ (전용 117.19)","rooms_baths":"필터 검증"}],"recent_transactions":null,"market_price_kr":null,"representative_listings":["106동 156㎡ 15/21층 남향, 매매 4억 5,000, 매물설명 '수자인 가장 큰 평수, 남향, 커뮤니티 연결동'","114동 136㎡ 3/16층 남서향, 매매 4억, 매물설명 '시스템에어컨4대, 펜트리, 드레스룸 설치, 욕실줄눈, LED등, 식기세척기'"],"notes":"단지번호 108512 확인(문산읍). 주소·동수·주차대수는 이번 조사에서 직접 확인하지 못했습니다.","change_vs_prev_day":"12/25: 단지별 개별 재확인 미실시 (지역 지도 필터 집계만 확인)","verified_2026_12_25":false},{"name":"양주옥정신도시디에트르프레스티지","complex_id":127905,"link":"https://fin.land.naver.com/complexes/127905","region":"경기도 양주시 옥정동","address":"경기도 양주시 옥정동 (양주옥정신도시, 도로명 상세 미확인)","households":1859,"approval_date":"2022.10 (5년차)","buildings":null,"parking":null,"far_bcr":"용적률 199% / 건폐율 11%","total_listings":{"매매":265,"전세":35,"월세":13},"matched_listings":16,"matched_price_range":"5억 4,000 ~ 6억 1,000","matched_types":[{"type":"132A㎡ (전용 106.35A)","rooms_baths":"필터 검증"},{"type":"133B/C㎡ (전용 108.25B/C)","rooms_baths":"필터 검증"}],"recent_transactions":{"112.48B_30평대":"2026.10.30 23층 4억 8,500 (최근), 시세 최고 5억 3,000 / 최저 4억 7,000 / 평균 5억"},"representative_listings":["210동 133B㎡ 16/29층 남동향, 매매 5억 8,500, 2026.12.24, 중개사 2곳","210동 133B㎡ 7/29층 남동향, 매매 5억 8,000, 2026.12.24, 중개사 12곳","210동 133B㎡ 25/29층 남동향, 매매 5억 8,000 ~ 6억, 2026.12.24","211동 133B㎡ 저/24층, 매매 5억 4,000 (최저가)","211동 132A㎡ 12/25층, 매매 5억 9,500 ~ 6억 1,000 (최고가)"],"notes":"양주시 유일 단지. 단지번호 127905 확인. 주소·동수·주차·40평대 실거래는 이번에 직접 확인하지 못했습니다.","change_vs_prev_day":"12/25: 단지별 개별 재확인 미실시 (지역 지도 필터 집계만 확인)","verified_2026_12_25":false},{"name":"e편한세상용인한숲시티3단지","complex_id":112130,"link":"https://fin.land.naver.com/complexes/112130","region":"경기도 용인시 처인구 남사읍","address":"미확인 (남사읍)","households":1449,"approval_date":"2018.6 (9년차)","buildings":null,"parking":null,"total_listings":{"매매":91,"전세":5,"월세":12,"매매범위":"2억 4,500 ~ 7억 1,000"},"matched_listings":2,"matched_price_range":"5억 4,000 ~ 6억","matched_types":[{"type":"133A㎡ (전용 97.94A)","rooms_baths":"필터 검증"}],"recent_transactions":null,"market_price_kr":null,"representative_listings":["308동 133A㎡ 20/26층 남동향, 매매 5억 7,000 ~ 6억","308동 133A㎡ 24/26층 남동향, 매매 5억 4,000 ~ 5억 6,000"],"notes":"처인구 조건 충족 5건 중 2건.","change_vs_prev_day":"12/25: 단지별 개별 재확인 미실시 (지역 지도 필터 집계만 확인)","verified_2026_12_25":false},{"name":"e편한세상용인한숲시티6단지","complex_id":112133,"link":"https://fin.land.naver.com/complexes/112133","region":"경기도 용인시 처인구 남사읍","address":"미확인 (남사읍)","households":1784,"approval_date":"2018.6 (9년차)","buildings":null,"parking":null,"total_listings":{"매매":111,"전세":6,"월세":5,"매매범위":"3억 3,000 ~ 7억 5,000"},"matched_listings":3,"matched_price_range":"5억 5,000 ~ 5억 8,000","matched_types":[{"type":"132A㎡ (전용 97.94A)","rooms_baths":"필터 검증"},{"type":"132C㎡ (전용 97.67C)","rooms_baths":"필터 검증"}],"recent_transactions":null,"market_price_kr":null,"representative_listings":["609동 132A㎡ 29/29층 남동향, 매매 5억 8,000","609동 132C㎡ 17/29층 남동향, 매매 5억 5,000","609동 132C㎡ 4/29층 남동향, 매매 5억 5,000"],"notes":"처인구 조건 충족 5건 중 3건.","change_vs_prev_day":"12/25: 단지별 개별 재확인 미실시 (지역 지도 필터 집계만 확인)","verified_2026_12_25":false}],"reference_complexes_check":[{"name":"세교데시앙포레","complex_id":100689,"households":1060,"approval_date":"2010.9 (17년차)","verdict":"미충족 - 사용승인 15년 초과(2010년)"},{"name":"꿈에그린더센트럴","complex_id":102621,"households":297,"approval_date":"2011.4 (16년차)","verdict":"미충족 - 세대수 1,000 미만(297세대)"},{"name":"서해더블루팍스(주상복합)","complex_id":26143,"households":90,"approval_date":"2010.6 (17년차)","verdict":"미충족 - 90세대·2010년"},{"name":"서해더블루스페이스(주상복합)","complex_id":100497,"households":40,"approval_date":"2009.6 (18년차)","verdict":"미충족 - 40세대·2009년"},{"name":"오산시티자이2차","complex_id":116003,"households":1090,"approval_date":"2019.10 (8년차)","verdict":"세대수·연식은 충족하나 최대 타입이 129.78㎡(39평)로 132~165㎡(40평대) 타입이 없어 미충족"},{"name":"세마e편한세상","complex_id":26988,"households":1646,"approval_date":"2010.2 (17년차)","verdict":"미충족 - 사용승인 15년 초과(2010년)"},{"name":"동탄2신도시하우스디더레이크","complex_id":109078,"households":1552,"approval_date":"2016.11 (11년차)","verdict":"4~5억대 매매 0건 - 81.23A(59.99) 실거래 9억 8,000~10억, 시세 9억 7,000 (2026.12)"},{"name":"e편한세상동탄","complex_id":111626,"households":1526,"approval_date":"2018.1 (9년차)","verdict":"4~5억대 매매 0건 - 109.97A(84.2) 최근 실거래 7억 9,000 (26.12.12)"}],"sweep":{"checked_2026_12_25_region_select_with_full_filters":[{"region":"경기도 평택시","result":"매물 38 / 단지 2 (전일 38/2, 변동 없음)","checked":true},{"region":"경기도 김포시","result":"매물 88 / 단지 2 (전일 93/2, -5건)","checked":true},{"region":"경기도 파주시","result":"매물 23 / 단지 3 (전일 22/3, +1건)","checked":true},{"region":"경기도 양주시","result":"매물 18 / 단지 1 (전일 16/1, +2건)","checked":true},{"region":"경기도 용인시 처인구","result":"매물 5 / 단지 2 (전일 5/2, 변동 없음)","checked":true}],"not_rechecked_2026_12_25":["경기 나머지 권역(수원·성남·고양·남양주·화성 동탄·오산·포천·이천·안성·여주·양평 등): 오늘 개별 재스캔 미실시. 12/24 결과(오산·남양주·포천·이천·고양 일산동구 0건, 나머지 지도 요약 버튼 없음)를 유지.","6억대 스캔은 평택·김포·파주·양주·용인 처인구 5개 시·군만 수행. 나머지 경기 권역과 서울 6억대는 미확인."],"unverified_note":"금일 직접 확인은 위 5개 시·군(기존 10개 단지가 속한 지역)의 지도 필터 집계와, 평택·김포 두 지역의 매물 목록(평택 랭킹순 31건 로드분, 김포 가격순 30건 로드분) 및 김포 단지 탭입니다. 파주·양주·용인 처인구의 단지별 매물수·최저호가는 금일 재확인하지 않았습니다.","seoul_2026_12_25":{"method":"검색창에서 '강남구' 선택(서울시 강남구) 후 '전체 지도'로 전환, zoom 10 (스크린샷 상 서울 전역·남양주·하남·광주·과천·안양·성남 일대 포함, 5km 스케일)에서 조건 충족 요약 버튼('매물 N 단지 M') 탐색","result":"버튼 없음 → 서울 0건 (12/24 결론 유지). 단, zoom 10 한 화면 관찰 기준이며 구별 25곳 직접 선택 확인은 아님.","note":"검색창에 '서울'/'서울특별시'를 입력하면 구 단위(종로구·강남구 등)만 제안되고 시 단위 통합 선택은 없었음.","screenshot":"browser/seoul_zoom10-2026-12-25-075106.png"}},"caveats":["방 4개 이상 필터는 매물(중개사 등록) 기준으로 적용됩니다. 한빛마을5단지캐슬앤칸타빌 150.52A(전용 118.72A)는 단지정보의 방/욕실이 '3/2개'로 표기되나 매물 설명은 '방4개'로 등록되어 필터에 포함됩니다(표기 엇갈림).","김포시 1차 조회 시 세대수(1,000세대~) 필터가 일시적으로 풀려 194건/7단지가 나왔으나, 세대수 필터를 다시 적용해 93건/2단지로 확정했습니다.","파주한양수자인리버팰리스(108512)·양주옥정신도시디에트르프레스티지(127905)는 네이버 단지번호까지 확인했으나, 상세 주소·동수·주차대수·40평대 실거래는 이번 조사에서 직접 확인하지 못했습니다.","지도 필터 조회는 확대 수준/화면 위치에 따라 잡히는 범위가 달라질 수 있어, 0건 권역은 확인된 범위 안의 결론입니다."],"day_over_day":{"date":"2026-12-25","hypothesis_4_check":{"김포_한강신도시중흥S-클래스파크애비뉴":"최저 호가 4억 5,000 유지(변동 없음), 4.5억 매물 3건 존재(606동 133C 2건, 606동 133A 1건). 전일 4.5억이던 615동 133A 저/18층 매물은 목록에서 사라짐(거래/철회 미확인). 김포 매물 88건(-5). 추가 급매 하락 없음.","평택_효성해링턴플레이스2단지":"최저 호가 4억 4,000 유지(221동 138A 저층, 변동 없음). 평택시 매물 38건(변동 없음). 추가 급매 하락 없음. 일부 매물 집주인확인 일자 12.25 갱신."},"district_counts":[{"district":"평택시","prev":38,"now":38},{"district":"김포시","prev":93,"now":88},{"district":"파주시","prev":22,"now":23},{"district":"양주시","prev":16,"now":18},{"district":"용인시 처인구","prev":5,"now":5}],"total_prev":174,"total_now":172},"six_eok_scan_2026_12_25":{"note":"dealPrice=600000000-699990000(6억~6억 9,999만)으로 필터를 바꿔 동일 조건(공급132~165㎡·방4이상·욕실2·1000세대~·사용승인 ~15년·매매)으로 직접 조회.","지역별":[{"region":"경기도 평택시","listings":3,"complexes":2,"new_complexes":["더샵지제역센트럴파크(1BL)","평택석정공원화성파크드림"],"sample_listings":["더샵지제역센트럴파크(1BL) 101동 138㎡(전용106.58) 3/27층 남동향 매매 6억 8,000 (집주인확인 2026.12.23, 중개사 6곳)","더샵지제역센트럴파크(1BL) 101동 138㎡ 고/27층 남서향 매매 6억 6,000~6억 9,000 (확인 2026.12.19)","평택석정공원화성파크드림 106동 143㎡(전용110.93) 고/28층 남동향 매매 6억 1,030 (확인 2026.12.21)"]},{"region":"경기도 김포시","listings":18,"complexes":5,"new_complexes":["한강센트럴자이1단지","한강신도시롯데캐슬","힐스테이트리버시티1단지"],"existing_complexes_with_6eok":["한강신도시중흥S-클래스파크애비뉴","중봉마을신안실크밸리"],"sample_listings":["한강센트럴자이1단지 104동 132㎡(전용100.2) 25/26층 남향 매매 6억 8,000~7억 2,000 (확인 2026.12.24)","한강신도시롯데캐슬 309동 161B㎡(전용122.84B) 12/29층 남향 매매 6억 6,000~7억 6,000 (확인 2026.12.23) · 308동 161B 15/23층 6억 8,500 · 309동 159A 25/29층 6억 9,000","힐스테이트리버시티1단지 119동 133B㎡(전용102.98B) 4/21층 매매 6억 9,000 · 110동 133B 저/17층 6억 8,000","중봉마을신안실크밸리 303동 156㎡ 4/10층 6억 · 309동 17/18층 6억 · 306동 8/17층 6억 5,000 · 314동 12/15층 6억 · 313동 5/17층 6억","한강신도시중흥S-클래스파크애비뉴 606동 139㎡ 22/26층 6억 (확인 2026.12.19) · 608동 139㎡ 중/25층 6억 3,000 (확인 2026.12.18)"]},{"region":"경기도 파주시","listings":45,"complexes":2,"new_complexes":[],"existing_complexes_with_6eok":["해솔마을7단지롯데캐슬","한빛마을5단지캐슬앤칸타빌"],"sample_listings":["해솔마을7단지롯데캐슬 713동 142A㎡ 30/30층 남서향 매매 6억 (확인 2026.12.24)","해솔마을7단지롯데캐슬 713동 142A㎡ 2/20층 남동향 매매 6억 (확인 2026.12.23)","해솔마을7단지롯데캐슬 709동 144C㎡ 14/30층 남동향 매매 6억 6,000","한빛마을5단지캐슬앤칸타빌 515동 151B㎡ 1/20층 매매 6억 · 518동 150A 중/30층 6억 (확인 2026.12.24)","한빛마을5단지캐슬앤칸타빌 502동 150A㎡ 중/25층 남동향 매매 6억 9,000"]},{"region":"경기도 양주시","listings":74,"complexes":2,"new_complexes":["양주옥정신도시대방노블랜드더시그니처"],"existing_complexes_with_6eok":["양주옥정신도시디에트르프레스티지"],"sample_listings":["양주옥정신도시대방노블랜드더시그니처 1208동 141C㎡(전용117.97C) 14/30층 남동향 매매 6억 4,900~6억 7,000 (확인 2026.12.24, 중개사 42곳)","양주옥정신도시대방노블랜드더시그니처 1213동 141A㎡ 5/30층 매매 6억 3,000 (확인 2026.12.24)","양주옥정신도시대방노블랜드더시그니처 1207동 141C㎡ 12/30층 매매 6억 6,000 · 1207동 141A 8/30층 6억 9,000","양주옥정신도시디에트르프레스티지 212동 132A㎡ 7/24층 매매 6억~6억 2,000 · 211동 133B 저/25층 6억 · 210동 132A 22층 6억 4,000"]},{"region":"경기도 용인시 처인구","listings":7,"complexes":3,"new_complexes":"단지명 미확인","note":"지도 요약 버튼 '처인구 매물7 단지3'. 4~5억대 2개 단지(e편한세상용인한숲시티3·6단지) 외 1개 단지가 추가된 것으로 보이나 단지명·상세 미확인."},{"region":"서울특별시","result":"미확인 (금일 재확인 미실시; 12/24 기준 0건)"}],"caveat":"6억대 수치는 필터(매매가 6억~6억 9,999만) 변경 후 지도 요약 버튼으로 조회한 값이며, 단지 상세(세대수·준공·방/욕실)는 별도 확인하지 않았습니다. '신규 후보'는 4~5억대 10개 단지 목록에 없는 단지를 뜻합니다(곧 조건 충족을 의미). 기존 complexes 배열(4~5억대 10개 단지)에는 포함하지 않았습니다."},"dongtan_forecast":{"as_of":"2026-12-25","anchor_price_eok":8.5,"anchor_note":"동탄2 대표 40평대(e편한세상동탄 115A·116B 최저 호가 8.5억) 기준 환산","disclaimer":"예측 곡선·확률 가중치는 2026-12-25 기준 실데이터를 바탕으로 구성한 주관적 시나리오 추정치입니다(통계적 확정 예측 아님).","history_series":[{"quarter":"2021Q4","reference_month":"2021-12","index_2026_06_100":107.5,"index_2026Q4_100":100.35,"note":""},{"quarter":"2022Q1","reference_month":"2022-03","index_2026_06_100":106.3,"index_2026Q4_100":99.23,"note":""},{"quarter":"2022Q2","reference_month":"2022-06","index_2026_06_100":104.6,"index_2026Q4_100":97.65,"note":""},{"quarter":"2022Q3","reference_month":"2022-09","index_2026_06_100":101.2,"index_2026Q4_100":94.47,"note":""},{"quarter":"2022Q4","reference_month":"2022-12","index_2026_06_100":92.7,"index_2026Q4_100":86.54,"note":""},{"quarter":"2023Q1","reference_month":"2023-03","index_2026_06_100":83.4,"index_2026Q4_100":77.86,"note":""},{"quarter":"2023Q2","reference_month":"2023-06","index_2026_06_100":84.7,"index_2026Q4_100":79.07,"note":""},{"quarter":"2023Q3","reference_month":"2023-09","index_2026_06_100":89.0,"index_2026Q4_100":83.08,"note":""},{"quarter":"2023Q4","reference_month":"2023-12","index_2026_06_100":89.9,"index_2026Q4_100":83.92,"note":""},{"quarter":"2024Q1","reference_month":"2024-03","index_2026_06_100":89.4,"index_2026Q4_100":83.46,"note":""},{"quarter":"2024Q2","reference_month":"2024-06","index_2026_06_100":89.7,"index_2026Q4_100":83.74,"note":""},{"quarter":"2024Q3","reference_month":"2024-09","index_2026_06_100":91.6,"index_2026Q4_100":85.51,"note":""},{"quarter":"2024Q4","reference_month":"2024-12","index_2026_06_100":92.2,"index_2026Q4_100":86.07,"note":""},{"quarter":"2025Q1","reference_month":"2025-03","index_2026_06_100":92.2,"index_2026Q4_100":86.07,"note":""},{"quarter":"2025Q2","reference_month":"2025-06","index_2026_06_100":92.6,"index_2026Q4_100":86.45,"note":""},{"quarter":"2025Q3","reference_month":"2025-09","index_2026_06_100":92.6,"index_2026Q4_100":86.45,"note":""},{"quarter":"2025Q4","reference_month":"2025-12","index_2026_06_100":94.2,"index_2026Q4_100":87.94,"note":""},{"quarter":"2026Q1","reference_month":"2026-03","index_2026_06_100":95.7,"index_2026Q4_100":89.34,"note":""},{"quarter":"2026Q2","reference_month":"2026-06","index_2026_06_100":100.0,"index_2026Q4_100":93.35,"note":""},{"quarter":"2026Q3","reference_month":"2026-09","index_2026_06_100":103.9,"index_2026Q4_100":96.99,"note":""},{"quarter":"2026Q4","reference_month":"2026-11","index_2026_06_100":107.12,"index_2026Q4_100":100.0,"note":"2026Q4는 2026-11 월간값(107.12) 기준(12월 주간은 별도)"}],"weighted_path":[{"quarter":"2027Q1","index_2026Q4_100":99.31,"implied_price_eok_from_8_5":8.44},{"quarter":"2027Q2","index_2026Q4_100":97.52,"implied_price_eok_from_8_5":8.29},{"quarter":"2027Q3","index_2026Q4_100":95.58,"implied_price_eok_from_8_5":8.12},{"quarter":"2027Q4","index_2026Q4_100":94.23,"implied_price_eok_from_8_5":8.01},{"quarter":"2028Q1","index_2026Q4_100":93.8,"implied_price_eok_from_8_5":7.97},{"quarter":"2028Q2","index_2026Q4_100":93.97,"implied_price_eok_from_8_5":7.99},{"quarter":"2028Q3","index_2026Q4_100":94.33,"implied_price_eok_from_8_5":8.02},{"quarter":"2028Q4","index_2026Q4_100":94.75,"implied_price_eok_from_8_5":8.05},{"quarter":"2029Q1","index_2026Q4_100":95.52,"implied_price_eok_from_8_5":8.12},{"quarter":"2029Q2","index_2026Q4_100":96.68,"implied_price_eok_from_8_5":8.22},{"quarter":"2029Q3","index_2026Q4_100":97.84,"implied_price_eok_from_8_5":8.32},{"quarter":"2029Q4","index_2026Q4_100":98.67,"implied_price_eok_from_8_5":8.39}],"weighted_stats":{"end_2029Q4_index":98.67,"end_2029Q4_vs_2026Q4_pct":-1.3,"end_2029Q4_price_eok":8.39,"trough_index":93.8,"trough_quarter":"2028Q1","trough_vs_2026Q4_pct":-6.2,"trough_price_eok":7.97},"scenarios":{"base":{"label":"기본 — 고금리 장기화 속 상승분 소화(눌림목 조정 후 횡보·완만 회복)","prob_pct":40.0,"stats":{"end_2029Q4_index":100.0,"end_2029Q4_vs_2026Q4_pct":0.0,"end_2029Q4_price_eok":8.5,"trough_index":94.0,"trough_quarter":"2027Q4","trough_vs_2026Q4_pct":-6.0,"trough_price_eok":7.99,"peak_index":100.0,"peak_quarter":"2029Q4"},"series":[{"quarter":"2027Q1","index_2026Q4_100":99.0,"change_from_prev_pct":-1.0,"implied_price_eok_from_8_5":8.41},{"quarter":"2027Q2","index_2026Q4_100":96.5,"change_from_prev_pct":-2.53,"implied_price_eok_from_8_5":8.2},{"quarter":"2027Q3","index_2026Q4_100":94.5,"change_from_prev_pct":-2.07,"implied_price_eok_from_8_5":8.03},{"quarter":"2027Q4","index_2026Q4_100":94.0,"change_from_prev_pct":-0.53,"implied_price_eok_from_8_5":7.99},{"quarter":"2028Q1","index_2026Q4_100":94.5,"change_from_prev_pct":0.53,"implied_price_eok_from_8_5":8.03},{"quarter":"2028Q2","index_2026Q4_100":95.5,"change_from_prev_pct":1.06,"implied_price_eok_from_8_5":8.12},{"quarter":"2028Q3","index_2026Q4_100":96.5,"change_from_prev_pct":1.05,"implied_price_eok_from_8_5":8.2},{"quarter":"2028Q4","index_2026Q4_100":97.0,"change_from_prev_pct":0.52,"implied_price_eok_from_8_5":8.24},{"quarter":"2029Q1","index_2026Q4_100":97.5,"change_from_prev_pct":0.52,"implied_price_eok_from_8_5":8.29},{"quarter":"2029Q2","index_2026Q4_100":98.5,"change_from_prev_pct":1.03,"implied_price_eok_from_8_5":8.37},{"quarter":"2029Q3","index_2026Q4_100":99.5,"change_from_prev_pct":1.02,"implied_price_eok_from_8_5":8.46},{"quarter":"2029Q4","index_2026Q4_100":100.0,"change_from_prev_pct":0.5,"implied_price_eok_from_8_5":8.5}],"triggers":["한국은행 기준금리가 2027년 상반기 3.50~3.75%에서 피크(피치 전망 3.75%)를 찍고 동결로 전환, 2028년 인하 기대가 형성된다","연준 최종금리 4.50~4.75% 부근에서 2027년 말~2028년 중반 동결/인하 전환","동탄구 규제지역(LTV 40%)·토지거래허가구역(2027-12-31까지)이 유지되어 투자 수요가 억제되지만 급매물은 소진된다","GTX-A 전구간 연결(2027년 5~6월)은 이미 가격에 상당 부분 선반영되어 추가 상승 탄력이 제한적이다","삼성전자 반도체 호황은 유지되나 2026년(+14%) 같은 급등세는 기저효과로 둔화된다","2027~2029 화성 입주물량이 적정물량의 41%(9,813세대)로 부족해 하방을 지지한다"],"invalidations":["2027년 1분기 금통위에서 기준금리가 동결 또는 인하되고 주간 지수가 3개월 연속 +0.3% 이상 상승하면 상방(bull)으로 이행","월간 매매지수가 전고점(2021-12, 107.5)을 뚜렷하게 상회(예: 112 이상)하고 거래량이 월 1,200건을 회복하면 하락 조정 시나리오 폐기","전세가율이 62%를 넘고 전세가격 상승률이 매매를 6개월 이상 앞서면 상승 사이클 연장으로 판단"],"low_rationale":"2026년 11월 KB 동탄구 월간 +4.32%, 주간 46주 연속 상승은 단기 과열 신호다. 금리 인상 여력(한은 3.25%→3.75%)과 규제(토허구역·DSR)가 겹쳐 2027년 중 -5~7% 조정 후 2028년부터 완만히 회복하는 경로를 기본값으로 둔다."},"bear":{"label":"약세 — 추가 긴축 장기화 + 반도체 수출통제·둔화 + 규제 강화 겹침 (2022~23년 축소판, -15~20%)","prob_pct":25.0,"stats":{"end_2029Q4_index":86.0,"end_2029Q4_vs_2026Q4_pct":-14.0,"end_2029Q4_price_eok":7.31,"trough_index":81.0,"trough_quarter":"2028Q4","trough_vs_2026Q4_pct":-19.0,"trough_price_eok":6.88,"peak_index":98.0,"peak_quarter":"2027Q1"},"series":[{"quarter":"2027Q1","index_2026Q4_100":98.0,"change_from_prev_pct":-2.0,"implied_price_eok_from_8_5":8.33},{"quarter":"2027Q2","index_2026Q4_100":94.0,"change_from_prev_pct":-4.08,"implied_price_eok_from_8_5":7.99},{"quarter":"2027Q3","index_2026Q4_100":90.0,"change_from_prev_pct":-4.26,"implied_price_eok_from_8_5":7.65},{"quarter":"2027Q4","index_2026Q4_100":86.5,"change_from_prev_pct":-3.89,"implied_price_eok_from_8_5":7.35},{"quarter":"2028Q1","index_2026Q4_100":84.0,"change_from_prev_pct":-2.89,"implied_price_eok_from_8_5":7.14},{"quarter":"2028Q2","index_2026Q4_100":82.5,"change_from_prev_pct":-1.79,"implied_price_eok_from_8_5":7.01},{"quarter":"2028Q3","index_2026Q4_100":81.5,"change_from_prev_pct":-1.21,"implied_price_eok_from_8_5":6.93},{"quarter":"2028Q4","index_2026Q4_100":81.0,"change_from_prev_pct":-0.61,"implied_price_eok_from_8_5":6.88},{"quarter":"2029Q1","index_2026Q4_100":82.0,"change_from_prev_pct":1.23,"implied_price_eok_from_8_5":6.97},{"quarter":"2029Q2","index_2026Q4_100":83.5,"change_from_prev_pct":1.83,"implied_price_eok_from_8_5":7.1},{"quarter":"2029Q3","index_2026Q4_100":85.0,"change_from_prev_pct":1.8,"implied_price_eok_from_8_5":7.22},{"quarter":"2029Q4","index_2026Q4_100":86.0,"change_from_prev_pct":1.18,"implied_price_eok_from_8_5":7.31}],"triggers":["한국은행 기준금리 4.00% 이상(시장 전망 3.75%를 상회) 또는 연준 4.75~5.00% 이상","미 10년물 5.5% 이상 지속 → 시중 주담대 6%대 진입, 가계대출 급감","미국 반도체 수출통제(매치법·VEU 철회) 발효·관세 부과로 삼성전자 메모리·파운드리 실적 둔화 또는 투자 축소","규제지역·토허구역 유지 + 2027-01-01 DSR 소득산정 강화·고위험 주담대 자본규제로 대출 한도 축소","거래량이 월 300건 아래로 위축(2026-07~08 254·241건의 재현)되며 호가만 남고 실거래가 하락","전세가율이 50% 아래로 하락하고 입주 물량(2028년 4,020세대)과 전세 물건이 겹친다"],"invalidations":["2027년 상반기 기준금리 동결·인하 + GTX-A 연결 후 월간 지수가 상승 전환","삼성전자 DS 분기 영업이익이 2026년 3분기(106.5조) 대비 50% 이상 유지되고 HBM4E 증설이 계획대로 진행","전세가격지수가 매매지수보다 빠르게 상승해 전세가율 58% 이상 유지"],"low_rationale":"2021~2023년 하락의 절반 정도(-19%) 규모. 금리 3.25%에서 4%대 초반까지의 추가 긴축은 2022년(0.5%→3.5%)보다 폭이 작아 같은 -22~45% 하락이 재현되기 어렵다는 가정."},"severe_crash":{"label":"극단 폭락 스트레스 — 2022~23년급 이상 충격 재현 (-30~35%, 5~6억대 진입)","prob_pct":7.0,"stats":{"end_2029Q4_index":71.0,"end_2029Q4_vs_2026Q4_pct":-29.0,"end_2029Q4_price_eok":6.04,"trough_index":66.0,"trough_quarter":"2028Q4","trough_vs_2026Q4_pct":-34.0,"trough_price_eok":5.61,"peak_index":97.0,"peak_quarter":"2027Q1"},"series":[{"quarter":"2027Q1","index_2026Q4_100":97.0,"change_from_prev_pct":-3.0,"implied_price_eok_from_8_5":8.24},{"quarter":"2027Q2","index_2026Q4_100":92.0,"change_from_prev_pct":-5.15,"implied_price_eok_from_8_5":7.82},{"quarter":"2027Q3","index_2026Q4_100":86.0,"change_from_prev_pct":-6.52,"implied_price_eok_from_8_5":7.31},{"quarter":"2027Q4","index_2026Q4_100":80.0,"change_from_prev_pct":-6.98,"implied_price_eok_from_8_5":6.8},{"quarter":"2028Q1","index_2026Q4_100":74.0,"change_from_prev_pct":-7.5,"implied_price_eok_from_8_5":6.29},{"quarter":"2028Q2","index_2026Q4_100":70.0,"change_from_prev_pct":-5.41,"implied_price_eok_from_8_5":5.95},{"quarter":"2028Q3","index_2026Q4_100":67.0,"change_from_prev_pct":-4.29,"implied_price_eok_from_8_5":5.7},{"quarter":"2028Q4","index_2026Q4_100":66.0,"change_from_prev_pct":-1.49,"implied_price_eok_from_8_5":5.61},{"quarter":"2029Q1","index_2026Q4_100":66.5,"change_from_prev_pct":0.76,"implied_price_eok_from_8_5":5.65},{"quarter":"2029Q2","index_2026Q4_100":68.0,"change_from_prev_pct":2.26,"implied_price_eok_from_8_5":5.78},{"quarter":"2029Q3","index_2026Q4_100":69.5,"change_from_prev_pct":2.21,"implied_price_eok_from_8_5":5.91},{"quarter":"2029Q4","index_2026Q4_100":71.0,"change_from_prev_pct":2.16,"implied_price_eok_from_8_5":6.04}],"triggers":["금리·신용 충격: 한국 기준금리 4.0% 초반 + 연준 5%대, 또는 국내 신용경색·PF 부실 재현","반도체 수출통제 발효 + 글로벌 AI 투자 버블 붕괴로 삼성전자·SK하이닉스 실적 급락(동탄 수요 기반인 성과급·고용 위축)","전세가율 45%대 붕괴·역전세 대량 발생(2023년 재현), 깡통전세·보증사고 급증","경매 물건 급증(화성 경매 월 1,000건 이상)과 낙찰가율 70%대 하락, 급매물 2만 건 이상 적체","정책 실기: 토허구역·규제 유지 중 금리 인상이 겹치거나, 반대로 규제 전면 해제 후 공급 폭탄·패닉셀","2028년 입주 물량(동탄구 3,061세대, 산척 2,291세대)과 전세 만기 물량이 겹침"],"invalidations":["2027년 금리 동결·인하 전환, 월간 지수 반등","삼성전자 분기 실적 사상 최대 유지 + HBM4E 2027년 3월 양산 확대","거래량 월 500건 이상 유지, 경매 낙찰가율 90% 이상 유지"],"low_rationale":"2022~23년 화성시 지수 -22.7%(2021-12 107.5 → 2023-04 83.1), 동탄 대표 단지 84~115㎡ 실거래 -30~45% 사례를 하한으로 삼았다. 8.5억 기준 5.6억 저점(-34%)이 이 시나리오의 중심값이며, 4~5억대(전용 84~102㎡ 40평대)는 이 시나리오에서도 대부분 도달하지 않는다."},"bull":{"label":"강세 — 금리 피크아웃(2027말~2028) + GTX-A 전구간 연결 + 반도체 호황 지속 + 입주 부족","prob_pct":28.0,"stats":{"end_2029Q4_index":115.0,"end_2029Q4_vs_2026Q4_pct":15.0,"end_2029Q4_price_eok":9.78,"trough_index":101.5,"trough_quarter":"2027Q1","trough_vs_2026Q4_pct":1.5,"trough_price_eok":8.63,"peak_index":115.0,"peak_quarter":"2029Q4"},"series":[{"quarter":"2027Q1","index_2026Q4_100":101.5,"change_from_prev_pct":1.5,"implied_price_eok_from_8_5":8.63},{"quarter":"2027Q2","index_2026Q4_100":103.5,"change_from_prev_pct":1.97,"implied_price_eok_from_8_5":8.8},{"quarter":"2027Q3","index_2026Q4_100":104.5,"change_from_prev_pct":0.97,"implied_price_eok_from_8_5":8.88},{"quarter":"2027Q4","index_2026Q4_100":105.0,"change_from_prev_pct":0.48,"implied_price_eok_from_8_5":8.93},{"quarter":"2028Q1","index_2026Q4_100":106.5,"change_from_prev_pct":1.43,"implied_price_eok_from_8_5":9.05},{"quarter":"2028Q2","index_2026Q4_100":108.0,"change_from_prev_pct":1.41,"implied_price_eok_from_8_5":9.18},{"quarter":"2028Q3","index_2026Q4_100":109.5,"change_from_prev_pct":1.39,"implied_price_eok_from_8_5":9.31},{"quarter":"2028Q4","index_2026Q4_100":111.0,"change_from_prev_pct":1.37,"implied_price_eok_from_8_5":9.44},{"quarter":"2029Q1","index_2026Q4_100":112.0,"change_from_prev_pct":0.9,"implied_price_eok_from_8_5":9.52},{"quarter":"2029Q2","index_2026Q4_100":113.0,"change_from_prev_pct":0.89,"implied_price_eok_from_8_5":9.61},{"quarter":"2029Q3","index_2026Q4_100":114.0,"change_from_prev_pct":0.88,"implied_price_eok_from_8_5":9.69},{"quarter":"2029Q4","index_2026Q4_100":115.0,"change_from_prev_pct":0.88,"implied_price_eok_from_8_5":9.78}],"triggers":["한국은행 기준금리가 2027년 상반기 3.50%에서 피크아웃하고 2028년부터 인하 전환","GTX-A 전구간 연결(2027년 5~6월, 삼성역 무정차)로 동탄→서울역 30분대 진입, 서울·용산 수요 유입","삼성전자·SK하이닉스 메모리 호황 지속(삼성 DS 2026년 3분기 영업이익 106.5조, 2027년 3월 HBM4E 양산 확대) → 성과급·소비·투자 유지","2027~2029 화성 입주물량 부족(적정물량의 41%) + 신축 분양가 상승(동탄그웬160 8.7억~)이 기존 아파트 가격을 지지","동탄구 규제지역 해제 또는 토허구역 완화(2027-12-31 만료 전후)로 규제 해제 기대","청약 대기 수요 확인(금강펜테리움 6차 무순위 7세대 6,089건, 869.9:1)"],"invalidations":["2027년 1~2분기 추가 금리 인상(3.75% 초과) 또는 연준 4.75% 이상 인상","월간 지수가 2개월 연속 하락하거나 거래량이 월 400건 아래로 위축","반도체 수출통제 발효·관세 부과로 삼성전자 실적 전망 하향"],"low_rationale":"금리 피크아웃과 GTX-A 개통, 반도체 호황이 겹치면 2026년 랠리(+14.2% YoY)가 2027~2029년에도 이어질 수 있다. 다만 이미 46주 연속 상승·KB 월간 +4.32%로 단기 과열이어서, 상승 전에 소폭(0~-2%) 조정이 있을 것으로 본다."}},"rough_target_probabilities":[{"event":"2027~2029년 중 어느 시점이든 40평대 8.5억 → 6.0억 이하 (-29.4%)","probability_pct":"약 8~12%","basis":"severe_crash(7%) 전 구간 + bear(25%)의 꼬리. 주관적 추정"},{"event":"2027~2029년 중 어느 시점이든 40평대 8.5억 → 5.0억 이하 (-41.2%)","probability_pct":"약 3~5%","basis":"severe_crash의 하단을 -34%로 잡았으므로 5.0억 도달은 별도 극단 조건. 주관적 추정"},{"event":"2029년 말까지 40평대 8.5억 → 7.0억 이하 (-17.6%)","probability_pct":"약 30~35%","basis":"bear + severe_crash 합(32%). 주관적 추정"}],"kpis":{"current_index":107.12,"vs_peak_pct":-0.4,"yoy_pct":14.2,"weekly_streak":46,"kb_mom_pct":4.32,"prev_crash_index_pct":-22.7,"prev_crash_months":16,"prev_crash_range":"개별 -30~45%","jeonse_ratio":"58~59.8%","unsold_hwaseong":52,"supply_ratio_27_29":"적정의 41%"},"signals":[{"name":"금리·유동성","status":"risk","tag":"하방 압력","metric":"한은 3.25% · 미 10Y 5.04%","detail":"11-26 인상 후 2027 상반기 3.50~3.75% 추가 인상 경계, 은행 주담대 4.98%(10월 가중평균)"},{"name":"대출·규제","status":"risk","tag":"하방 압력","metric":"LTV 40% · 토허구역 ~27년말","detail":"동탄구 규제지역(한도 6억)·스트레스 DSR 3%p·2027-01 소득산정 강화"},{"name":"거래량·경매","status":"neutral","tag":"혼조","metric":"월 570건 · 낙찰가율 95.1%","detail":"6월 2,674건→7~8월 241건 급감 후 11월 회복. 경매 12개월 4,823건(+51.6%)이나 낙찰가율은 높음"},{"name":"반도체·고용","status":"neutral","tag":"양방향","metric":"삼성 DS 106.5조 vs 수출통제","detail":"성과급·설비투자 76.8조가 강력한 버팀목이나, 미 수출통제법·관세 경고는 하방 변수"},{"name":"전세가율·역전세","status":"support","tag":"하방 지지","metric":"58~59.8% (역전세 X)","detail":"2022~23년 투매의 원인인 역전세 대량 발생과 달리 전세가격이 동행 상승 중"},{"name":"입주·미분양","status":"support","tag":"하방 지지","metric":"27~29 적정 41% · 미분양 52호","detail":"화성 3년 9,813세대 공급 부족, GTX-A 전구간(2027 상반기)·금강 무순위 869.9:1 대기 수요"}],"benchmark_complexes":[{"name":"e편한세상동탄 (84.2㎡)","peak":"7.87억 (21-09)","trough":"5.5억 (26-02*)","now":"7.9억 (26-12)","note":"40평대 115A·116B 최저 호가 8.5억"},{"name":"하우스디더레이크 (59㎡)","peak":"8.9억 (21-10)","trough":"5.0억 (22-10, -43.8%)","now":"10.0억 (26-12)","note":"84㎡ 11.99억 (26-10)"},{"name":"동탄역롯데캐슬 (84㎡)","peak":"14억 (22)","trough":"—","now":"22.25억 (26-06)","note":"102㎡ 26.5억 (26-07)"},{"name":"시범다은 월드메르디앙 (84㎡)","peak":"평당 3,508만 (21)","trough":"평당 2,818만 (23)","now":"12.7억 (26-11 신고가)","note":"동탄1 대표"}]}}</script>
+<script id="seed" type="application/json">{"generated_at":"2026-12-25","source":"네이버페이 부동산 (fin.land.naver.com) 지도 필터 + 지역 매물 목록(가격순) + 단지 탭 (2026-12-25 07:45~08:00 KST 직접 확인)","query_filters":{"trade_types":"매매 (A1)","real_estate_types":"아파트, 재건축, 아파트 분양권 (A01-A04-B01)","deal_price":"4억 ~ 5억 9,999만원 (400000000-599990000)","space":"공급면적 132 ~ 165㎡ (40평대, space=132-165)","room_count":"방 4개 이상 (RCF04)","bath_room_count":"욕실 2개 (RCF02)","household_number":"1,000세대 이상 (householdNumber=1000-Infinity)","approval_elapsed_year":"사용승인 15년 이하 (approvalElapsedYear=0-15, 2011년 이후)","url_example":"https://fin.land.naver.com/map?tradeTypes=A1&realEstateTypes=A01-A04-B01&dealPrice=400000000-599990000&space=132-165&roomCount=RCF04&bathRoomCount=RCF02&householdNumber=1000-Infinity&approvalElapsedYear=0-15"},"summary":{"districts_with_matches":5,"complexes_with_matches":10,"listings_total":172,"by_district":[{"district":"경기도 평택시","listings":38,"complexes":2,"prev_listings":38,"delta":0},{"district":"경기도 김포시","listings":88,"complexes":2,"prev_listings":93,"delta":-5},{"district":"경기도 파주시","listings":23,"complexes":3,"prev_listings":22,"delta":1},{"district":"경기도 양주시","listings":18,"complexes":1,"prev_listings":16,"delta":2},{"district":"경기도 용인시 처인구","listings":5,"complexes":2,"prev_listings":5,"delta":0}],"seoul":"오늘 서울 전역 재확인 미완 (12/24: 0건 기준 유지, 아래 sweep 참조)"},"complexes":[{"name":"평택효성해링턴플레이스2단지","complex_id":114272,"link":"https://fin.land.naver.com/complexes/114272","region":"경기도 평택시 소사동","address":"경기도 평택시 소사3로 22 (소사동)","households":2530,"approval_date":"2019.6.25 (8년차)","buildings":28,"floors":"10~30층","parking":"3,054대 (세대당 1.2대)","far_bcr":"용적률 193% / 건폐율 13%","heating":"지역난방/열병합","builder":"효성중업(주)","total_listings":{"매매":233,"전세":12,"월세":7},"matched_listings":28,"matched_price_range":"4억 4,000 ~ 5억 5,000 (12/25 가격순 목록 최저 221동 138A 저층 4억 4,000 — 전일과 동일)","matched_types":[{"type":"138.76A㎡ (전용 103.98A)","rooms_baths":"4/2","households_of_type":77,"listings_in_type":14},{"type":"139.82B㎡ (전용 103.74B)","rooms_baths":"4/2","households_of_type":77,"listings_in_type":17}],"recent_transactions":{"138.76A":["2026.8.8 4억 7,000 (최근)","2026.6.2 211동 25층 4억 5,000 (3년 최저)","2026.3.16 226동 12층 4억 7,000","3년 최고 5억 2,000 (24.5)"],"139.82B":["2026.11.27 6층 4억 7,000 (최근)","2026.10.26 211동 20층 4억 6,000","2026.9.12 226동 11층 4억 4,700 (3년 최저)","3년 최고 5억 1,300 (24.8)"]},"market_price_kr":"2026.12 한국부동산원: 138.76A·139.82B 모두 최고 5억 3,000 / 최저 4억 5,000 / 일반평균 4억 9,000, 전세가율 68~69%","representative_listings":["221동 138A㎡ 저/30층 남동향, 매매 4억 4,000 (최저가, 전일과 동일 — 12/25 가격순 목록 최상단)","211동 138A㎡ 29/30층 남동향, 매매 4억 5,500 (전일과 동일)","211동 138A㎡ 21/30층 남동향, 매매 4억 6,000, 집주인확인매물 2026.12.25 (전일 12.18)","226동 138A㎡ 4억 7,000 (12/25 목록 상위)","221동 139B㎡ 28/30층 남동향, 매매 4억 8,000 (전일과 동일)","221동 139B㎡ 고/30층 남동향, 매매 5억 5,000 (최고가 표본, 전일과 동일)"],"notes":"평택시 매물 38건 중 28건. 전 매물 남동향·30층 내외.","matched_listings_note":"12/25: 평택시 합계 38건(2단지, 전일과 동일), 단지별 재확인 미실시(전일 28건)","change_vs_prev_day":"최저 호가 4억 4,000 유지(변동 없음). 급매 추가 하락 없음. 집주인확인 일자만 12.25로 갱신된 매물 있음."},{"name":"평택장안마을코오롱하늘채","complex_id":103105,"link":"https://fin.land.naver.com/complexes/103105","region":"경기도 평택시 장안동","address":"경기도 평택시 장안동 (도로명 주소 상세 미확인)","households":1943,"approval_date":"2013.4 (14년차)","buildings":null,"parking":null,"far_bcr":"용적률 193% / 건폐율 16%","total_listings":{"매매":126,"전세":11,"월세":10},"matched_listings":10,"matched_price_range":"4억 ~ 4억 2,000","matched_types":[{"type":"138.9㎡ (전용 114.31)","rooms_baths":"4/2","households_of_type":140,"fee":"관리비 32만4,982원(2026.7), 공시가격 2억1,000~2억3,900"}],"recent_transactions":{"138.9":["2026.9.10 1018동 8층 3억 8,000 (최근)","2026.8.20 1005동 18층 3억 8,000","2026.3.6 1005동 7층 3억 9,800","3년 최고 4억 4,500 (24.8) / 최저 3억 5,000 (26.2)"]},"market_price_kr":"2026.12 한국부동산원: 최고 4억 1,500 / 최저 3억 5,500 / 일반평균 3억 8,500, 전세가율 69~70%","representative_listings":["1005동 138㎡ 9/18층 남동향, 매매 4억, 2026.12.21, 중개사 2곳","1005동 138㎡ 2/18층 남동향, 매매 4억 2,000, 2026.12.18, 2곳","1018동 138㎡ 16/18층 남동향, 매매 4억, 2026.12.18, 3곳","1005동 138㎡ 16/18층 남동향, 매매 4억 1,000, 2026.12.14, 3곳","1018동 138㎡ 9/18층 남동향, 매매 4억, 2026.12.07, 2곳"],"notes":"평택시 매물 38건 중 10건. 전 매물 18층 단지, 남동향.","matched_listings_note":"12/25: 평택시 합계 38건(2단지, 전일과 동일)","change_vs_prev_day":"최저 호가 4억 유지(1005동 4억, 1018동 4억 다수 — 전일과 동일). 변동 없음."},{"name":"한강신도시중흥S-클래스파크애비뉴","complex_id":116199,"link":"https://fin.land.naver.com/complexes/116199","region":"경기도 김포시 장기동","address":"경기도 김포시 김포한강2로 362 (장기동)","households":1007,"approval_date":"2012.2.8 (15년차)","buildings":15,"floors":"15~26층","parking":"1,577대 (세대당 1.56대)","far_bcr":"용적률 219% / 건폐율 17%","heating":"지역난방/열병합","builder":"중흥종합건설","total_listings":{"매매":85,"전세":3,"월세":2,"note":"12/25 단지 탭 기준 (전일 89/4/2 → 매매 -4, 전세 -1)"},"matched_listings":null,"matched_price_range":"4억 5,000 ~ 미확인 (필터 상한 5억 9,999만 이내; 전일 상한 5억 7,000)","matched_types":[{"type":"133.21A㎡ (전용 107.59A)","rooms_baths":"4/2","households_of_type":420,"fee":"관리비 32만103원(2026.8), 공시가격 2억4,900~2억9,800, 해당면적 매매 38·전세 3·월세 1"},{"type":"133.25C/133.47B/139.47㎡","rooms_baths":"필터(방4·욕2)로 검증된 매물","households_of_type":null}],"recent_transactions":{"133.21A":["2026.11.8 7층 5억 (최근)","2026.10.24 21층 4억 6,000","2026.8.6 607동 18층 4억 7,300","3년 최고 5억 9,250 (24.2) / 최저 4억 3,900 (26.4)"],"3개월_평균":"4억 8,000"},"market_price_kr":"2026.12 한국부동산원: 최고 4억 9,000 / 최저 4억 5,000 / 일반평균 4억 7,000, 전세가율 71~75%","representative_listings":["606동 133C㎡(전용107.57C) 저/26층 남향, 매매 4억 5,000, 집주인확인매물 2026.12.23 — '확장형 만기협의, 입구동, 남향, 안방화장실 올수리' (최저가, 전일과 동일 매물)","606동 133C㎡ 저/26층 남향, 매매 4억 5,000, 집주인확인매물 2026.12.16 — '화이트톤 수리, 세끼고'","606동 133A㎡ 저/26층 남향, 매매 4억 5,000, 집주인확인매물 2026.11.27 — '방4 남향'","609동 133C㎡ 2/26층, 매매 4억 5,500, 2026.12.11 — '세끼고'","601동 139㎡(전용112.46) 2/20층 남향, 매매 4억 5,500, 2026.12.01 — '세끼고, 채광 좋은 남동향, 입구동, 확장형, 올수리'","613동 133A㎡ 저/20층 남동향, 매매 4억 6,000, 집주인확인매물 2026.12.24 — '세끼고, 채광좋은 남동향 입구동, 확장형, 올수리'","603동 133A㎡ 저/26층 남향, 매매 4억 6,000, 2026.12.15 — '세끼고, 올수리'","616동 133A㎡ 저/24층 남서향, 매매 4억 6,000, 2026.12.07 — '세끼고, 확장형, 남서향'","611동 133C㎡ 15/22층 남향, 매매 4억 6,800, 집주인확인매물 2026.12.24","608동 133A㎡ 6/25층 남동향, 매매 4억 7,000, 2026.12.04 — '세끼고, 올수리, 남동향, 수리 깨끗'"],"notes":"김포시 조건 충족 93건 중 73건. 매물 다수(4.5~5.7억).","matched_listings_note":"12/25 김포시 합계 88건(2단지, 전일 93건 → -5). 중흥 단독 매칭 수는 미확인(전일 73).","change_vs_prev_day":"최저 호가 4억 5,000 유지(전일과 동일한 606동 133C 저/26 매물). 전일 4.5억 매물 중 615동 133A 저/18층(4억 5,000)은 12/25 가격순 상위 30건에서 사라짐(615동 133A 2/18 4억 8,000·7/18 4억 9,000만 남음). 거래/철회 여부는 미확인. 김포시 전체 매물 93→88건(-5). 급매 추가 하락은 없음."},{"name":"중봉마을신안실크밸리","complex_id":101735,"link":"https://fin.land.naver.com/complexes/101735","region":"경기도 김포시 감정동","address":"경기도 김포시 중봉로 1-1 (감정동)","households":1074,"approval_date":"2012.12.27 (14년차)","buildings":15,"floors":"8~18층","parking":"1,780대 (세대당 1.65대)","far_bcr":"용적률 215% / 건폐율 24%","heating":"개별난방/도시가스","builder":"신안건설산업","total_listings":{"매매":64,"전세":2,"월세":1,"note":"12/25 단지 탭 기준 (전일과 동일)"},"matched_listings":20,"matched_price_range":"5억 ~ 5억 8,000","matched_types":[{"type":"156.73㎡ (전용 118.01)","rooms_baths":"필터(방4·욕2)로 검증된 매물 (단지정보 방수 직접 확인은 생략)","households_of_type":null}],"recent_transactions":{"156.73":["2026.5.9 312동 8층 5억 1,000 (최근)","2026.3.14 301동 9층 5억 5,000","2025.12.25 301동 6층 5억 4,000","3년 최고 5억 8,500 (25.8) / 최저 4억 8,000 (25.8)"]},"market_price_kr":"2026.12 한국부동산원: 최고 5억 7,000 / 최저 5억 / 일반평균 5억 3,500, 전세가율 62~63%","representative_listings":["301동 156㎡ 4/18층 남향, 매매 5억 (최저가)","312동 156㎡ 6/17층 남서향, 매매 5억 1,000, 중개사 8곳","304동 156㎡ 14/18층 남동향, 매매 5억 2,000, 중개사 3곳","313동 156㎡ 11/17층 남동향, 매매 5억 5,800, 2026.12.24, 3곳","308동 156㎡ 15/17층 남동향, 매매 5억 8,000, 2026.12.22 (최고가)"],"notes":"김포시 조건 충족 93건 중 20건. 단일 타입 156.73㎡.","matched_listings_note":"12/25: 김포시 합계 88건에 포함(단지별 배분 미확인, 전일 20건)","change_vs_prev_day":"단지 목록 최상단 매물이 314동 156.73㎡ 9/15층 남서향 5억 2,000(집주인확인 12.24) / 304동 14/18 남동향 5억 2,000으로, 전일 최저가 301동 4/18층 5억 매물이 목록에서 사라짐 → 최저 호가 5억 → 5억 2,000 상향 가능성(가격순 정렬로는 미확인)."},{"name":"해솔마을7단지롯데캐슬","complex_id":103338,"link":"https://fin.land.naver.com/complexes/103338","region":"경기도 파주시 와동동","address":"경기도 파주시 가온로 205 (와동동)","households":1880,"approval_date":"2014.11.29 (13년차)","buildings":20,"floors":"18~30층","parking":"3,033대 (세대당 1.61대)","far_bcr":"용적률 208% / 건폐율 16%","heating":"지역난방/열병합","builder":"롯데건설","total_listings":{"매매":151,"전세":6,"월세":1,"note":"12/25 단지 탭 기준, 매매 범위 4억~9억"},"matched_listings":18,"matched_price_range":"5억 3,000 ~ 5억 9,000","matched_types":[{"type":"142.8A㎡ (전용 113.72A)","rooms_baths":"필터 검증"},{"type":"144B/144C㎡ (전용 113.99/113.97)","rooms_baths":"필터 검증"},{"type":"159B㎡ (전용 126.86B)","rooms_baths":"필터 검증"}],"recent_transactions":{"142.8A":["2026.11.28 8층 5억 8,300 (최근)","3개월 평균 5억 7,650","2026.11.21 22층 5억 3,000 (최저)","2026.11.9 28층 6억 1,500","3년 최고 6억 4,500 (23.12) / 최저 5억 2,000 (26.5)"]},"market_price_kr":"2026.12 한국부동산원: 최고 6억 1,000 / 최저 5억 2,000 / 일반평균 5억 6,500, 전세가율 70~73%","representative_listings":["713동 144C㎡ 2/30층 남동향, 매매 5억 3,000, 2026.12.23, 중개사 5곳 (최저가)","708동 142A㎡ 15/30층 남서향, 매매 5억 4,000, 초급매 판상형 인테리어 입주협의","712동 144C㎡ 14/30층 남동향, 매매 5억 6,000, '세안고 타워형 호수사이조망'","713동 142A㎡ 10/30층 남서향, 매매 5억 6,000, 2026.12.23, 7곳","716동 159B㎡ 저/23층 남동향, 매매 5억 8,500, 2026.12.23, 2곳","709동 144B㎡ 7/30층 남향, 매매 5억 9,000 (최고가)"],"notes":"파주시 조건 충족 22건 중 18건. 세안고 매물·급매 포함.","change_vs_prev_day":"12/25: 단지별 개별 재확인 미실시 (지역 지도 필터 집계만 확인)","verified_2026_12_25":"단지 총매물수·가격범위만"},{"name":"한빛마을5단지캐슬앤칸타빌","complex_id":100751,"link":"https://fin.land.naver.com/complexes/100751","region":"경기도 파주시 야당동","address":"경기도 파주시 한빛로 70 (야당동)","households":2190,"approval_date":"2012.7.27 (15년차)","buildings":22,"floors":"20~30층","parking":"3,590대 (세대당 1.63대)","far_bcr":"용적률 208% / 건폐율 13%","heating":"지역난방/열병합","builder":"대원·롯데건설","total_listings":{"매매":219,"전세":5,"월세":3,"note":"12/25 단지 탭 기준, 매매 범위 4억 2,000~8억 2,000"},"matched_listings":2,"matched_price_range":"5억 8,000 ~ 6억","matched_types":[{"type":"150.52A㎡ (전용 118.72A)","rooms_baths":"단지정보 표기 3/2개 이나 중개사 매물 설명은 '방4개' (표기 엇갈림)","households_of_type":294,"fee":"관리비 36만6,733원(2026.8), 공시가격 3억2,900~4억1,700, 해당면적 매매 48"}],"recent_transactions":null,"market_price_kr":null,"representative_listings":["520동 150A㎡ 21/29층 남서향, 매매 5억 8,000 ~ 6억, 2026.12.24, 중개사 4곳 (매물설명 '방4개')","521동 150A㎡ 3/29층 남서향, 매매 5억 8,500 ~ 5억 9,000, 2026.12.24, 중개사 5곳 (매물설명 '방4개')"],"notes":"주의: 단지정보의 방/욕실 표기(3/2)와 매물 등록 방수(4개)가 다름.","change_vs_prev_day":"12/25: 단지별 개별 재확인 미실시 (지역 지도 필터 집계만 확인)","verified_2026_12_25":"단지 총매물수·가격범위만"},{"name":"파주한양수자인리버팰리스","complex_id":108512,"link":"https://fin.land.naver.com/complexes/108512","region":"경기도 파주시 문산읍","address":"경기도 파주시 문산읍 (도로명 상세 미확인)","households":1006,"approval_date":"2015.10 (12년차)","buildings":null,"parking":null,"far_bcr":"용적률 198% / 건폐율 18%","total_listings":{"매매":98,"전세":2,"월세":1,"매매범위":"2.1억~4.5억","note":"12/25 단지 탭 매매 범위 2억 1,000~4억 5,000 (6단지 아님, 매매 건수는 미확인)"},"matched_listings":2,"matched_price_range":"4억 ~ 4억 5,000","matched_types":[{"type":"136㎡ (전용 101.81)","rooms_baths":"필터 검증"},{"type":"156㎡ (전용 117.19)","rooms_baths":"필터 검증"}],"recent_transactions":null,"market_price_kr":null,"representative_listings":["106동 156㎡ 15/21층 남향, 매매 4억 5,000, 매물설명 '수자인 가장 큰 평수, 남향, 커뮤니티 연결동'","114동 136㎡ 3/16층 남서향, 매매 4억, 매물설명 '시스템에어컨4대, 펜트리, 드레스룸 설치, 욕실줄눈, LED등, 식기세척기'"],"notes":"단지번호 108512 확인(문산읍). 주소·동수·주차대수는 이번 조사에서 직접 확인하지 못했습니다.","change_vs_prev_day":"12/25: 단지별 개별 재확인 미실시 (지역 지도 필터 집계만 확인)","verified_2026_12_25":false},{"name":"양주옥정신도시디에트르프레스티지","complex_id":127905,"link":"https://fin.land.naver.com/complexes/127905","region":"경기도 양주시 옥정동","address":"경기도 양주시 옥정동 (양주옥정신도시, 도로명 상세 미확인)","households":1859,"approval_date":"2022.10 (5년차)","buildings":null,"parking":null,"far_bcr":"용적률 199% / 건폐율 11%","total_listings":{"매매":265,"전세":35,"월세":13},"matched_listings":16,"matched_price_range":"5억 4,000 ~ 6억 1,000","matched_types":[{"type":"132A㎡ (전용 106.35A)","rooms_baths":"필터 검증"},{"type":"133B/C㎡ (전용 108.25B/C)","rooms_baths":"필터 검증"}],"recent_transactions":{"112.48B_30평대":"2026.10.30 23층 4억 8,500 (최근), 시세 최고 5억 3,000 / 최저 4억 7,000 / 평균 5억"},"representative_listings":["210동 133B㎡ 16/29층 남동향, 매매 5억 8,500, 2026.12.24, 중개사 2곳","210동 133B㎡ 7/29층 남동향, 매매 5억 8,000, 2026.12.24, 중개사 12곳","210동 133B㎡ 25/29층 남동향, 매매 5억 8,000 ~ 6억, 2026.12.24","211동 133B㎡ 저/24층, 매매 5억 4,000 (최저가)","211동 132A㎡ 12/25층, 매매 5억 9,500 ~ 6억 1,000 (최고가)"],"notes":"양주시 유일 단지. 단지번호 127905 확인. 주소·동수·주차·40평대 실거래는 이번에 직접 확인하지 못했습니다.","change_vs_prev_day":"12/25: 단지별 개별 재확인 미실시 (지역 지도 필터 집계만 확인)","verified_2026_12_25":false},{"name":"e편한세상용인한숲시티3단지","complex_id":112130,"link":"https://fin.land.naver.com/complexes/112130","region":"경기도 용인시 처인구 남사읍","address":"미확인 (남사읍)","households":1449,"approval_date":"2018.6 (9년차)","buildings":null,"parking":null,"total_listings":{"매매":91,"전세":5,"월세":12,"매매범위":"2억 4,500 ~ 7억 1,000"},"matched_listings":2,"matched_price_range":"5억 4,000 ~ 6억","matched_types":[{"type":"133A㎡ (전용 97.94A)","rooms_baths":"필터 검증"}],"recent_transactions":null,"market_price_kr":null,"representative_listings":["308동 133A㎡ 20/26층 남동향, 매매 5억 7,000 ~ 6억","308동 133A㎡ 24/26층 남동향, 매매 5억 4,000 ~ 5억 6,000"],"notes":"처인구 조건 충족 5건 중 2건.","change_vs_prev_day":"12/25: 단지별 개별 재확인 미실시 (지역 지도 필터 집계만 확인)","verified_2026_12_25":false},{"name":"e편한세상용인한숲시티6단지","complex_id":112133,"link":"https://fin.land.naver.com/complexes/112133","region":"경기도 용인시 처인구 남사읍","address":"미확인 (남사읍)","households":1784,"approval_date":"2018.6 (9년차)","buildings":null,"parking":null,"total_listings":{"매매":111,"전세":6,"월세":5,"매매범위":"3억 3,000 ~ 7억 5,000"},"matched_listings":3,"matched_price_range":"5억 5,000 ~ 5억 8,000","matched_types":[{"type":"132A㎡ (전용 97.94A)","rooms_baths":"필터 검증"},{"type":"132C㎡ (전용 97.67C)","rooms_baths":"필터 검증"}],"recent_transactions":null,"market_price_kr":null,"representative_listings":["609동 132A㎡ 29/29층 남동향, 매매 5억 8,000","609동 132C㎡ 17/29층 남동향, 매매 5억 5,000","609동 132C㎡ 4/29층 남동향, 매매 5억 5,000"],"notes":"처인구 조건 충족 5건 중 3건.","change_vs_prev_day":"12/25: 단지별 개별 재확인 미실시 (지역 지도 필터 집계만 확인)","verified_2026_12_25":false}],"reference_complexes_check":[{"name":"세교데시앙포레","complex_id":100689,"households":1060,"approval_date":"2010.9 (17년차)","verdict":"미충족 - 사용승인 15년 초과(2010년)"},{"name":"꿈에그린더센트럴","complex_id":102621,"households":297,"approval_date":"2011.4 (16년차)","verdict":"미충족 - 세대수 1,000 미만(297세대)"},{"name":"서해더블루팍스(주상복합)","complex_id":26143,"households":90,"approval_date":"2010.6 (17년차)","verdict":"미충족 - 90세대·2010년"},{"name":"서해더블루스페이스(주상복합)","complex_id":100497,"households":40,"approval_date":"2009.6 (18년차)","verdict":"미충족 - 40세대·2009년"},{"name":"오산시티자이2차","complex_id":116003,"households":1090,"approval_date":"2019.10 (8년차)","verdict":"세대수·연식은 충족하나 최대 타입이 129.78㎡(39평)로 132~165㎡(40평대) 타입이 없어 미충족"},{"name":"세마e편한세상","complex_id":26988,"households":1646,"approval_date":"2010.2 (17년차)","verdict":"미충족 - 사용승인 15년 초과(2010년)"},{"name":"동탄2신도시하우스디더레이크","complex_id":109078,"households":1552,"approval_date":"2016.11 (11년차)","verdict":"4~5억대 매매 0건 - 81.23A(59.99) 실거래 9억 8,000~10억, 시세 9억 7,000 (2026.12)"},{"name":"e편한세상동탄","complex_id":111626,"households":1526,"approval_date":"2018.1 (9년차)","verdict":"4~5억대 매매 0건 - 109.97A(84.2) 최근 실거래 7억 9,000 (26.12.12)"}],"sweep":{"checked_2026_12_25_region_select_with_full_filters":[{"region":"경기도 평택시","result":"매물 38 / 단지 2 (전일 38/2, 변동 없음)","checked":true},{"region":"경기도 김포시","result":"매물 88 / 단지 2 (전일 93/2, -5건)","checked":true},{"region":"경기도 파주시","result":"매물 23 / 단지 3 (전일 22/3, +1건)","checked":true},{"region":"경기도 양주시","result":"매물 18 / 단지 1 (전일 16/1, +2건)","checked":true},{"region":"경기도 용인시 처인구","result":"매물 5 / 단지 2 (전일 5/2, 변동 없음)","checked":true}],"not_rechecked_2026_12_25":["경기 나머지 권역(수원·성남·고양·남양주·화성 동탄·오산·포천·이천·안성·여주·양평 등): 오늘 개별 재스캔 미실시. 12/24 결과(오산·남양주·포천·이천·고양 일산동구 0건, 나머지 지도 요약 버튼 없음)를 유지.","6억대 스캔은 평택·김포·파주·양주·용인 처인구 5개 시·군만 수행. 나머지 경기 권역과 서울 6억대는 미확인."],"unverified_note":"금일 직접 확인은 위 5개 시·군(기존 10개 단지가 속한 지역)의 지도 필터 집계와, 평택·김포 두 지역의 매물 목록(평택 랭킹순 31건 로드분, 김포 가격순 30건 로드분) 및 김포 단지 탭입니다. 파주·양주·용인 처인구의 단지별 매물수·최저호가는 금일 재확인하지 않았습니다.","seoul_2026_12_25":{"method":"검색창에서 '강남구' 선택(서울시 강남구) 후 '전체 지도'로 전환, zoom 10 (스크린샷 상 서울 전역·남양주·하남·광주·과천·안양·성남 일대 포함, 5km 스케일)에서 조건 충족 요약 버튼('매물 N 단지 M') 탐색","result":"버튼 없음 → 서울 0건 (12/24 결론 유지). 단, zoom 10 한 화면 관찰 기준이며 구별 25곳 직접 선택 확인은 아님.","note":"검색창에 '서울'/'서울특별시'를 입력하면 구 단위(종로구·강남구 등)만 제안되고 시 단위 통합 선택은 없었음.","screenshot":"browser/seoul_zoom10-2026-12-25-075106.png"}},"caveats":["방 4개 이상 필터는 매물(중개사 등록) 기준으로 적용됩니다. 한빛마을5단지캐슬앤칸타빌 150.52A(전용 118.72A)는 단지정보의 방/욕실이 '3/2개'로 표기되나 매물 설명은 '방4개'로 등록되어 필터에 포함됩니다(표기 엇갈림).","김포시 1차 조회 시 세대수(1,000세대~) 필터가 일시적으로 풀려 194건/7단지가 나왔으나, 세대수 필터를 다시 적용해 93건/2단지로 확정했습니다.","파주한양수자인리버팰리스(108512)·양주옥정신도시디에트르프레스티지(127905)는 네이버 단지번호까지 확인했으나, 상세 주소·동수·주차대수·40평대 실거래는 이번 조사에서 직접 확인하지 못했습니다.","지도 필터 조회는 확대 수준/화면 위치에 따라 잡히는 범위가 달라질 수 있어, 0건 권역은 확인된 범위 안의 결론입니다."],"day_over_day":{"date":"2026-12-25","hypothesis_4_check":{"김포_한강신도시중흥S-클래스파크애비뉴":"최저 호가 4억 5,000 유지(변동 없음), 4.5억 매물 3건 존재(606동 133C 2건, 606동 133A 1건). 전일 4.5억이던 615동 133A 저/18층 매물은 목록에서 사라짐(거래/철회 미확인). 김포 매물 88건(-5). 추가 급매 하락 없음.","평택_효성해링턴플레이스2단지":"최저 호가 4억 4,000 유지(221동 138A 저층, 변동 없음). 평택시 매물 38건(변동 없음). 추가 급매 하락 없음. 일부 매물 집주인확인 일자 12.25 갱신."},"district_counts":[{"district":"평택시","prev":38,"now":38},{"district":"김포시","prev":93,"now":88},{"district":"파주시","prev":22,"now":23},{"district":"양주시","prev":16,"now":18},{"district":"용인시 처인구","prev":5,"now":5}],"total_prev":174,"total_now":172},"six_eok_scan_2026_12_25":{"note":"dealPrice=600000000-699990000(6억~6억 9,999만)으로 필터를 바꿔 동일 조건(공급132~165㎡·방4이상·욕실2·1000세대~·사용승인 ~15년·매매)으로 직접 조회.","지역별":[{"region":"경기도 평택시","listings":3,"complexes":2,"new_complexes":["더샵지제역센트럴파크(1BL)","평택석정공원화성파크드림"],"sample_listings":["더샵지제역센트럴파크(1BL) 101동 138㎡(전용106.58) 3/27층 남동향 매매 6억 8,000 (집주인확인 2026.12.23, 중개사 6곳)","더샵지제역센트럴파크(1BL) 101동 138㎡ 고/27층 남서향 매매 6억 6,000~6억 9,000 (확인 2026.12.19)","평택석정공원화성파크드림 106동 143㎡(전용110.93) 고/28층 남동향 매매 6억 1,030 (확인 2026.12.21)"]},{"region":"경기도 김포시","listings":18,"complexes":5,"new_complexes":["한강센트럴자이1단지","한강신도시롯데캐슬","힐스테이트리버시티1단지"],"existing_complexes_with_6eok":["한강신도시중흥S-클래스파크애비뉴","중봉마을신안실크밸리"],"sample_listings":["한강센트럴자이1단지 104동 132㎡(전용100.2) 25/26층 남향 매매 6억 8,000~7억 2,000 (확인 2026.12.24)","한강신도시롯데캐슬 309동 161B㎡(전용122.84B) 12/29층 남향 매매 6억 6,000~7억 6,000 (확인 2026.12.23) · 308동 161B 15/23층 6억 8,500 · 309동 159A 25/29층 6억 9,000","힐스테이트리버시티1단지 119동 133B㎡(전용102.98B) 4/21층 매매 6억 9,000 · 110동 133B 저/17층 6억 8,000","중봉마을신안실크밸리 303동 156㎡ 4/10층 6억 · 309동 17/18층 6억 · 306동 8/17층 6억 5,000 · 314동 12/15층 6억 · 313동 5/17층 6억","한강신도시중흥S-클래스파크애비뉴 606동 139㎡ 22/26층 6억 (확인 2026.12.19) · 608동 139㎡ 중/25층 6억 3,000 (확인 2026.12.18)"]},{"region":"경기도 파주시","listings":45,"complexes":2,"new_complexes":[],"existing_complexes_with_6eok":["해솔마을7단지롯데캐슬","한빛마을5단지캐슬앤칸타빌"],"sample_listings":["해솔마을7단지롯데캐슬 713동 142A㎡ 30/30층 남서향 매매 6억 (확인 2026.12.24)","해솔마을7단지롯데캐슬 713동 142A㎡ 2/20층 남동향 매매 6억 (확인 2026.12.23)","해솔마을7단지롯데캐슬 709동 144C㎡ 14/30층 남동향 매매 6억 6,000","한빛마을5단지캐슬앤칸타빌 515동 151B㎡ 1/20층 매매 6억 · 518동 150A 중/30층 6억 (확인 2026.12.24)","한빛마을5단지캐슬앤칸타빌 502동 150A㎡ 중/25층 남동향 매매 6억 9,000"]},{"region":"경기도 양주시","listings":74,"complexes":2,"new_complexes":["양주옥정신도시대방노블랜드더시그니처"],"existing_complexes_with_6eok":["양주옥정신도시디에트르프레스티지"],"sample_listings":["양주옥정신도시대방노블랜드더시그니처 1208동 141C㎡(전용117.97C) 14/30층 남동향 매매 6억 4,900~6억 7,000 (확인 2026.12.24, 중개사 42곳)","양주옥정신도시대방노블랜드더시그니처 1213동 141A㎡ 5/30층 매매 6억 3,000 (확인 2026.12.24)","양주옥정신도시대방노블랜드더시그니처 1207동 141C㎡ 12/30층 매매 6억 6,000 · 1207동 141A 8/30층 6억 9,000","양주옥정신도시디에트르프레스티지 212동 132A㎡ 7/24층 매매 6억~6억 2,000 · 211동 133B 저/25층 6억 · 210동 132A 22층 6억 4,000"]},{"region":"경기도 용인시 처인구","listings":7,"complexes":3,"new_complexes":"단지명 미확인","note":"지도 요약 버튼 '처인구 매물7 단지3'. 4~5억대 2개 단지(e편한세상용인한숲시티3·6단지) 외 1개 단지가 추가된 것으로 보이나 단지명·상세 미확인."},{"region":"서울특별시","result":"미확인 (금일 재확인 미실시; 12/24 기준 0건)"}],"caveat":"6억대 수치는 필터(매매가 6억~6억 9,999만) 변경 후 지도 요약 버튼으로 조회한 값이며, 단지 상세(세대수·준공·방/욕실)는 별도 확인하지 않았습니다. '신규 후보'는 4~5억대 10개 단지 목록에 없는 단지를 뜻합니다(곧 조건 충족을 의미). 기존 complexes 배열(4~5억대 10개 단지)에는 포함하지 않았습니다."},"dongtan_forecast":{"as_of":"2026-12-25","anchor_price_eok":8.5,"anchor_note":"동탄2 대표 40평대(e편한세상동탄 115A·116B 최저 호가 8.5억) 기준 환산","disclaimer":"예측 곡선·확률 가중치는 2026-12-25 기준 실데이터를 바탕으로 구성한 주관적 시나리오 추정치입니다(통계적 확정 예측 아님).","history_series":[{"quarter":"2021Q4","reference_month":"2021-12","index_2026_06_100":107.5,"index_2026Q4_100":100.35,"note":""},{"quarter":"2022Q1","reference_month":"2022-03","index_2026_06_100":106.3,"index_2026Q4_100":99.23,"note":""},{"quarter":"2022Q2","reference_month":"2022-06","index_2026_06_100":104.6,"index_2026Q4_100":97.65,"note":""},{"quarter":"2022Q3","reference_month":"2022-09","index_2026_06_100":101.2,"index_2026Q4_100":94.47,"note":""},{"quarter":"2022Q4","reference_month":"2022-12","index_2026_06_100":92.7,"index_2026Q4_100":86.54,"note":""},{"quarter":"2023Q1","reference_month":"2023-03","index_2026_06_100":83.4,"index_2026Q4_100":77.86,"note":""},{"quarter":"2023Q2","reference_month":"2023-06","index_2026_06_100":84.7,"index_2026Q4_100":79.07,"note":""},{"quarter":"2023Q3","reference_month":"2023-09","index_2026_06_100":89.0,"index_2026Q4_100":83.08,"note":""},{"quarter":"2023Q4","reference_month":"2023-12","index_2026_06_100":89.9,"index_2026Q4_100":83.92,"note":""},{"quarter":"2024Q1","reference_month":"2024-03","index_2026_06_100":89.4,"index_2026Q4_100":83.46,"note":""},{"quarter":"2024Q2","reference_month":"2024-06","index_2026_06_100":89.7,"index_2026Q4_100":83.74,"note":""},{"quarter":"2024Q3","reference_month":"2024-09","index_2026_06_100":91.6,"index_2026Q4_100":85.51,"note":""},{"quarter":"2024Q4","reference_month":"2024-12","index_2026_06_100":92.2,"index_2026Q4_100":86.07,"note":""},{"quarter":"2025Q1","reference_month":"2025-03","index_2026_06_100":92.2,"index_2026Q4_100":86.07,"note":""},{"quarter":"2025Q2","reference_month":"2025-06","index_2026_06_100":92.6,"index_2026Q4_100":86.45,"note":""},{"quarter":"2025Q3","reference_month":"2025-09","index_2026_06_100":92.6,"index_2026Q4_100":86.45,"note":""},{"quarter":"2025Q4","reference_month":"2025-12","index_2026_06_100":94.2,"index_2026Q4_100":87.94,"note":""},{"quarter":"2026Q1","reference_month":"2026-03","index_2026_06_100":95.7,"index_2026Q4_100":89.34,"note":""},{"quarter":"2026Q2","reference_month":"2026-06","index_2026_06_100":100.0,"index_2026Q4_100":93.35,"note":""},{"quarter":"2026Q3","reference_month":"2026-09","index_2026_06_100":103.9,"index_2026Q4_100":96.99,"note":""},{"quarter":"2026Q4","reference_month":"2026-11","index_2026_06_100":107.12,"index_2026Q4_100":100.0,"note":"2026Q4는 2026-11 월간값(107.12) 기준(12월 주간은 별도)"}],"weighted_path":[{"quarter":"2027Q1","index_2026Q4_100":99.31,"implied_price_eok_from_8_5":8.44},{"quarter":"2027Q2","index_2026Q4_100":97.52,"implied_price_eok_from_8_5":8.29},{"quarter":"2027Q3","index_2026Q4_100":95.58,"implied_price_eok_from_8_5":8.12},{"quarter":"2027Q4","index_2026Q4_100":94.23,"implied_price_eok_from_8_5":8.01},{"quarter":"2028Q1","index_2026Q4_100":93.8,"implied_price_eok_from_8_5":7.97},{"quarter":"2028Q2","index_2026Q4_100":93.97,"implied_price_eok_from_8_5":7.99},{"quarter":"2028Q3","index_2026Q4_100":94.33,"implied_price_eok_from_8_5":8.02},{"quarter":"2028Q4","index_2026Q4_100":94.75,"implied_price_eok_from_8_5":8.05},{"quarter":"2029Q1","index_2026Q4_100":95.52,"implied_price_eok_from_8_5":8.12},{"quarter":"2029Q2","index_2026Q4_100":96.68,"implied_price_eok_from_8_5":8.22},{"quarter":"2029Q3","index_2026Q4_100":97.84,"implied_price_eok_from_8_5":8.32},{"quarter":"2029Q4","index_2026Q4_100":98.67,"implied_price_eok_from_8_5":8.39}],"weighted_stats":{"end_2029Q4_index":98.67,"end_2029Q4_vs_2026Q4_pct":-1.3,"end_2029Q4_price_eok":8.39,"trough_index":93.8,"trough_quarter":"2028Q1","trough_vs_2026Q4_pct":-6.2,"trough_price_eok":7.97},"scenarios":{"base":{"label":"기본 — 고금리 장기화 속 상승분 소화(눌림목 조정 후 횡보·완만 회복)","prob_pct":40.0,"stats":{"end_2029Q4_index":100.0,"end_2029Q4_vs_2026Q4_pct":0.0,"end_2029Q4_price_eok":8.5,"trough_index":94.0,"trough_quarter":"2027Q4","trough_vs_2026Q4_pct":-6.0,"trough_price_eok":7.99,"peak_index":100.0,"peak_quarter":"2029Q4"},"series":[{"quarter":"2027Q1","index_2026Q4_100":99.0,"change_from_prev_pct":-1.0,"implied_price_eok_from_8_5":8.41},{"quarter":"2027Q2","index_2026Q4_100":96.5,"change_from_prev_pct":-2.53,"implied_price_eok_from_8_5":8.2},{"quarter":"2027Q3","index_2026Q4_100":94.5,"change_from_prev_pct":-2.07,"implied_price_eok_from_8_5":8.03},{"quarter":"2027Q4","index_2026Q4_100":94.0,"change_from_prev_pct":-0.53,"implied_price_eok_from_8_5":7.99},{"quarter":"2028Q1","index_2026Q4_100":94.5,"change_from_prev_pct":0.53,"implied_price_eok_from_8_5":8.03},{"quarter":"2028Q2","index_2026Q4_100":95.5,"change_from_prev_pct":1.06,"implied_price_eok_from_8_5":8.12},{"quarter":"2028Q3","index_2026Q4_100":96.5,"change_from_prev_pct":1.05,"implied_price_eok_from_8_5":8.2},{"quarter":"2028Q4","index_2026Q4_100":97.0,"change_from_prev_pct":0.52,"implied_price_eok_from_8_5":8.24},{"quarter":"2029Q1","index_2026Q4_100":97.5,"change_from_prev_pct":0.52,"implied_price_eok_from_8_5":8.29},{"quarter":"2029Q2","index_2026Q4_100":98.5,"change_from_prev_pct":1.03,"implied_price_eok_from_8_5":8.37},{"quarter":"2029Q3","index_2026Q4_100":99.5,"change_from_prev_pct":1.02,"implied_price_eok_from_8_5":8.46},{"quarter":"2029Q4","index_2026Q4_100":100.0,"change_from_prev_pct":0.5,"implied_price_eok_from_8_5":8.5}],"triggers":["한국은행 기준금리가 2027년 상반기 3.50~3.75%에서 피크(피치 전망 3.75%)를 찍고 동결로 전환, 2028년 인하 기대가 형성된다","연준 최종금리 4.50~4.75% 부근에서 2027년 말~2028년 중반 동결/인하 전환","동탄구 규제지역(LTV 40%)·토지거래허가구역(2027-12-31까지)이 유지되어 투자 수요가 억제되지만 급매물은 소진된다","GTX-A 전구간 연결(2027년 5~6월)은 이미 가격에 상당 부분 선반영되어 추가 상승 탄력이 제한적이다","삼성전자 반도체 호황은 유지되나 2026년(+14%) 같은 급등세는 기저효과로 둔화된다","2027~2029 화성 입주물량이 적정물량의 41%(9,813세대)로 부족해 하방을 지지한다"],"invalidations":["2027년 1분기 금통위에서 기준금리가 동결 또는 인하되고 주간 지수가 3개월 연속 +0.3% 이상 상승하면 상방(bull)으로 이행","월간 매매지수가 전고점(2021-12, 107.5)을 뚜렷하게 상회(예: 112 이상)하고 거래량이 월 1,200건을 회복하면 하락 조정 시나리오 폐기","전세가율이 62%를 넘고 전세가격 상승률이 매매를 6개월 이상 앞서면 상승 사이클 연장으로 판단"],"low_rationale":"2026년 11월 KB 동탄구 월간 +4.32%, 주간 46주 연속 상승은 단기 과열 신호다. 금리 인상 여력(한은 3.25%→3.75%)과 규제(토허구역·DSR)가 겹쳐 2027년 중 -5~7% 조정 후 2028년부터 완만히 회복하는 경로를 기본값으로 둔다."},"bear":{"label":"약세 — 추가 긴축 장기화 + 반도체 수출통제·둔화 + 규제 강화 겹침 (2022~23년 축소판, -15~20%)","prob_pct":25.0,"stats":{"end_2029Q4_index":86.0,"end_2029Q4_vs_2026Q4_pct":-14.0,"end_2029Q4_price_eok":7.31,"trough_index":81.0,"trough_quarter":"2028Q4","trough_vs_2026Q4_pct":-19.0,"trough_price_eok":6.88,"peak_index":98.0,"peak_quarter":"2027Q1"},"series":[{"quarter":"2027Q1","index_2026Q4_100":98.0,"change_from_prev_pct":-2.0,"implied_price_eok_from_8_5":8.33},{"quarter":"2027Q2","index_2026Q4_100":94.0,"change_from_prev_pct":-4.08,"implied_price_eok_from_8_5":7.99},{"quarter":"2027Q3","index_2026Q4_100":90.0,"change_from_prev_pct":-4.26,"implied_price_eok_from_8_5":7.65},{"quarter":"2027Q4","index_2026Q4_100":86.5,"change_from_prev_pct":-3.89,"implied_price_eok_from_8_5":7.35},{"quarter":"2028Q1","index_2026Q4_100":84.0,"change_from_prev_pct":-2.89,"implied_price_eok_from_8_5":7.14},{"quarter":"2028Q2","index_2026Q4_100":82.5,"change_from_prev_pct":-1.79,"implied_price_eok_from_8_5":7.01},{"quarter":"2028Q3","index_2026Q4_100":81.5,"change_from_prev_pct":-1.21,"implied_price_eok_from_8_5":6.93},{"quarter":"2028Q4","index_2026Q4_100":81.0,"change_from_prev_pct":-0.61,"implied_price_eok_from_8_5":6.88},{"quarter":"2029Q1","index_2026Q4_100":82.0,"change_from_prev_pct":1.23,"implied_price_eok_from_8_5":6.97},{"quarter":"2029Q2","index_2026Q4_100":83.5,"change_from_prev_pct":1.83,"implied_price_eok_from_8_5":7.1},{"quarter":"2029Q3","index_2026Q4_100":85.0,"change_from_prev_pct":1.8,"implied_price_eok_from_8_5":7.22},{"quarter":"2029Q4","index_2026Q4_100":86.0,"change_from_prev_pct":1.18,"implied_price_eok_from_8_5":7.31}],"triggers":["한국은행 기준금리 4.00% 이상(시장 전망 3.75%를 상회) 또는 연준 4.75~5.00% 이상","미 10년물 5.5% 이상 지속 → 시중 주담대 6%대 진입, 가계대출 급감","미국 반도체 수출통제(매치법·VEU 철회) 발효·관세 부과로 삼성전자 메모리·파운드리 실적 둔화 또는 투자 축소","규제지역·토허구역 유지 + 2027-01-01 DSR 소득산정 강화·고위험 주담대 자본규제로 대출 한도 축소","거래량이 월 300건 아래로 위축(2026-07~08 254·241건의 재현)되며 호가만 남고 실거래가 하락","전세가율이 50% 아래로 하락하고 입주 물량(2028년 4,020세대)과 전세 물건이 겹친다"],"invalidations":["2027년 상반기 기준금리 동결·인하 + GTX-A 연결 후 월간 지수가 상승 전환","삼성전자 DS 분기 영업이익이 2026년 3분기(106.5조) 대비 50% 이상 유지되고 HBM4E 증설이 계획대로 진행","전세가격지수가 매매지수보다 빠르게 상승해 전세가율 58% 이상 유지"],"low_rationale":"2021~2023년 하락의 절반 정도(-19%) 규모. 금리 3.25%에서 4%대 초반까지의 추가 긴축은 2022년(0.5%→3.5%)보다 폭이 작아 같은 -22~45% 하락이 재현되기 어렵다는 가정."},"severe_crash":{"label":"극단 폭락 스트레스 — 2022~23년급 이상 충격 재현 (-30~35%, 5~6억대 진입)","prob_pct":7.0,"stats":{"end_2029Q4_index":71.0,"end_2029Q4_vs_2026Q4_pct":-29.0,"end_2029Q4_price_eok":6.04,"trough_index":66.0,"trough_quarter":"2028Q4","trough_vs_2026Q4_pct":-34.0,"trough_price_eok":5.61,"peak_index":97.0,"peak_quarter":"2027Q1"},"series":[{"quarter":"2027Q1","index_2026Q4_100":97.0,"change_from_prev_pct":-3.0,"implied_price_eok_from_8_5":8.24},{"quarter":"2027Q2","index_2026Q4_100":92.0,"change_from_prev_pct":-5.15,"implied_price_eok_from_8_5":7.82},{"quarter":"2027Q3","index_2026Q4_100":86.0,"change_from_prev_pct":-6.52,"implied_price_eok_from_8_5":7.31},{"quarter":"2027Q4","index_2026Q4_100":80.0,"change_from_prev_pct":-6.98,"implied_price_eok_from_8_5":6.8},{"quarter":"2028Q1","index_2026Q4_100":74.0,"change_from_prev_pct":-7.5,"implied_price_eok_from_8_5":6.29},{"quarter":"2028Q2","index_2026Q4_100":70.0,"change_from_prev_pct":-5.41,"implied_price_eok_from_8_5":5.95},{"quarter":"2028Q3","index_2026Q4_100":67.0,"change_from_prev_pct":-4.29,"implied_price_eok_from_8_5":5.7},{"quarter":"2028Q4","index_2026Q4_100":66.0,"change_from_prev_pct":-1.49,"implied_price_eok_from_8_5":5.61},{"quarter":"2029Q1","index_2026Q4_100":66.5,"change_from_prev_pct":0.76,"implied_price_eok_from_8_5":5.65},{"quarter":"2029Q2","index_2026Q4_100":68.0,"change_from_prev_pct":2.26,"implied_price_eok_from_8_5":5.78},{"quarter":"2029Q3","index_2026Q4_100":69.5,"change_from_prev_pct":2.21,"implied_price_eok_from_8_5":5.91},{"quarter":"2029Q4","index_2026Q4_100":71.0,"change_from_prev_pct":2.16,"implied_price_eok_from_8_5":6.04}],"triggers":["금리·신용 충격: 한국 기준금리 4.0% 초반 + 연준 5%대, 또는 국내 신용경색·PF 부실 재현","반도체 수출통제 발효 + 글로벌 AI 투자 버블 붕괴로 삼성전자·SK하이닉스 실적 급락(동탄 수요 기반인 성과급·고용 위축)","전세가율 45%대 붕괴·역전세 대량 발생(2023년 재현), 깡통전세·보증사고 급증","경매 물건 급증(화성 경매 월 1,000건 이상)과 낙찰가율 70%대 하락, 급매물 2만 건 이상 적체","정책 실기: 토허구역·규제 유지 중 금리 인상이 겹치거나, 반대로 규제 전면 해제 후 공급 폭탄·패닉셀","2028년 입주 물량(동탄구 3,061세대, 산척 2,291세대)과 전세 만기 물량이 겹침"],"invalidations":["2027년 금리 동결·인하 전환, 월간 지수 반등","삼성전자 분기 실적 사상 최대 유지 + HBM4E 2027년 3월 양산 확대","거래량 월 500건 이상 유지, 경매 낙찰가율 90% 이상 유지"],"low_rationale":"2022~23년 화성시 지수 -22.7%(2021-12 107.5 → 2023-04 83.1), 동탄 대표 단지 84~115㎡ 실거래 -30~45% 사례를 하한으로 삼았다. 8.5억 기준 5.6억 저점(-34%)이 이 시나리오의 중심값이며, 4~5억대(전용 84~102㎡ 40평대)는 이 시나리오에서도 대부분 도달하지 않는다."},"bull":{"label":"강세 — 금리 피크아웃(2027말~2028) + GTX-A 전구간 연결 + 반도체 호황 지속 + 입주 부족","prob_pct":28.0,"stats":{"end_2029Q4_index":115.0,"end_2029Q4_vs_2026Q4_pct":15.0,"end_2029Q4_price_eok":9.78,"trough_index":101.5,"trough_quarter":"2027Q1","trough_vs_2026Q4_pct":1.5,"trough_price_eok":8.63,"peak_index":115.0,"peak_quarter":"2029Q4"},"series":[{"quarter":"2027Q1","index_2026Q4_100":101.5,"change_from_prev_pct":1.5,"implied_price_eok_from_8_5":8.63},{"quarter":"2027Q2","index_2026Q4_100":103.5,"change_from_prev_pct":1.97,"implied_price_eok_from_8_5":8.8},{"quarter":"2027Q3","index_2026Q4_100":104.5,"change_from_prev_pct":0.97,"implied_price_eok_from_8_5":8.88},{"quarter":"2027Q4","index_2026Q4_100":105.0,"change_from_prev_pct":0.48,"implied_price_eok_from_8_5":8.93},{"quarter":"2028Q1","index_2026Q4_100":106.5,"change_from_prev_pct":1.43,"implied_price_eok_from_8_5":9.05},{"quarter":"2028Q2","index_2026Q4_100":108.0,"change_from_prev_pct":1.41,"implied_price_eok_from_8_5":9.18},{"quarter":"2028Q3","index_2026Q4_100":109.5,"change_from_prev_pct":1.39,"implied_price_eok_from_8_5":9.31},{"quarter":"2028Q4","index_2026Q4_100":111.0,"change_from_prev_pct":1.37,"implied_price_eok_from_8_5":9.44},{"quarter":"2029Q1","index_2026Q4_100":112.0,"change_from_prev_pct":0.9,"implied_price_eok_from_8_5":9.52},{"quarter":"2029Q2","index_2026Q4_100":113.0,"change_from_prev_pct":0.89,"implied_price_eok_from_8_5":9.61},{"quarter":"2029Q3","index_2026Q4_100":114.0,"change_from_prev_pct":0.88,"implied_price_eok_from_8_5":9.69},{"quarter":"2029Q4","index_2026Q4_100":115.0,"change_from_prev_pct":0.88,"implied_price_eok_from_8_5":9.78}],"triggers":["한국은행 기준금리가 2027년 상반기 3.50%에서 피크아웃하고 2028년부터 인하 전환","GTX-A 전구간 연결(2027년 5~6월, 삼성역 무정차)로 동탄→서울역 30분대 진입, 서울·용산 수요 유입","삼성전자·SK하이닉스 메모리 호황 지속(삼성 DS 2026년 3분기 영업이익 106.5조, 2027년 3월 HBM4E 양산 확대) → 성과급·소비·투자 유지","2027~2029 화성 입주물량 부족(적정물량의 41%) + 신축 분양가 상승(동탄그웬160 8.7억~)이 기존 아파트 가격을 지지","동탄구 규제지역 해제 또는 토허구역 완화(2027-12-31 만료 전후)로 규제 해제 기대","청약 대기 수요 확인(금강펜테리움 6차 무순위 7세대 6,089건, 869.9:1)"],"invalidations":["2027년 1~2분기 추가 금리 인상(3.75% 초과) 또는 연준 4.75% 이상 인상","월간 지수가 2개월 연속 하락하거나 거래량이 월 400건 아래로 위축","반도체 수출통제 발효·관세 부과로 삼성전자 실적 전망 하향"],"low_rationale":"금리 피크아웃과 GTX-A 개통, 반도체 호황이 겹치면 2026년 랠리(+14.2% YoY)가 2027~2029년에도 이어질 수 있다. 다만 이미 46주 연속 상승·KB 월간 +4.32%로 단기 과열이어서, 상승 전에 소폭(0~-2%) 조정이 있을 것으로 본다."}},"rough_target_probabilities":[{"event":"2027~2029년 중 어느 시점이든 40평대 8.5억 → 6.0억 이하 (-29.4%)","probability_pct":"약 8~12%","basis":"severe_crash(7%) 전 구간 + bear(25%)의 꼬리. 주관적 추정"},{"event":"2027~2029년 중 어느 시점이든 40평대 8.5억 → 5.0억 이하 (-41.2%)","probability_pct":"약 3~5%","basis":"severe_crash의 하단을 -34%로 잡았으므로 5.0억 도달은 별도 극단 조건. 주관적 추정"},{"event":"2029년 말까지 40평대 8.5억 → 7.0억 이하 (-17.6%)","probability_pct":"약 30~35%","basis":"bear + severe_crash 합(32%). 주관적 추정"}],"kpis":{"current_index":107.12,"vs_peak_pct":-0.4,"yoy_pct":14.2,"weekly_streak":46,"kb_mom_pct":4.32,"prev_crash_index_pct":-22.7,"prev_crash_months":16,"prev_crash_range":"개별 -30~45%","jeonse_ratio":"58~59.8%","unsold_hwaseong":52,"supply_ratio_27_29":"적정의 41%"},"signals":[{"name":"금리·유동성","status":"risk","tag":"하방 압력","metric":"한은 3.25% · 미 10Y 5.04%","detail":"11-26 인상 후 2027 상반기 3.50~3.75% 추가 인상 경계, 은행 주담대 4.98%(10월 가중평균)"},{"name":"대출·규제","status":"risk","tag":"하방 압력","metric":"LTV 40% · 토허구역 ~27년말","detail":"동탄구 규제지역(한도 6억)·스트레스 DSR 3%p·2027-01 소득산정 강화"},{"name":"거래량·경매","status":"neutral","tag":"혼조","metric":"월 570건 · 낙찰가율 95.1%","detail":"6월 2,674건→7~8월 241건 급감 후 11월 회복. 경매 12개월 4,823건(+51.6%)이나 낙찰가율은 높음"},{"name":"반도체·고용","status":"neutral","tag":"양방향","metric":"삼성 DS 106.5조 vs 수출통제","detail":"성과급·설비투자 76.8조가 강력한 버팀목이나, 미 수출통제법·관세 경고는 하방 변수"},{"name":"전세가율·역전세","status":"support","tag":"하방 지지","metric":"58~59.8% (역전세 X)","detail":"2022~23년 투매의 원인인 역전세 대량 발생과 달리 전세가격이 동행 상승 중"},{"name":"입주·미분양","status":"support","tag":"하방 지지","metric":"27~29 적정 41% · 미분양 52호","detail":"화성 3년 9,813세대 공급 부족, GTX-A 전구간(2027 상반기)·금강 무순위 869.9:1 대기 수요"}],"benchmark_complexes":[{"name":"e편한세상동탄 (84.2㎡)","peak":"7.87억 (21-09)","trough":"5.5억 (26-02*)","now":"7.9억 (26-12)","note":"40평대 115A·116B 최저 호가 8.5억"},{"name":"하우스디더레이크 (59㎡)","peak":"8.9억 (21-10)","trough":"5.0억 (22-10, -43.8%)","now":"10.0억 (26-12)","note":"84㎡ 11.99억 (26-10)"},{"name":"동탄역롯데캐슬 (84㎡)","peak":"14억 (22)","trough":"—","now":"22.25억 (26-06)","note":"102㎡ 26.5억 (26-07)"},{"name":"시범다은 월드메르디앙 (84㎡)","peak":"평당 3,508만 (21)","trough":"평당 2,818만 (23)","now":"12.7억 (26-11 신고가)","note":"동탄1 대표"}]},"cheongyak":{"updatedAt":"2026-12-25","criteria":{"labels":["무주택","다자녀 3자녀","통장 있음(비1순위)","40평 전후 · 전용 100㎡+","방 4개 · 화장실 2개 우선","경기 남부 — 화성·오산·수원·용인"],"household":"무주택","family":"다자녀 3자녀","account":"청약통장 있음 · 1순위 아님","area":"40평 전후 (전용 100㎡ 전후 이상, 방 4개·화장실 2개 우선)","regions":["화성(동탄)","오산","수원","용인"],"tracks":[{"title":"① 무순위·임의공급","lead":"청약통장·1순위 무관 — 무주택 세대면 도전 가능","detail":"공고일 기준 거주지역(경기도/수도권 등)과 무주택세대구성원 요건만 확인. 주택형별 무작위 추첨이고, 당첨·계약하면 분양권 소유로 간주되어 향후 청약 시 주택 소유 이력이 남음."},{"title":"② 다자녀 특별공급","lead":"다자녀 3자녀 — 통장 6개월·6회 이상 + 소득·자산 기준","detail":"만 19세 미만 자녀 2명 이상 · 청약통장 가입 6개월·6회 이상 · 세대 월평균소득 120% 이하(맞벌이 200%) · 부동산 2억 1,550만원·자동차 4,542만원 이하(출산가구 완화 있음). 공고마다 기준이 다르므로 공고문 원문 확인 필수."}]},"summary":{"asOf":"2026-12-25","total":14,"open":1,"upcoming":2,"closed":11,"inRegion":{"total":12,"open":0,"upcoming":1,"closed":11},"adjacentCount":2,"headline":"관심 4개 시(화성·오산·수원·용인)에서 지금 접수 중인 공고는 0건 · 접수 예정 1건(수원당수 B-3, 12/28~30, 다자녀 특공 41세대, 최대 전용 84㎡) · 최근 마감 중 40평 전후에 가장 가까운 건 동탄 금강펜테리움 6차 100.83㎡A 1세대(12/29 발표, 경쟁 504:1).","notes":["기준: 청약홈(한국부동산원)·LH 청약플러스 공개 공고문·분양정보 2026-12-25 조회. 상태는 2026-12-25 기준 접수 중/예정/최근 마감(2026-11-23 이후 모집공고).","오산: 최근 2개월 내 APT 공고 없음 — 가장 최근은 오산헤리티지자이 1단지 무순위(2026-08-31 접수).","관심 4개 시 외 경기 남부 인접 공고 2건(시흥거모 A-10 접수 중 · 평택지제역자이 12/28 예정)은 참고용으로 포함 — 지역 거주 요건 확인 필요.","84㎡형은 공급면적 약 108~118㎡(33~36평)로 '40평 전후(전용 100㎡+)'보다 작음. 면적은 전용·공급면적을 함께 표기.","분양가는 주택형별 최고 공급금액 기준(동·층·옵션에 따라 다름). 신청 전 반드시 공고문 원문과 본인 자격을 확인하세요. 실제 청약 신청은 본인 인증·최종 확인 후 진행합니다."]},"items":[{"id":"2026000648","region":"경기 수원 · 권선구","name":"수원당수지구 B-3블록 공공분양주택","noticeType":"공공분양 (다자녀 등 특별공급 + 일반공급)","areaTypes":["59.00A · 146세대","74.00A · 150세대","84.00A · 98세대"],"householdCount":394,"status":"upcoming","statusNote":"특별공급 12/28 · 일반공급 12/29~30 접수","applyStart":"2026-12-28","applyEnd":"2026-12-30","announceDate":"2027-01-14","fitTrack":"다자녀 특별공급 (41세대)","fitLevel":"partial","fitVerdict":"트랙 충족 · 면적 미충족","fitReason":"관심 지역(수원)이고 다자녀 특별공급 41세대가 있어 트랙은 맞음. 다만 공급 면적이 전용 59~84㎡(공급 82.7~116.9㎡ ≈ 25~35.4평)까지로 '40평 전후(전용 100㎡+)'에는 미달. 다자녀 특공은 통장 6개월·6회 이상과 소득·자산 기준을 확인해야 함.","cautions":["다자녀 특공 자격: 만 19세 미만 자녀 2명 이상(태아·입양 포함) · 청약통장 가입 6개월·6회 이상 · 세대 월평균소득 120% 이하(맞벌이 200%) · 부동산 2억 1,550만원·자동차 4,542만원 이하","다자녀 특별공급 접수 2026-12-28 10:00~17:00 (LH 청약플러스·청약홈) · 일반공급 1순위 12/29, 2순위 12/30","1순위 아님 → 일반공급 1순위는 해당 없음. 일반공급 2순위는 12/30 접수(청약통장 요건 충족 시)","2026-12-22 정정공고: 추가선택품목(유상옵션) 가격만 변경 — 분양가·일정·물량은 동일","분양가상한제 · 당첨자 발표 2027-01-14 · 계약 2027-04-06~09 · 입주 2029-07 예정","지역 우선: 다자녀 특별공급은 경기도 50%(수원시 1년 이상 우선) · 기타 수도권 50%"],"competition":null,"priceInfo":"59.00A 5억 801만원 · 74.00A 6억 1,976만원 · 84.00A 7억 2,515만원 (주택형별 최고가)","sourceLabel":"청약홈 2026000648 · LH 청약플러스","sourceUrl":"https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000648&pblancNo=2026000648"},{"id":"2026910323","region":"경기 화성 · 동탄구","name":"동탄신도시 금강펜테리움 6차 센트럴파크(A59BL)(4차)","noticeType":"무순위(사후)","areaTypes":["84.7576A · 2세대","84.9856B · 4세대","100.8334A · 1세대"],"householdCount":7,"status":"closed","statusNote":"접수 마감 · 당첨자 발표 12/29","applyStart":"2026-12-23","applyEnd":"2026-12-23","announceDate":"2026-12-29","fitTrack":"무순위 (통장·1순위 무관)","fitLevel":"partial","fitVerdict":"조건 일부 충족","fitReason":"무주택·경기도 거주 요건만 맞으면 청약통장 없이 신청 가능. 100.8334A 1세대(전용 100.83㎡ · 공급 127.52㎡ ≈ 38.6평)가 '40평 전후'에 근접하나, 84㎡ 6세대(전용 84.76~84.99㎡ · 공급 약 108㎡ ≈ 32.7평)는 면적이 작음. 주택형별 무작위 추첨이며 경쟁률은 504~1,042:1로 높음.","cautions":["모집공고일(2026-12-18) 현재 경기도 거주 무주택세대구성원 대상 · 외국인 불가","2026년 1월 준공(후분양) 단지 — 현재 상태 그대로 분양, 계약 전 동호 방문 확인 필요","발코니확장·유상옵션 승계(변경·취소 불가) · 사업주체 대출 알선 없음","계약금 20%(계약 시) · 잔금 80% 2027-02-22 · 서류접수 2027-01-05 · 계약 2027-01-11~12","당첨 시 분양권 소유로 간주되어 향후 청약 시 주택 소유 이력이 남음","동 주택 당첨·계약 이력자, 부적격·공급질서교란 제한기간 중인 자는 신청 불가"],"competition":"전체 870:1 (7세대·6,089건) · 84A 708.5:1(1,417건) · 84B 1,042:1(4,168건) · 100A 504:1(504건)","priceInfo":"84.7576A 4억 6,960만원 · 84.9856B 4억 9,180만원 · 100.8334A 5억 4,820만원 (주택형별 최고가)","sourceLabel":"청약홈 2026910323","sourceUrl":"https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910323&pblancNo=2026910323"},{"id":"2026910308","region":"경기 화성 · 만세구(향남)","name":"화성 향남 롯데캐슬 시그니처","noticeType":"무순위(사후)","areaTypes":["84.4447D · 37세대"],"householdCount":37,"status":"closed","statusNote":"접수 마감 · 발표 12/11","applyStart":"2026-12-08","applyEnd":"2026-12-08","announceDate":"2026-12-11","fitTrack":"무순위 (통장·1순위 무관)","fitLevel":"low","fitVerdict":"면적·입지 미충족","fitReason":"화성 소재·통장 무관 무순위로 신청 요건은 맞지만, 전용 84.44㎡(공급 110.41㎡ ≈ 33.4평) 단일 타입이라 40평 전후에 미달. 동탄이 아닌 향남읍.","cautions":["수도권(서울·경기·인천) 거주 무주택세대구성원 · 청약통장 가입 여부 무관 · 외국인 불가","분양가 4억 7,500만~5억 3,900만원(동·층별) · 발코니 확장비 2,670만원 별도","계약금 5% 분납 · 중도금 60% · 잔금 35% · 입주 2029-12 예정"],"competition":"37세대 · 접수 결과 미확인","priceInfo":"84.4447D 4억 7,500만 ~ 5억 3,900만원 (최고 5억 3,900만원)","sourceLabel":"청약홈 2026910308","sourceUrl":"https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910308&pblancNo=2026910308"},{"id":"2026910303","region":"경기 화성 · 동탄구","name":"동탄신도시 금강펜테리움 7차 센트럴파크(2차)","noticeType":"무순위(사후)","areaTypes":["84.97A · 1세대","84.93B · 3세대"],"householdCount":4,"status":"closed","statusNote":"접수 마감 · 발표 12/03","applyStart":"2026-11-30","applyEnd":"2026-11-30","announceDate":"2026-12-03","fitTrack":"무순위 (통장·1순위 무관)","fitLevel":"low","fitVerdict":"면적 미충족","fitReason":"동탄·통장 무관 무순위 조건은 맞지만 전용 84.9㎡(25.7평) 단일 면대로 40평 전후에 미달. 평균 경쟁률 837.5:1.","cautions":["모집공고일 현재 경기도 거주 무주택세대구성원 · 청약통장 무관","평균 경쟁률 837.5:1 (84A 952:1 · 84B 799.3:1) · 4세대","분양가 5억 5,320만~5억 5,810만원 · 계약 2026-12-10 · 입주 2027-01 예정"],"competition":"평균 837.5:1 · 84A 952:1(952건/1) · 84B 799.3:1(2,398건/3)","priceInfo":"84.97A 5억 5,320만원 · 84.93B 5억 5,810만원 (주택형별 최고가)","sourceLabel":"청약홈 2026910303","sourceUrl":"https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910303&pblancNo=2026910303"},{"id":"2026910312","region":"경기 화성 · 동탄구(동탄1)","name":"아크메르 동탄 95","noticeType":"무순위(사후)","areaTypes":["84.9970C · 110세대","84.9998F · 68세대","184.9968B · 2세대","188.9949A · 2세대"],"householdCount":182,"status":"closed","statusNote":"접수 마감 · 발표 12/10","applyStart":"2026-12-07","applyEnd":"2026-12-07","announceDate":"2026-12-10","fitTrack":"무순위 (통장·1순위 무관)","fitLevel":"low","fitVerdict":"가격대 미충족","fitReason":"동탄·통장 무관 무순위 조건은 맞지만 84㎡ 178세대가 17.1억대, 184~189㎡ 4세대가 39~40억대로 관심 가격대(4~6억대)를 크게 초과. 접수 결과 미달(84㎡ 16건/178세대).","cautions":["모집공고일 현재 경기도 거주 무주택세대구성원 · 청약통장 무관 (공고문 확인 필요)","분양가 17억 1,210만~40억 1,320만원 · 입주 2032-01 예정","동탄1 반송동 신축 · 접수 결과 미달(84㎡ 16건/178 · 184~189㎡ 0건/4)"],"competition":"미달 · 84㎡ 16건/178세대 · 184~189㎡ 0건/4세대","priceInfo":"84.99C 17억 1,210만원 · 84.99F 17억 1,530만원 · 184.99B 39억 1,150만원 · 188.99A 40억 1,320만원","sourceLabel":"청약홈 2026910312","sourceUrl":"https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910312&pblancNo=2026910312"},{"id":"2026910313","region":"경기 화성 · 동탄구(동탄1)","name":"아크메르 동탄 99","noticeType":"무순위(사후)","areaTypes":["84.9916A · 289세대","99.9965A · 76세대","148.9945E · 1세대","158.9937D · 1세대","162.9999C · 4세대"],"householdCount":371,"status":"closed","statusNote":"접수 마감 · 발표 12/10","applyStart":"2026-12-07","applyEnd":"2026-12-07","announceDate":"2026-12-10","fitTrack":"무순위 (통장·1순위 무관)","fitLevel":"low","fitVerdict":"가격대 미충족","fitReason":"동탄·통장 무관 무순위 조건은 맞지만 84~100㎡가 17~19억대, 149~163㎡가 31~35억대로 관심 가격대(4~6억대)를 크게 초과. 접수 결과 미달(84.99A 22건/289 · 99.99A 5건/76).","cautions":["모집공고일 현재 경기도 거주 무주택세대구성원 · 청약통장 무관 (공고문 확인 필요)","분양가 17억 1,420만~34억 7,450만원 · 입주 2032-01 예정","동탄1 반송동 신축 · 접수 결과 미달(149~163㎡ 0건)"],"competition":"미달 · 84.99A 22건/289 · 99.99A 5건/76 · 149~163㎡ 0건","priceInfo":"84.99A 17억 1,420만원 · 99.99A 19억 1,440만원 · 148.99E 31억 6,460만원 · 158.99D 33억 7,600만원 · 162.99C 34억 7,450만원","sourceLabel":"청약홈 2026910313","sourceUrl":"https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910313&pblancNo=2026910313"},{"id":"2026000611","region":"경기 화성 · 병점구","name":"병점복합타운 주복1블록 공공분양","noticeType":"공공분양 (다자녀 등 특별공급 + 일반공급)","areaTypes":["61.98~73.99㎡ · 684세대","84.81A · 42세대"],"householdCount":726,"status":"closed","statusNote":"접수 마감 · 발표 12/23","applyStart":"2026-12-07","applyEnd":"2026-12-10","announceDate":"2026-12-23","fitTrack":"다자녀 특별공급 (72세대)","fitLevel":"low","fitVerdict":"면적 미충족 · 마감","fitReason":"화성(병점)·다자녀 특별공급 72세대로 트랙·지역은 맞지만 전용 61~84㎡(공급 85.9~117.5㎡ ≈ 26~35.5평)로 40평 전후에 미달하고, 접수는 이미 마감(12/10).","cautions":["다자녀 특공 72세대 — 청약통장 6개월·6회 이상, 소득 120%(맞벌이 200%)·자산 기준 적용","특별공급 접수 12/7~8 · 일반공급 12/9~10 (마감) · 당첨자 발표 12/23","서류 2027-01-05~11 · 계약 2027-03-09~12 · 입주 2030-06 예정","분양가상한제 · 재당첨제한 10년 · 전매제한 3년 · 거주의무 3년"],"competition":"접수 결과 미확인 (발표 12/23 완료)","priceInfo":"전용 61.98~73.99㎡ 5억 89만~6억 388만원 · 84.81A 6억 9,218만원 (주택형별 최고가)","sourceLabel":"청약홈 2026000611 · LH 청약플러스","sourceUrl":"https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000611&pblancNo=2026000611"},{"id":"2026000612","region":"경기 용인 · 처인구(원삼)","name":"용인반도체클러스터 동일하이빌 파크밸리 2단지(D1-2블록)","noticeType":"민영 아파트 (다자녀 등 특별공급 + 일반공급)","areaTypes":["59.94A · 250세대","59.90B · 119세대","71.82B · 116세대","84.76A · 176세대"],"householdCount":661,"status":"closed","statusNote":"접수 마감 · 발표 12/16","applyStart":"2026-12-07","applyEnd":"2026-12-10","announceDate":"2026-12-16","fitTrack":"다자녀 특별공급 (67세대)","fitLevel":"low","fitVerdict":"면적 미충족 · 마감","fitReason":"용인·다자녀 특별공급 67세대로 트랙·지역은 맞지만 전용 59~84㎡(공급 80.5~112.6㎡ ≈ 24.4~34.1평)로 40평 전후에 미달, 접수 마감(12/10).","cautions":["다자녀 67세대(59A 25·59B 12·71B 12·84A 18) — 통장 6개월·6회 이상, 소득·자산 기준","특별공급 12/7~8 · 1순위 12/9 · 2순위 12/10 (마감) · 발표 12/16","계약 2026-12-28~30 · 입주 2029-05 예정 · 분양가상한제 · 이전기관(산업단지) 134세대 포함"],"competition":"특별공급 접수 결과 미확인","priceInfo":"59.90B 4억 3,200만원 · 59.94A 4억 4,300만원 · 71.82B 4억 9,500만원 · 84.76A 5억 6,800만원 (주택형별 최고가)","sourceLabel":"청약홈 2026000612","sourceUrl":"https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000612&pblancNo=2026000612"},{"id":"2026000595","region":"경기 용인 · 처인구(원삼)","name":"용인반도체클러스터 라온프라이빗 파크원","noticeType":"민영 아파트 (다자녀 등 특별공급 + 일반공급)","areaTypes":["59.98A · 210세대","59.98B · 136세대","84.98 · 218세대"],"householdCount":564,"status":"closed","statusNote":"접수 마감 · 발표 12/23","applyStart":"2026-12-14","applyEnd":"2026-12-17","announceDate":"2026-12-23","fitTrack":"다자녀 특별공급 (57세대)","fitLevel":"low","fitVerdict":"면적 미충족 · 마감","fitReason":"용인·다자녀 특별공급 57세대(다자녀 경쟁률 0.11:1로 미달)로 트랙은 맞지만 전용 59~84㎡(공급 80.6~112.7㎡ ≈ 24~34평)로 40평 전후에 미달, 접수 마감(12/17).","cautions":["다자녀 57세대 — 청약통장 6개월·6회 이상, 소득·자산 기준","특별공급 12/14~15 · 1순위 12/16 · 2순위 12/17 (마감) · 발표 12/23","다자녀 특별공급 6건/57세대(0.11:1) · 생애최초 0.74:1 · 신혼부부 0.09:1","계약 2027-01-04~06 · 입주 2029-08 예정 · 분양가상한제"],"competition":"다자녀 0.11:1(6건/57) · 생애최초 0.74:1 · 신혼부부 0.09:1","priceInfo":"59.98B 4억 3,000만원 · 59.98A 4억 3,950만원 · 84.98 5억 6,130만원 (주택형별 최고가)","sourceLabel":"청약홈 2026000595","sourceUrl":"https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000595&pblancNo=2026000595"},{"id":"2026000619","region":"경기 용인 · 처인구(양지)","name":"용인 양지 서희스타힐스 하이뷰(조합원취소분)(2회차)","noticeType":"민영 아파트 · 조합원 취소분 일반공급","areaTypes":["59.97A · 2세대","60.00B · 1세대","69.99A · 1세대","85.00A · 1세대"],"householdCount":5,"status":"closed","statusNote":"접수 마감 · 발표 12/21","applyStart":"2026-12-14","applyEnd":"2026-12-15","announceDate":"2026-12-21","fitTrack":"일반공급 (1·2순위 — 청약통장 필요)","fitLevel":"low","fitVerdict":"면적·물량 미충족","fitReason":"용인·5세대 소량, 전용 59~85㎡로 40평 전후에 미달. 다자녀 특별공급 없이 일반공급(1·2순위)만 있어 '통장 있음(비1순위)' 조건과는 맞지 않음.","cautions":["일반공급 1순위 12/14 · 2순위 12/15 (마감) · 발표 12/21","분양가 4억 1,900만~5억 6,200만원 · 최고 경쟁률 3:1 · 일부 타입 미달","계약 2027-01-04~06 · 입주 2030-09 예정"],"competition":"최고 경쟁률 3:1 · 일부 타입 미달","priceInfo":"59.996B 4억 1,900만원 · 59.967A 4억 3,100만원 · 69.987A 4억 7,000만원 · 85.00A 5억 6,200만원 (주택형별 최고가)","sourceLabel":"청약홈 2026000619","sourceUrl":"https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000619&pblancNo=2026000619"},{"id":"2026910315","region":"경기 용인 · 기흥구","name":"중앙하이츠 구성 플랫폼시티","noticeType":"무순위(사후)","areaTypes":["59.96A · 1세대","74.98 · 6세대","79.97 · 9세대","84.99 · 5세대"],"householdCount":21,"status":"closed","statusNote":"접수 마감 · 발표 12/17","applyStart":"2026-12-14","applyEnd":"2026-12-14","announceDate":"2026-12-17","fitTrack":"무순위 (통장·1순위 무관)","fitLevel":"low","fitVerdict":"면적·가격대 미충족","fitReason":"용인 기흥·통장 무관 무순위로 요건은 맞지만 전용 59~84㎡로 40평 전후에 미달, 84㎡도 8억 5,210만원으로 관심 가격대(4~6억대)를 초과. 평균 경쟁률 11.33:1.","cautions":["모집공고일 현재 경기도 거주 무주택세대구성원 · 청약통장 무관","평균 경쟁률 11.33:1(238건/21) · 59A 152:1 · 84 6.2:1","분양가 5억 7,730만~8억 5,210만원 · 계약 12/22 · 입주 2028-06 예정"],"competition":"평균 11.33:1 (238건/21) · 59A 152:1 · 74 5:1 · 79 2.78:1 · 84 6.2:1","priceInfo":"59.96A 5억 7,730만원 · 74.98 7억 5,080만원 · 79.97 8억 2,270만원 · 84.99 8억 5,210만원 (주택형별 최고가)","sourceLabel":"청약홈 2026910315","sourceUrl":"https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910315&pblancNo=2026910315"},{"id":"2026910302","region":"경기 수원 · 영통구","name":"한화포레나 영흥숲(4차)","noticeType":"무순위(사후)","areaTypes":["66.81 · 1세대","68.99 · 1세대"],"householdCount":2,"status":"closed","statusNote":"접수 마감 · 발표 12/04","applyStart":"2026-12-01","applyEnd":"2026-12-01","announceDate":"2026-12-04","fitTrack":"무순위 (통장·1순위 무관)","fitLevel":"low","fitVerdict":"면적 미충족 · 마감","fitReason":"수원 영통·통장 무관 무순위로 요건은 맞지만 전용 66.81~68.99㎡(공급 94.98~97.48㎡ ≈ 28.7~29.5평)로 40평 전후에 미달, 2세대뿐.","cautions":["모집공고일 현재 경기도 거주 무주택세대구성원 · 청약통장 무관","분양가 5억 1,220만~5억 7,600만원 · 발코니 확장비 별도(사전 확장·승계)","계약 12/11 · 입주 2026-12 예정(잔금 후 입주)"],"competition":"2세대 · 접수 결과 미확인","priceInfo":"66.81 5억 1,220만원 · 68.99 5억 7,600만원","sourceLabel":"청약홈 2026910302","sourceUrl":"https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910302&pblancNo=2026910302"},{"id":"2026000644","adjacent":true,"region":"경기 시흥 · 거모 (관심 4개 시 외)","name":"시흥거모지구 A-10블록 공공분양주택(본청약)","noticeType":"공공분양 (다자녀 등 특별공급 + 일반공급)","areaTypes":["51.97 · 56세대","59.77~59.83 · 127세대","59.26~59.73 · 118세대"],"householdCount":301,"status":"open","statusNote":"1순위 접수 중(~2027-01-04) · 다자녀 특공 2027-01-04","applyStart":"2026-12-21","applyEnd":"2027-01-05","announceDate":"2027-01-15","fitTrack":"다자녀 특별공급 (11세대)","fitLevel":"low","fitVerdict":"지역 외 · 면적 미충족","fitReason":"관심 4개 시(화성·오산·수원·용인) 밖 시흥 공고. 다자녀 특별공급 11세대가 있으나 전용 51~59㎡(전용 60㎡ 이하)로 40평 전후에 미달.","cautions":["다자녀 특별공급 접수 2027-01-04 10:00~17:00 (LH 청약플러스·청약홈)","다자녀 11세대 · 신혼부부 11 · 생애최초 16 · 신생아 22 · 노부모부양 3 · 기관추천 16","총 301세대(사전청약 191 · 특별공급 83 · 일반공급 27) · 전용 60㎡ 이하 특별/일반공급은 소득·자산 기준 적용","당첨자 발표 2027-01-15 · 계약 2027-04-06~08 · 입주 2030-04 예정 · 분양가상한제"],"competition":"1순위 접수 중(12/21~1/4) · 경쟁률 미집계","priceInfo":"51.97 4억 534만원 · 59.83 4억 6,665만원 · 59.73 4억 7,048만원 (주택형별 최고가)","sourceLabel":"청약홈 2026000644 · LH 청약플러스","sourceUrl":"https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000644&pblancNo=2026000644"},{"id":"2026930052","adjacent":true,"region":"경기 평택 · 지제 (관심 4개 시 외)","name":"평택지제역자이","noticeType":"불법행위 재공급 · 다자녀 특별공급 (1세대)","areaTypes":["84.9807B · 1세대 (101동 2202호)"],"householdCount":1,"status":"upcoming","statusNote":"특별공급 접수 12/28 (09:00~17:30)","applyStart":"2026-12-28","applyEnd":"2026-12-28","announceDate":"2027-01-04","fitTrack":"다자녀 특별공급 (무순위형)","fitLevel":"low","fitVerdict":"지역 요건 미충족","fitReason":"다자녀 특별공급 무순위형(청약통장·소득·자산 요건 없음)이지만 '공고일 현재 평택시 거주' 무주택세대구성원으로 한정돼 관심 지역 거주자에게는 신청 자격이 없을 수 있음. 전용 84.98㎡로 40평 전후에도 미달.","cautions":["신청자격: 공고일(2026-12-23) 현재 평택시 거주 무주택세대구성원 + 만 19세 미만 자녀 2명 이상","청약통장 가입 여부 무관 · 소득·자산 기준 없음","101동 2202호 1세대 한정 · 분양가 4억 8,680만원 · 입주 2027-03","접수 12/28 09:00~17:30 · 발표 2027-01-04 · 서류 2027-01-07 · 계약 2027-01-12"],"competition":null,"priceInfo":"84.9807B 4억 8,680만원","sourceLabel":"청약홈 2026930052","sourceUrl":"https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930052&pblancNo=2026930052"}]}}</script>
 <script>
 function parseMan(str) {
   if (!str) return null;
@@ -573,6 +872,7 @@ function render() {
   const scannedRegions = (d.sweep?.direct_region_select_with_full_filters || []).map(r => `${r.region}(${r.result})`).join(' · ');
   document.getElementById('sweep-note').textContent = scannedRegions ? `스캔 결과: ${scannedRegions}` : '';
   renderForecast();
+  if (d.cheongyak) renderCheongyak();
 }
 
 /* ===== Dongtan Forecast Chart (Zero-dependency SVG) ===== */
@@ -850,6 +1150,730 @@ document.querySelectorAll('#price-tabs button').forEach(btn => {
 document.getElementById('sort-select').addEventListener('change', e => {
   curSort = e.target.value; render();
 });
+
+/* ===== Cheongyak (맞춤 청약 공고) ===== */
+let cyStatus = 'all';
+const CY_STATUS_META = {
+  open: { label: '접수 중', cls: 'st-open' },
+  upcoming: { label: '접수 예정', cls: 'st-upcoming' },
+  closed: { label: '최근 마감', cls: 'st-closed' },
+};
+const CY_FIT_META = {
+  partial: { label: '조건 일부 충족', cls: 'fit-partial' },
+  low: { label: '조건 미충족', cls: 'fit-low' },
+};
+
+function cyDate(iso) {
+  if (!iso) return '—';
+  const parts = String(iso).split('-');
+  if (parts.length < 3) return iso;
+  const mm = Number(parts[1]), dd = Number(parts[2]);
+  return (parts[0] === '2026' ? '' : parts[0] + '.') + `${mm}.${dd}`;
+}
+
+function renderCheongyak() {
+  const cy = RAW && RAW.cheongyak;
+  if (!cy) return;
+  const badge = document.getElementById('cy-badge');
+  if (badge) badge.textContent = cy.updatedAt || '';
+  const sub = document.getElementById('cy-sub');
+  if (sub) sub.textContent = (cy.summary && cy.summary.headline) || '청약홈·LH 청약플러스 공개 공고 조회 · 매일 오전 8시 갱신';
+
+  const critBox = document.getElementById('cy-criteria');
+  if (critBox) {
+    critBox.innerHTML = '';
+    ((cy.criteria && cy.criteria.labels) || []).forEach((t, i) => {
+      critBox.appendChild(el('span', { class: `cy-crit${i === 0 ? ' strong' : ''}` }, [t]));
+    });
+  }
+
+  const guide = document.getElementById('cy-guide');
+  if (guide) {
+    guide.innerHTML = '';
+    ((cy.criteria && cy.criteria.tracks) || []).forEach(t => {
+      guide.appendChild(el('div', { class: 'cy-guide-card' }, [
+        el('h3', {}, [t.title || '']),
+        el('div', { class: 'cy-guide-lead' }, [t.lead || '']),
+        el('div', { class: 'cy-guide-detail' }, [t.detail || '']),
+      ]));
+    });
+  }
+
+  const items = cy.items || [];
+  const counts = {
+    all: items.length,
+    active: items.filter(x => x.status === 'open' || x.status === 'upcoming').length,
+    closed: items.filter(x => x.status === 'closed').length,
+  };
+  document.querySelectorAll('#cy-status-tabs button').forEach(btn => {
+    const s = btn.dataset.status;
+    const lbl = s === 'all' ? '전체' : s === 'active' ? '접수 중·예정' : '최근 마감';
+    btn.textContent = `${lbl} (${counts[s] || 0})`;
+    btn.classList.toggle('active', s === cyStatus);
+  });
+
+  const filtered = items.filter(x => {
+    if (cyStatus === 'all') return true;
+    if (cyStatus === 'active') return x.status === 'open' || x.status === 'upcoming';
+    return x.status === 'closed';
+  });
+  const order = { open: 0, upcoming: 1, closed: 2 };
+  filtered.sort((a, b) => ((a.adjacent ? 1 : 0) - (b.adjacent ? 1 : 0)) || (order[a.status] - order[b.status]) || String(b.applyStart || '').localeCompare(String(a.applyStart || '')));
+
+  const grid = document.getElementById('cy-grid');
+  if (grid) {
+    grid.innerHTML = '';
+    if (!filtered.length) grid.appendChild(el('div', { class: 'cy-empty' }, ['조건에 맞는 공고가 없습니다.']));
+    filtered.forEach(it => {
+      const sm = CY_STATUS_META[it.status] || CY_STATUS_META.closed;
+      const fm = CY_FIT_META[it.fitLevel] || { label: it.fitVerdict || '판정 미확인', cls: 'fit-low' };
+      const schedule = it.applyStart === it.applyEnd ? cyDate(it.applyStart) : `${cyDate(it.applyStart)} ~ ${cyDate(it.applyEnd)}`;
+      const noteShort = it.statusNote ? ' · ' + String(it.statusNote).replace(/^접수 마감 · |^접수 중 · |^접수 예정 · /, '') : '';
+      const facts = [
+        ['면적', (it.areaTypes || []).join(' / ') || '미확인'],
+        ['세대', it.householdCount != null ? `${Number(it.householdCount).toLocaleString('ko-KR')}세대` : '미확인'],
+        ['일정', `접수 ${schedule} · 발표 ${cyDate(it.announceDate)}`],
+        ['분양가', it.priceInfo || '미확인'],
+      ];
+      if (it.competition) facts.push(['경쟁', it.competition]);
+      const card = el('article', { class: `cy-card f-${it.fitLevel || 'low'}` }, [
+        el('div', {}, [
+          el('h3', { class: 'cy-name' }, [it.name || '']),
+          el('div', { class: 'cy-region' }, [`${it.region || ''} · ${it.noticeType || ''}`]),
+        ]),
+        el('div', { class: 'cy-tags' }, [
+          el('span', { class: `cy-tag ${sm.cls}` }, [sm.label + noteShort]),
+          el('span', { class: 'cy-tag track' }, [it.fitTrack || '트랙 미확인']),
+          el('span', { class: `cy-tag ${fm.cls}` }, [it.fitVerdict || fm.label]),
+        ]),
+        el('div', { class: 'cy-fit' }, [
+          el('div', { class: `cy-fit-verdict ${it.fitLevel || 'low'}` }, [`적합도: ${it.fitVerdict || fm.label}`]),
+          el('div', { class: 'cy-fit-reason' }, [it.fitReason || '판정 사유 미확인']),
+        ]),
+        el('div', { class: 'cy-facts' }, facts.map(([k, v]) => el('div', { class: 'cy-fact' }, [
+          el('span', { class: 'k' }, [k]),
+          el('span', { class: 'v' }, [v]),
+        ]))),
+        (it.cautions && it.cautions.length) ? el('details', { class: 'cy-details' }, [
+          el('summary', {}, [`유의사항 (${it.cautions.length})`]),
+          el('ul', {}, it.cautions.map(c => el('li', {}, [c]))),
+        ]) : null,
+        el('div', { class: 'cy-card-foot' }, [
+          el('span', { style: 'color:var(--muted);' }, [it.sourceLabel || '청약홈']),
+          el('a', { href: it.sourceUrl || '#', target: '_blank', rel: 'noopener' }, ['공고 보기 ↗']),
+        ]),
+      ]);
+      grid.appendChild(card);
+    });
+  }
+
+  const notes = document.getElementById('cy-notes');
+  if (notes) {
+    notes.innerHTML = '';
+    ((cy.summary && cy.summary.notes) || []).forEach(n => notes.appendChild(el('div', {}, ['※ ' + n])));
+  }
+}
+
+let curView = 'radar';
+function setView(v, updateHash) {
+  curView = v;
+  const radarView = document.getElementById('view-radar');
+  const cyView = document.getElementById('view-cheongyak');
+  const auView = document.getElementById('view-auction');
+  const radarOnly = document.getElementById('radar-only');
+  const isRadar = v === 'radar' || v === 'forecast';
+  if (radarView) radarView.classList.toggle('active', isRadar);
+  if (cyView) cyView.classList.toggle('active', v === 'cheongyak');
+  if (auView) auView.classList.toggle('active', v === 'auction');
+  if (radarOnly) radarOnly.style.display = v === 'forecast' ? 'none' : '';
+  document.querySelectorAll('#main-nav button').forEach(b => {
+    const on = b.dataset.view === v;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  if (v === 'cheongyak') renderCheongyak();
+  if (v === 'auction') renderAuction();
+  if (isRadar && RAW) renderForecast();
+  if (updateHash) {
+    try { history.replaceState(null, '', v === 'radar' ? location.pathname + location.search : '#' + v); } catch (e) {}
+  }
+}
+
+document.querySelectorAll('#main-nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    setView(btn.dataset.view, true);
+    window.scrollTo(0, 0);
+  });
+});
+
+document.querySelectorAll('#cy-status-tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    cyStatus = btn.dataset.status;
+    renderCheongyak();
+  });
+});
+
+const _initHash = location.hash.replace('#', '');
+if (['forecast', 'cheongyak', 'auction'].indexOf(_initHash) >= 0) curView = _initHash;
+setView(curView, false);
+
+/* ===== Auction (경매 권리분석 · 100% 브라우저 로컬) ===== */
+const AUCTION_RIGHTS = [
+  { key: 'mortgage', label: '근저당', cls: 'extinguish', note: '말소기준권리 또는 그보다 후순위 → 매각으로 소멸(배당). 말소기준보다 선순위인지는 등기부 원문으로 확인.' },
+  { key: 'seizure', label: '압류', cls: 'extinguish', note: '국세·지방세·채권자 압류 — 원칙적으로 매각으로 소멸.' },
+  { key: 'prov_seizure', label: '가압류', cls: 'extinguish', note: '매각으로 소멸 — 말소기준권리가 되는 대표 권리.' },
+  { key: 'collateral_geun', label: '담보가등기', cls: 'extinguish', note: '말소기준권리가 될 수 있음 — 후순위면 매각으로 소멸.' },
+  { key: 'transfer_geun', label: '소유권이전청구권가등기(선순위)', cls: 'assume', note: '말소기준보다 선순위면 소멸하지 않아 가등기권리자의 본등기 청구를 인수할 위험.' },
+  { key: 'injunction', label: '가처분(선순위)', cls: 'assume', note: '말소기준보다 선순위 처분금지가처분은 소멸하지 않을 수 있어 권리분석 필요.' },
+  { key: 'lien', label: '유치권 신고', cls: 'assume', note: '유치권은 등기 없이 성립하고 매각으로 소멸하지 않음 → 인수·분쟁 위험. 신고만으로 성립은 아니므로 별도 확인.' },
+  { key: 'superficies', label: '법정지상권', cls: 'assume', note: '건물·토지 소유 분리 시 성립 가능 → 인수 위험, 전문가 확인.' },
+  { key: 'trust', label: '신탁등기', cls: 'assume', note: '신탁회사 명의 — 경매·소유권 이전 구조를 등기부·공고문 원문으로 반드시 확인.' },
+  { key: 'illegal_bldg', label: '위반건축물', cls: 'check', note: '이행강제금·시정명령 부담 가능 → 관할 구청 확인.' },
+  { key: 'senior_jeonse', label: '선순위 전세권(배당요구 미신청)', cls: 'assume', note: '말소기준보다 선순위 전세권은 소멸하지 않아 전세금 인수 위험.' },
+  { key: 'unpaid', label: '미납 관리비', cls: 'check', note: '전유부분 연체관리비는 낙찰자에게 청구될 수 있음 → 관리사무소에서 확정 금액 확인.' },
+  { key: 'lease_reg', label: '임차권등기명령', cls: 'check', note: '임차권등기 후에도 대항력 유지 — 전입일·말소기준일 비교 및 배당요구 확인.' },
+];
+
+const AUCTION_CHECKLIST = [
+  '매각물건명세서·현황조사서에서 점유자·점유형태(명도 난이도) 확인',
+  '등기부등본 갑구·을구 전체와 말소기준권리 대조',
+  '임차인 전입일·확정일자·배당요구 여부 원본 확인(전입세대 열람 포함)',
+  '현장 방문 — 점유·누수·하자·위반건축물·관리상태 확인',
+  '관리사무소·관할 세무서에서 미납 관리비·체납 세금 확인',
+  '유치권·법정지상권 신고 내역 및 점유자 주장 확인',
+  '대출·자금조달과 낙찰대금 납부기한(잔금) 확인',
+  '낙찰 후 명도·수리·공실 기간과 비용 반영',
+  '취득세·지방교육세·농어촌특별세·중개보수 등 부대비용 확인',
+  '대법원 법원경매정보(courtauction.go.kr) 원문 공고·변경공고 재확인',
+];
+
+const AUCTION_SAMPLE_SAFE = `[샘플 · 🟢 안전 사례] 매각물건명세서 (발췌 · 가상 예시)
+사건번호 2026타경12345
+소재지: 경기도 화성시 동탄구 ○○동 1234 ○○아파트 101동 1203호
+감정평가액 5억 2,000만원
+최저매각가격 3억 6,400만원
+말소기준권리: 2024. 3. 15. 근저당권(채권최고액 2억 4,000만원)
+[등기] 2024. 3. 15. 근저당권 설정 / 2025. 1. 20. 가압류
+[임차인 현황] 임차인 없음 · 전입세대 없음 · 점유자: 소유자(공실 확인)
+미납 관리비: 없음
+※ 기능 체험용 가상 예시입니다. 실제 권리분석이 아닙니다.`;
+
+const AUCTION_SAMPLE_RISK = `[샘플 · 🔴 주의 사례] 매각물건명세서 (발췌 · 가상 예시)
+사건번호 2026타경24680
+소재지: 경기도 화성시 동탄구 △△동 567 ○○아파트 105동 802호
+감정평가액 6억 8,000만원
+최저매각가격 4억 7,600만원
+말소기준권리: 2023. 6. 10. 가압류(국세청)
+[등기] 2023. 6. 10. 가압류 / 2023. 11. 2. 근저당권 설정
+[임차인] 임차인 홍○○ · 주민등록상 전입일 2022. 9. 1. · 확정일자 2022. 9. 5. · 배당요구 신청함 · 보증금 2억 4,000만원 · 점유형태: 비점유(임차인 전출)
+유치권 신고: 있음(수리업자 주장)
+미납 관리비: 312만원
+※ 기능 체험용 가상 예시입니다. 실제 권리분석이 아닙니다.`;
+
+const PDF_LIMIT_MSG = '스캔/복합 PDF는 텍스트 추출이 제한돼요 → 내용을 복사해 아래에 붙여 넣거나 체크리스트를 선택해 주세요 (또는 채채 채팅에 PDF를 올리시면 정밀 분석해 드립니다)';
+let auLastParsed = null;
+
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function fmtManN(v) {
+  if (v === null || v === undefined || !isFinite(v)) return '—';
+  const n = Math.round(v);
+  return (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('ko-KR') + '만원';
+}
+function parseAmtMan(str) {
+  if (!str) return null;
+  const t = String(str).replace(/,/g, '').replace(/\s+/g, '');
+  if (/원/.test(t) && !/[억만천]/.test(t)) {
+    const n = parseFloat(t.replace(/[^0-9.]/g, ''));
+    return isFinite(n) ? Math.round(n / 10000) : null;
+  }
+  let total = 0, found = false;
+  const eok = t.match(/(\d+(?:\.\d+)?)억/); if (eok) { total += parseFloat(eok[1]) * 10000; found = true; }
+  const cheon = t.match(/(\d+(?:\.\d+)?)천/); if (cheon) { total += parseFloat(cheon[1]) * 1000; found = true; }
+  const man = t.match(/(\d+(?:\.\d+)?)만/); if (man) { total += parseFloat(man[1]); found = true; }
+  if (found) return Math.round(total);
+  const num = t.match(/(\d+(?:\.\d+)?)/);
+  if (num) { const n = parseFloat(num[1]); return n >= 100000 ? Math.round(n / 10000) : Math.round(n); }
+  return null;
+}
+function auPatAmt(text) {
+  if (!text) return null;
+  const m = /(\d+(?:\.\d+)?\s*억(?:\s*\d[\d,]*\s*(?:만|천)?\s*원?)?|\d[\d,]*\s*(?:만|천)\s*원?|\d[\d,]{2,}\s*원)/.exec(text);
+  return m ? parseAmtMan(m[0]) : null;
+}
+function findDateIso(text) {
+  const m = /(20\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*일?/.exec(String(text || ''));
+  if (!m) return '';
+  return `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+}
+function autoTaxPct(bidMan) {
+  if (!bidMan || bidMan <= 0) return 0;
+  if (bidMan <= 60000) return 1;
+  if (bidMan <= 90000) return Math.max(1, Math.min(3, (bidMan * 2 / 30000) - 3));
+  return 3;
+}
+
+function parseAuctionText(text) {
+  const t = String(text || '');
+  const r = { baseline: '', movein: '', fixed: '', dividend: 'unknown', deposit: null, appraisal: null, minbid: null, unpaidAmt: null, noTenant: false, rights: [], caseNo: '', address: '' };
+  const cm = t.match(/(20\d{2})\s*타경\s*(\d+)/); if (cm) r.caseNo = `${cm[1]}타경${cm[2]}`;
+  const am = t.match(/소재지\s*[:：]?\s*([^\n]+)/); if (am) r.address = am[1].trim().slice(0, 120);
+  const baseIdx = t.search(/말소기준\s*권리|말소기준일|말소기준/);
+  if (baseIdx >= 0) r.baseline = findDateIso(t.slice(baseIdx, baseIdx + 200));
+  const mv = t.match(/(?:전입\s*일(?:자)?|주민등록[^\n]{0,15}전입|전입신고일)[^\n]{0,40}/);
+  if (mv) r.movein = findDateIso(mv[0]);
+  const fx = t.match(/(?:확정\s*일자|확정일)[^\n]{0,30}/);
+  if (fx) r.fixed = findDateIso(fx[0]);
+  if (/배당\s*요구[^\n]{0,25}(?:미신청|없음|안\s*함|하지\s*않)/.test(t)) r.dividend = 'no';
+  else if (/배당\s*요구[^\n]{0,25}(?:신청|제출|완료|있음|O)/.test(t)) r.dividend = 'yes';
+  else if (/배당\s*요구/.test(t)) r.dividend = 'yes';
+  r.noTenant = /임차인\s*(?:없음|없슴|부존재)|전입\s*세대\s*없음|무임차인/.test(t);
+  const depM = t.match(/보증금[^\n]{0,30}/); if (depM) r.deposit = auPatAmt(depM[0]);
+  const appM = t.match(/감정(?:평가)?(?:가액|평가액|가|액)[^\n]{0,30}/); if (appM) r.appraisal = auPatAmt(appM[0]);
+  const minM = t.match(/최저\s*(?:입찰가(?:격)?|매각가격|매각가|입찰가|가)[^\n]{0,30}/); if (minM) r.minbid = auPatAmt(minM[0]);
+  const unM = t.match(/(?:미납\s*관리비|관리비\s*미납|연체\s*관리비)[^\n]{0,30}/); if (unM) r.unpaidAmt = auPatAmt(unM[0]);
+  const has = (re) => re.test(t);
+  const tNoProv = t.replace(/가압류/g, '');
+  if (has(/근저당/)) r.rights.push('mortgage');
+  if (has(/가압류/)) r.rights.push('prov_seizure');
+  if (/압류/.test(tNoProv)) r.rights.push('seizure');
+  if (has(/담보\s*가등기/)) r.rights.push('collateral_geun');
+  if (has(/소유권\s*이전\s*청구권\s*가등기|소유권이전\s*청구권/)) r.rights.push('transfer_geun');
+  if (has(/가처분/)) r.rights.push('injunction');
+  if (/유치권[^\n]{0,30}(?:신고|있음|주장|점유)|유치권\s*[:：]\s*(?:있음|신고)/.test(t)) r.rights.push('lien');
+  if (has(/법정지상권/)) r.rights.push('superficies');
+  if (has(/신탁\s*등기|신탁회사|신탁원부/)) r.rights.push('trust');
+  if (has(/위반\s*건축물/)) r.rights.push('illegal_bldg');
+  if (has(/전세권/)) r.rights.push('senior_jeonse');
+  if (has(/미납\s*관리비|관리비\s*미납|연체\s*관리비/) && !/미납\s*관리비\s*[:：]?\s*없음/.test(t)) r.rights.push('unpaid');
+  if (has(/임차권\s*등기\s*명령/)) r.rights.push('lease_reg');
+  if (r.noTenant) r.movein = '';
+  return r;
+}
+
+function applyAuctionParsed(p) {
+  const setV = (id, v) => { const n = document.getElementById(id); if (n && v !== null && v !== undefined && v !== '') n.value = v; };
+  setV('auc-baseline', p.baseline);
+  setV('auc-movein', p.movein);
+  setV('auc-fixed', p.fixed);
+  if (p.dividend && p.dividend !== 'unknown') setV('auc-dividend', p.dividend);
+  if (p.deposit !== null) setV('auc-deposit', p.deposit);
+  if (p.appraisal !== null) setV('auc-appraisal', p.appraisal);
+  if (p.minbid !== null) setV('auc-minbid', p.minbid);
+  if (p.unpaidAmt !== null) setV('auc-unpaid', p.unpaidAmt);
+  const nt = document.getElementById('auc-notenant'); if (nt) nt.checked = !!p.noTenant;
+  AUCTION_RIGHTS.forEach(r => { const n = document.getElementById('auc-r-' + r.key); if (n) n.checked = p.rights.indexOf(r.key) >= 0; });
+}
+
+function runAuctionParse() {
+  const ta = document.getElementById('auc-text');
+  const text = ta ? ta.value : '';
+  const msg = document.getElementById('auc-filemsg');
+  if (!text.trim()) {
+    if (msg) { msg.className = 'au-filemsg warn'; msg.textContent = '붙여넣은 원문이 없어요. 등기부등본·매각물건명세서 내용을 붙여넣거나, 오른쪽 체크리스트를 선택해 주세요.'; }
+    renderAuction();
+    return;
+  }
+  const p = parseAuctionText(text);
+  applyAuctionParsed(p);
+  auLastParsed = p;
+  const found = [];
+  if (p.caseNo) found.push('사건번호 ' + p.caseNo);
+  if (p.baseline) found.push('말소기준일 ' + p.baseline);
+  if (p.movein) found.push('전입일 ' + p.movein);
+  if (p.dividend !== 'unknown') found.push('배당요구 ' + (p.dividend === 'yes' ? '신청' : '미신청'));
+  if (p.deposit !== null) found.push('보증금 ' + fmtManN(p.deposit));
+  if (p.appraisal !== null) found.push('감정가 ' + fmtManN(p.appraisal));
+  if (p.minbid !== null) found.push('최저입찰가 ' + fmtManN(p.minbid));
+  if (p.rights.length) found.push('권리 ' + p.rights.map(k => (AUCTION_RIGHTS.find(r => r.key === k) || {}).label || k).join('·'));
+  if (p.noTenant) found.push('임차인 없음');
+  if (msg) {
+    msg.className = 'au-filemsg ok';
+    msg.textContent = found.length ? ('✓ 텍스트에서 인식: ' + found.join(' / ') + ' — 아래 결과에서 수정할 수 있어요.') : '✓ 텍스트를 읽었지만 권리 키워드를 찾지 못했어요. 체크리스트로 직접 확인해 주세요.';
+  }
+  renderAuction();
+}
+
+function renderAuction() {
+  const verdictEl = document.getElementById('auc-verdict');
+  if (!verdictEl) return;
+  const val = id => { const n = document.getElementById(id); return n ? String(n.value || '').trim() : ''; };
+  const num = id => { const s = val(id).replace(/,/g, ''); const n = parseFloat(s); return isFinite(n) ? n : 0; };
+  const marked = {};
+  AUCTION_RIGHTS.forEach(r => { const n = document.getElementById('auc-r-' + r.key); marked[r.key] = !!(n && n.checked); });
+  const noTenant = !!(document.getElementById('auc-notenant') && document.getElementById('auc-notenant').checked);
+  const st = {
+    baseline: val('auc-baseline'), movein: val('auc-movein'),
+    dividend: val('auc-dividend') || 'unknown', deposit: num('auc-deposit'), noTenant: noTenant, marked: marked,
+    appraisal: num('auc-appraisal'), minBid: num('auc-minbid'), bid: num('auc-bid'), market: num('auc-market'),
+    repair: num('auc-repair'), eviction: num('auc-eviction'), unpaidAmt: num('auc-unpaid'),
+    assumedeposit: num('auc-assumedeposit'), taxManual: num('auc-tax-manual'),
+  };
+  const anyInput = !!(st.baseline || st.movein || st.deposit > 0 || noTenant || st.appraisal || st.minBid || st.bid || st.market || st.repair || st.eviction || st.unpaidAmt || st.assumedeposit || AUCTION_RIGHTS.some(r => marked[r.key]));
+
+  const extinguish = [], assume = [], checks = [];
+  AUCTION_RIGHTS.forEach(r => {
+    if (!marked[r.key]) return;
+    if (r.cls === 'extinguish') extinguish.push({ label: r.label, note: r.note });
+    else if (r.cls === 'assume') assume.push({ label: r.label, note: r.note });
+    else checks.push({ label: r.label, note: r.note });
+  });
+
+  let tenantState = 'unclear';
+  if (noTenant) tenantState = 'none';
+  else if (st.movein && st.baseline) tenantState = st.movein < st.baseline ? 'senior' : (st.movein > st.baseline ? 'junior' : 'same');
+
+  const reds = [], yellows = [], greens = [];
+  assume.forEach(a => reds.push('인수 위험 — ' + a.label));
+  checks.forEach(c => yellows.push('추가 확인 — ' + c.label));
+
+  if (tenantState === 'senior') {
+    const dep = st.deposit > 0 ? fmtManN(st.deposit) : '보증금 미입력';
+    assume.push({ label: '선순위 임차인 대항력', note: '전입일 ' + st.movein + ' < 말소기준일 ' + st.baseline + ' → 대항력 있는 선순위 임차인. ' + dep + ' 인수 위험' + (st.dividend === 'yes' ? ' (배당요구 했어도 배당 부족분은 낙찰자 인수)' : (st.dividend === 'no' ? ' · 배당요구 미신청' : '')) + '.' });
+    reds.push('임차인 전입일(' + st.movein + ')이 말소기준일(' + st.baseline + ')보다 앞선 선순위 임차인 — 대항력으로 보증금 인수 위험');
+  } else if (tenantState === 'junior') {
+    extinguish.push({ label: '임차인 임차권(대항력 없음)', note: '전입일 ' + st.movein + ' > 말소기준일 ' + st.baseline + ' → 후순위, 매각으로 소멸.' });
+    greens.push('임차인 전입일(' + st.movein + ')이 말소기준일(' + st.baseline + ')보다 뒤 — 후순위로 매각 시 소멸');
+    if (st.dividend === 'no') yellows.push('배당요구 미신청 — 후순위 임차인도 배당요구를 안 하면 배당금을 받지 못함(인수 위험과 별개)');
+  } else if (tenantState === 'same') {
+    yellows.push('임차인 전입일과 말소기준일이 같음(' + st.movein + ') — 같은 날짜는 선·후순위 판단에 전문가 확인 필요');
+  } else if (!noTenant) {
+    if (st.movein && !st.baseline) yellows.push('말소기준권리 설정일 미입력 — 임차인 선·후순위 비교 불가');
+    else if (st.baseline && !st.movein) yellows.push('임차인 전입일 미확인 — 매각물건명세서·전입세대 열람으로 확인 필요');
+    else if (!st.baseline) yellows.push('말소기준권리 설정일 미입력 — 등기부 최초 권리·배당요구 기준일 확인 필요');
+  }
+  if (extinguish.length) greens.push('말소기준권리 이하로 보이는 ' + extinguish.length + '건은 매각으로 소멸 예상 — 말소기준권리보다 선순위가 아닌지 등기부 원문 확인');
+  if (tenantState === 'senior' && st.deposit > 0 && st.assumedeposit <= 0) yellows.push('선순위 임차 보증금 ' + fmtManN(st.deposit) + '이 아래 계산기의 인수 위험 보증금에 자동 반영됩니다');
+  if (st.baseline && !st.marked.mortgage && !st.marked.prov_seizure && !st.marked.seizure && !st.marked.collateral_geun && assume.length === 0 && extinguish.length === 0) yellows.push('말소기준권리가 될 만한 권리(근저당·가압류·압류·담보가등기)가 체크되지 않음 — 등기부 원문 확인 필요');
+
+  const taxPct = st.taxManual > 0 ? st.taxManual : autoTaxPct(st.bid);
+  const tax = Math.round(st.bid * taxPct / 100);
+  const assumedUsed = st.assumedeposit > 0 ? st.assumedeposit : (tenantState === 'senior' ? st.deposit : 0);
+  const totalCost = st.bid + tax + st.repair + st.eviction + st.unpaidAmt + assumedUsed;
+  const gain = st.bid > 0 ? st.market - totalCost : 0;
+  const roi = (totalCost > 0 && st.bid > 0) ? (gain / totalCost * 100) : 0;
+  const safety = st.market - totalCost;
+  if (st.bid > 0 && st.minBid > 0 && st.bid < st.minBid) yellows.push('입찰예정가가 최저입찰가보다 낮음');
+  if (st.bid > 0 && st.market > 0) {
+    if (gain < 0) yellows.push('계산상 예상 시세차익이 음수(' + fmtManN(gain) + ') — 입찰가·인수 위험 재검토');
+    else if (roi < 10) yellows.push('계산상 예상 수익률이 낮음(' + roi.toFixed(1) + '%) — 안전마진 확인');
+  }
+
+  let level = 'green';
+  if (!anyInput) level = 'idle';
+  else if (reds.length) level = 'red';
+  else if (yellows.length) level = 'yellow';
+  const VT = {
+    green: { icon: '🟢', title: '입찰 검토 가능', cls: 'v-green' },
+    yellow: { icon: '🟡', title: '추가 확인 필수', cls: 'v-yellow' },
+    red: { icon: '🔴', title: '입찰 주의 · 보류 (인수 위험)', cls: 'v-red' },
+    idle: { icon: '⚪', title: '입력 대기', cls: 'v-idle' },
+  }[level];
+
+  const sub = level === 'idle'
+    ? '파일을 올리거나 원문을 붙여넣고 [자동 권리분석 실행]을 누르거나, 오른쪽 수동 체크를 선택하면 즉시 판정됩니다.'
+    : ('인수 위험 ' + reds.length + '건 · 추가 확인 ' + yellows.length + '건 · 소멸 예상 ' + extinguish.length + '건 — 판정은 입력한 날짜·체크만으로 한 1차 스크리닝입니다.');
+
+  let dateCmp = '';
+  if (tenantState === 'none') {
+    dateCmp = '임차인 없음 — 말소기준일 ' + escHtml(st.baseline || '미입력') + ' 기준 임차인 대항력 없음';
+  } else if (st.baseline && st.movein) {
+    const rel = tenantState === 'senior' ? '<b style="color:#fda4af;">선순위 — 대항력 인수 위험</b>' : tenantState === 'junior' ? '<b style="color:#6ee7b7;">후순위 — 매각으로 소멸</b>' : '<b style="color:#fde047;">같은 날짜 — 선·후순위 확인 필요</b>';
+    dateCmp = '말소기준일 <b>' + escHtml(st.baseline) + '</b> vs 임차인 전입일 <b>' + escHtml(st.movein) + '</b> → ' + rel;
+  } else if (st.baseline || st.movein) {
+    dateCmp = '말소기준일 ' + escHtml(st.baseline || '미입력') + ' · 임차인 전입일 ' + escHtml(st.movein || '미입력') + ' — 두 날짜를 모두 입력하면 선·후순위를 비교합니다';
+  }
+
+  const reasonHtml = [
+    ...reds.map(t => '<div class="au-reason red">🔴 ' + escHtml(t) + '</div>'),
+    ...yellows.map(t => '<div class="au-reason yellow">🟡 ' + escHtml(t) + '</div>'),
+    ...greens.map(t => '<div class="au-reason green">🟢 ' + escHtml(t) + '</div>'),
+  ].join('');
+  const colList = arr => arr.length ? ('<ul>' + arr.map(x => '<li><strong>' + escHtml(x.label) + '</strong> — ' + escHtml(x.note) + '</li>').join('') + '</ul>') : '<div class="none">해당 없음</div>';
+  let parseInfo = '';
+  if (auLastParsed && (auLastParsed.caseNo || auLastParsed.address)) {
+    parseInfo = '문서 인식: ' + [auLastParsed.caseNo, auLastParsed.address].filter(Boolean).map(escHtml).join(' · ');
+  }
+
+  verdictEl.className = 'au-verdict ' + VT.cls;
+  if (level === 'idle') {
+    verdictEl.innerHTML =
+      '<div class="au-verdict-main">' + VT.icon + ' ' + VT.title + '</div>' +
+      '<div class="au-verdict-sub">' + escHtml(sub) + '</div>';
+  } else {
+    verdictEl.innerHTML =
+      '<div class="au-verdict-main">' + VT.icon + ' ' + VT.title + '</div>' +
+      '<div class="au-verdict-sub">' + escHtml(sub) + '</div>' +
+      (dateCmp ? '<div class="au-datecmp">' + dateCmp + '</div>' : '') +
+      (reasonHtml ? '<div class="au-reasons">' + reasonHtml + '</div>' : '') +
+      '<div class="au-cols">' +
+        '<div class="au-col au-col-ext"><h4>✅ 소멸 예상 (매각으로 소멸·배당)</h4>' + colList(extinguish) + '</div>' +
+        '<div class="au-col au-col-assume"><h4>⚠️ 낙찰자 인수 위험</h4>' + colList(assume) + '</div>' +
+      '</div>' +
+      (parseInfo ? '<div class="au-parseinfo">' + parseInfo + '</div>' : '');
+  }
+
+  const calcOut = document.getElementById('auc-calc-out');
+  if (calcOut) {
+    if (!st.bid && !st.market) {
+      calcOut.innerHTML = '<div class="au-calc-stat"><span>입찰가·예상 시세를 입력하면</span><b>손익이 자동 계산됩니다</b></div>';
+    } else {
+      const ratio = (st.appraisal > 0 && st.bid > 0) ? ((st.bid / st.appraisal) * 100).toFixed(1) + '%' : '—';
+      calcOut.innerHTML =
+        '<div class="au-calc-stat"><span>감정가 대비 입찰가율</span><b>' + ratio + '</b></div>' +
+        '<div class="au-calc-stat"><span>취득세(추정 ' + (taxPct ? taxPct.toFixed(1) : '0') + '%)</span><b>' + fmtManN(tax) + '</b></div>' +
+        '<div class="au-calc-stat"><span>총 취득원가</span><b>' + fmtManN(totalCost) + '</b></div>' +
+        '<div class="au-calc-stat"><span>예상 시세차익</span><b class="' + (gain >= 0 ? 'pos' : 'neg') + '">' + fmtManN(gain) + '</b></div>' +
+        '<div class="au-calc-stat"><span>수익률</span><b class="' + (roi >= 0 ? 'pos' : 'neg') + '">' + roi.toFixed(1) + '%</b></div>' +
+        '<div class="au-calc-stat"><span>안전마진(예상 시세−총원가)</span><b class="' + (safety >= 0 ? 'pos' : 'neg') + '">' + fmtManN(safety) + '</b></div>';
+    }
+  }
+  const calcNote = document.getElementById('auc-calc-note');
+  if (calcNote) {
+    calcNote.textContent = '취득세는 주택 취득세율 구간(6억↓1% / 6~9억 누진 1~3% / 9억↑3%) 자동 추정이며 지방교육세·농어촌특별세 등은 별도입니다. 직접 입력한 세율이 있으면 우선 적용합니다.' + (assumedUsed > 0 ? (' 인수 위험 보증금 ' + fmtManN(assumedUsed) + '을 총원가에 ' + (st.assumedeposit > 0 ? '반영' : '자동 반영') + '했습니다.') : '');
+  }
+}
+
+function clearAuctionForm(keepText) {
+  ['auc-baseline', 'auc-movein', 'auc-fixed', 'auc-deposit', 'auc-appraisal', 'auc-minbid', 'auc-bid', 'auc-market', 'auc-repair', 'auc-eviction', 'auc-unpaid', 'auc-assumedeposit', 'auc-tax-manual'].forEach(id => {
+    const n = document.getElementById(id); if (n) n.value = '';
+  });
+  const sel = document.getElementById('auc-dividend'); if (sel) sel.value = 'unknown';
+  const nt = document.getElementById('auc-notenant'); if (nt) nt.checked = false;
+  AUCTION_RIGHTS.forEach(r => { const n = document.getElementById('auc-r-' + r.key); if (n) n.checked = false; });
+  const msg = document.getElementById('auc-filemsg'); if (msg) { msg.textContent = ''; msg.className = 'au-filemsg'; }
+  if (!keepText) { const t = document.getElementById('auc-text'); if (t) t.value = ''; }
+}
+
+function applyAuctionSample(kind) {
+  clearAuctionForm(true);
+  const ta = document.getElementById('auc-text');
+  if (!ta) return;
+  ta.value = kind === 'safe' ? AUCTION_SAMPLE_SAFE : AUCTION_SAMPLE_RISK;
+  auLastParsed = parseAuctionText(ta.value);
+  applyAuctionParsed(auLastParsed);
+  const setV = (id, v) => { const n = document.getElementById(id); if (n) n.value = v; };
+  if (kind === 'safe') {
+    setV('auc-bid', '40500'); setV('auc-market', '52000'); setV('auc-repair', '1500'); setV('auc-eviction', '300'); setV('auc-unpaid', ''); setV('auc-assumedeposit', '');
+  } else {
+    setV('auc-bid', '52000'); setV('auc-market', '62000'); setV('auc-repair', '2000'); setV('auc-eviction', '800'); setV('auc-assumedeposit', '24000');
+  }
+  const msg = document.getElementById('auc-filemsg');
+  if (msg) { msg.className = 'au-filemsg ok'; msg.textContent = kind === 'safe' ? '✓ 🟢 안전 사례 예시를 불러왔어요 — 자동 권리분석이 실행되었습니다.' : '✓ 🔴 주의 사례 예시를 불러왔어요 — 자동 권리분석이 실행되었습니다.'; }
+  renderAuction();
+}
+
+function looksLikeKoreanDoc(t) {
+  if (!t) return false;
+  const hangul = (t.match(/[\uAC00-\uD7A3]/g) || []).length;
+  const kw = /(말소|등기|임차|보증금|근저당|전입|배당|유치권|감정)/.test(t);
+  return hangul >= 10 || (kw && t.replace(/\s/g, '').length >= 20);
+}
+function setAuctionMsg(kind, text) {
+  const msg = document.getElementById('auc-filemsg');
+  if (!msg) return;
+  msg.className = 'au-filemsg ' + (kind || '');
+  msg.textContent = text;
+}
+
+function decodePdfUtf16(bytes) {
+  let s = '';
+  for (let i = 0; i + 1 < bytes.length; i += 2) s += String.fromCharCode((bytes[i] << 8) | bytes[i + 1]);
+  return s;
+}
+function decodePdfBytes(bytes) {
+  if (!bytes || !bytes.length) return '';
+  if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) return decodePdfUtf16(bytes.slice(2));
+  let zeros = 0, even = 0;
+  for (let i = 0; i + 1 < Math.min(bytes.length, 60); i += 2) { even++; if (bytes[i] === 0) zeros++; }
+  if (even >= 2 && zeros >= even * 0.6) return decodePdfUtf16(bytes);
+  let out = '';
+  for (let i = 0; i < bytes.length; i++) out += String.fromCharCode(bytes[i]);
+  return out;
+}
+function pdfLiteralBytes(inner) {
+  const bytes = [];
+  for (let i = 0; i < inner.length; i++) {
+    const c = inner.charCodeAt(i);
+    if (c === 92) {
+      const n = inner[i + 1];
+      if (n === 'n') { bytes.push(10); i++; }
+      else if (n === 'r') { bytes.push(13); i++; }
+      else if (n === 't') { bytes.push(9); i++; }
+      else if (n === 'b') { bytes.push(8); i++; }
+      else if (n === 'f') { bytes.push(12); i++; }
+      else if (n === '(' || n === ')' || n === '\\') { bytes.push(inner.charCodeAt(i + 1)); i++; }
+      else if (n >= '0' && n <= '7') {
+        let oct = n; i++;
+        while (oct.length < 3 && inner[i + 1] >= '0' && inner[i + 1] <= '7') { i++; oct += inner[i]; }
+        bytes.push(parseInt(oct, 8) & 0xff);
+      }
+      else if (n === '\r') { i++; if (inner[i + 1] === '\n') i++; }
+      else if (n === '\n') { i++; }
+      else { if (n !== undefined) bytes.push(n.charCodeAt(0)); i++; }
+    } else bytes.push(c & 0xff);
+  }
+  return bytes;
+}
+function pdfHexBytes(hex) {
+  const clean = hex.replace(/[^0-9a-fA-F]/g, '');
+  const bytes = [];
+  for (let i = 0; i + 1 < clean.length; i += 2) bytes.push(parseInt(clean.slice(i, i + 2), 16));
+  return bytes;
+}
+function extractTextOpsFromStream(s) {
+  const parts = [];
+  let m;
+  const litRe = /\(((?:\\.|[^\\()])*)\)\s*(?:Tj|TJ|'|")/g;
+  while ((m = litRe.exec(s))) {
+    const str = decodePdfBytes(pdfLiteralBytes(m[1]));
+    if (str) parts.push(str);
+  }
+  const arrRe = /\[((?:[^\]\\]|\\.)*)\]\s*TJ/g;
+  while ((m = arrRe.exec(s))) {
+    let mm;
+    const sRe = /\(((?:\\.|[^\\()])*)\)|<([0-9A-Fa-f\s]+)>/g;
+    while ((mm = sRe.exec(m[1]))) {
+      if (mm[1] !== undefined) parts.push(decodePdfBytes(pdfLiteralBytes(mm[1])));
+      else if (mm[2]) parts.push(decodePdfBytes(pdfHexBytes(mm[2])));
+    }
+    parts.push(' ');
+  }
+  const hexRe = /<([0-9A-Fa-f\s]{4,})>\s*(?:Tj|TJ|'|")/g;
+  while ((m = hexRe.exec(s))) parts.push(decodePdfBytes(pdfHexBytes(m[1])));
+  return parts.join(' ').replace(/\s+/g, ' ').trim();
+}
+async function extractPdfText(arrayBuffer) {
+  const bytes = new Uint8Array(arrayBuffer);
+  let latin = '';
+  const CH = 0x8000;
+  for (let i = 0; i < bytes.length; i += CH) latin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  const out = [];
+  const streamRe = /stream\r?\n?/g;
+  let m, guard = 0;
+  while ((m = streamRe.exec(latin)) && guard < 400) {
+    guard++;
+    const start = m.index + m[0].length;
+    const end = latin.indexOf('endstream', start);
+    if (end < 0) break;
+    let e = end;
+    while (e > start && (bytes[e - 1] === 10 || bytes[e - 1] === 13)) e--;
+    const chunk = bytes.subarray(start, e);
+    if (chunk.length > 0 && chunk.length < 8 * 1024 * 1024) {
+      let data = chunk;
+      if (typeof DecompressionStream !== 'undefined' && chunk.length > 6) {
+        try {
+          const ds = new DecompressionStream('deflate');
+          const ab = await new Response(new Blob([chunk]).stream().pipeThrough(ds)).arrayBuffer();
+          data = new Uint8Array(ab);
+        } catch (err) { /* raw stream */ }
+      }
+      const text = extractTextOpsFromStream(decodePdfBytes(data));
+      if (text) out.push(text);
+    }
+    streamRe.lastIndex = end + 9;
+  }
+  if (!out.length) {
+    const t = extractTextOpsFromStream(latin);
+    if (t) out.push(t);
+  }
+  return out.join('\n');
+}
+
+async function handleAuctionFiles(files) {
+  const ta = document.getElementById('auc-text');
+  if (!ta) return;
+  const list = Array.from(files || []);
+  if (!list.length) return;
+  const textParts = [];
+  const notes = [];
+  for (const f of list) {
+    const name = f.name || '파일';
+    const type = (f.type || '').toLowerCase();
+    const ext = (name.split('.').pop() || '').toLowerCase();
+    if (f.size > 25 * 1024 * 1024) { notes.push(name + ': 25MB를 넘어 건너뜀'); continue; }
+    if (type.indexOf('image/') === 0 || ['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp', 'heic'].indexOf(ext) >= 0) {
+      notes.push('이미지 파일은 브라우저 안에서 글자를 읽을 수 없어요(OCR 없음). 화면 속 글자를 복사해 아래에 붙여 넣거나 체크리스트를 이용해 주세요. (또는 채채 채팅에 이미지를 올리시면 정밀 분석해 드립니다.)');
+      continue;
+    }
+    if (type === 'application/pdf' || ext === 'pdf') {
+      try {
+        const buf = await f.arrayBuffer();
+        const extracted = await extractPdfText(buf);
+        if (looksLikeKoreanDoc(extracted)) {
+          textParts.push(extracted);
+          notes.push(name + ': PDF 텍스트를 추출했어요(브라우저 로컬).');
+        } else {
+          notes.push(PDF_LIMIT_MSG);
+        }
+      } catch (err) { notes.push(PDF_LIMIT_MSG); }
+      continue;
+    }
+    if (['txt', 'csv', 'json', 'md', 'tsv', 'log'].indexOf(ext) >= 0 || type.indexOf('text/') === 0 || type === 'application/json') {
+      try {
+        const t = await f.text();
+        if (t.trim()) { textParts.push(t); notes.push(name + ': ' + t.length.toLocaleString('ko-KR') + '자를 읽었어요.'); }
+        else notes.push(name + ': 내용이 비어 있어요.');
+      } catch (err) { notes.push(name + ': 읽지 못했어요.'); }
+      continue;
+    }
+    try {
+      const t = await f.text();
+      if (t && t.trim()) { textParts.push(t); notes.push(name + ': 텍스트로 읽었어요.'); }
+      else notes.push(name + ': 지원하지 않는 형식이에요(.txt/.csv/.json/.pdf/이미지).');
+    } catch (e) { notes.push(name + ': 지원하지 않는 형식이에요(.txt/.csv/.json/.pdf/이미지).'); }
+  }
+  if (textParts.length) {
+    ta.value = textParts.join('\n\n');
+    runAuctionParse();
+    setAuctionMsg('ok', '✓ ' + notes.join('\n'));
+  } else {
+    setAuctionMsg('warn', notes.join('\n') || '읽을 수 있는 파일이 없어요.');
+  }
+  renderAuction();
+}
+
+function initAuction() {
+  const rightsBox = document.getElementById('auc-rights');
+  if (rightsBox) {
+    rightsBox.innerHTML = '';
+    AUCTION_RIGHTS.forEach(r => {
+      const cb = el('input', { type: 'checkbox', id: 'auc-r-' + r.key });
+      rightsBox.appendChild(el('label', { class: 'au-right r-' + r.cls, title: r.note, for: 'auc-r-' + r.key }, [cb, el('span', {}, [r.label])]));
+    });
+  }
+  const cl = document.getElementById('auc-checklist');
+  if (cl) {
+    cl.innerHTML = '';
+    AUCTION_CHECKLIST.forEach((t, i) => {
+      const cb = el('input', { type: 'checkbox', id: 'auc-cl-' + i });
+      cl.appendChild(el('li', {}, [cb, el('span', {}, [t])]));
+    });
+  }
+  const drop = document.getElementById('auc-drop');
+  const fileInput = document.getElementById('auc-file');
+  if (drop && fileInput) {
+    drop.addEventListener('click', () => fileInput.click());
+    drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+    ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('dragover'); }));
+    ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('dragover'); }));
+    drop.addEventListener('drop', e => { const fs = e.dataTransfer && e.dataTransfer.files; if (fs && fs.length) handleAuctionFiles(fs); });
+    fileInput.addEventListener('change', () => { if (fileInput.files && fileInput.files.length) handleAuctionFiles(fileInput.files); });
+  }
+  const view = document.getElementById('view-auction');
+  if (view) {
+    view.addEventListener('input', e => { if (e.target && e.target.id !== 'auc-text' && e.target.type !== 'file') renderAuction(); });
+    view.addEventListener('change', e => { if (e.target && e.target.type !== 'file') renderAuction(); });
+  }
+  const runBtn = document.getElementById('auc-run'); if (runBtn) runBtn.addEventListener('click', runAuctionParse);
+  const bSafe = document.getElementById('auc-sample-safe'); if (bSafe) bSafe.addEventListener('click', () => applyAuctionSample('safe'));
+  const bRisk = document.getElementById('auc-sample-risk'); if (bRisk) bRisk.addEventListener('click', () => applyAuctionSample('risk'));
+  const bClear = document.getElementById('auc-clear'); if (bClear) bClear.addEventListener('click', () => { clearAuctionForm(false); auLastParsed = null; renderAuction(); });
+  renderAuction();
+}
+
+initAuction();
 
 function getSeed() {
   const n = document.getElementById('seed');
