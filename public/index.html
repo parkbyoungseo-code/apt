@@ -52,6 +52,19 @@
     border: 1px solid rgba(52, 211, 153, 0.35);
   }
   .meta-line { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .reflect-row { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .reflect-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.01em;
+    padding: 3px 10px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.10); color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .reflect-badge::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: currentColor; opacity: 0.85; flex: 0 0 auto;
+  }
   .filter-bar {
     display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
   }
@@ -557,6 +570,7 @@
     <div>
       <h1>🏠 서울·경기 40평대 저평가 레이더 <span class="badge" id="date-badge">2026-12-24</span></h1>
       <div class="meta-line" id="meta-line">데이터 불러오는 중...</div>
+      <div class="reflect-row"><span class="reflect-badge" id="last-reflected">최종 반영 2026-12-27 08:05 KST</span></div>
     </div>
     <button id="refresh-btn" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;">↻ 새로고침</button>
   </header>
