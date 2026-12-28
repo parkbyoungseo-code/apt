@@ -23,7 +23,8 @@ python3 -m http.server 8000 --directory public
 - **매매 레이더** — 40평대 저평가 매매 레이더(맨 위 동탄 예측 그래프 포함, 기존 화면 그대로)
 - **동탄 예측** — 동탄 시세 변화·폭락 시기 예측 차트만 보기
 - **청약 공고** — 맞춤 청약 공고(무주택 · 다자녀 3자녀 · 통장 있음(비1순위) · 40평 전후(전용 100㎡+) · 경기 남부). `public/data.json`의 `cheongyak` 섹션을 읽어 표시하며, 매일 오전 8시 보고에서 갱신됩니다.
-- **경매 권리분석** — 탭 상단에 **동탄2·인근 실전 경매·공매 리스트업**(`auction_listings`)을 두고, 그 아래에서 등기부등본·매각물건명세서 파일/원문 붙여넣기/수동 체크로 1차 권리분석(소멸 예상 vs 낙찰자 인수 위험)과 입찰가 손익·안전마진을 계산합니다. **모든 분석은 브라우저 로컬(Client-side)에서만 실행되며, 올린 파일과 입력 내용은 서버·GitHub로 전송·저장되지 않습니다.** (참고용 1차 스크리닝이며 법률 자문이 아닙니다.)
+- **경매 권리분석** — 탭 상단에 **동탄2·인근 실전 경매·공매 리스트업**(`auction_listings`)을 두고, **물건 유형 필터 칩 `전체 / 아파트 / 상가·근린`**으로 아파트 경매와 **상가·근린(근린생활시설·업무시설) 경매물건**(`commercial_items`)을 나눠 봅니다. 상가·근린을 선택하면 **상가 전용 권리분석 체크리스트**(`commercial_checklist`: 상가임대차 대항력·확정일자·환산보증금 / 선순위 임차인 보증금 인수·배당요구 종기일 / 체납 관리비(공용부분) / 업종·건축물 용도·위반건축물 / 부가가치세(건물분)·명도·공실 / 권리금 / 근저당·가압류·압류·유치권·말소기준권리)가 표시됩니다. 그 아래에서 등기부등본·매각물건명세서 파일/원문 붙여넣기/수동 체크로 1차 권리분석(소멸 예상 vs 낙찰자 인수 위험)과 입찰가 손익·안전마진을 계산합니다. **모든 분석은 브라우저 로컬(Client-side)에서만 실행되며, 올린 파일과 입력 내용은 서버·GitHub로 전송·저장되지 않습니다.** (참고용 1차 스크리닝이며 법률 자문이 아닙니다.)
+- **동탄 예측** — `dongtan_forecast` 전용 탭(2021~2029 그래프·KPI·시그널·시나리오 표). **매매 레이더 탭에는 그래프를 중복 표시하지 않고 `동탄 예측 보기 →` 이동 버튼만** 둡니다.
 - **우리집 관리비** — 아파트아이(APT i) 스타일의 개인 관리비 대시보드. 고지서 JSON 가져오기/백업 내보내기/직접 입력(월 추가)/가상 샘플 보기/초기화를 제공하고, 요약 카드(D-day)·에너지 비교(우리집 vs 동일면적 평균)·절감 인사이트(월별 단가 추적·평균 대비 초과액·절감 체크리스트)·전년동월 비교·13개월 사용량 추이·25개 세부 항목 명세(정렬·검색·급증 TOP 3)·검침 지침을 표시합니다. **모든 데이터는 브라우저 `localStorage`(`apt_homefee_v1`)에만 저장되며 서버·GitHub로 전송·저장되지 않습니다.** 공개 저장소에는 익명 템플릿과 가상 샘플만 포함합니다.
 
 ## `auction_listings` 데이터 섹션 (동탄2·인근 경매·공매 리스트업)
@@ -37,6 +38,12 @@ python3 -m http.server 8000 --directory public
 - 각 물건 공통 필드: `id`, `case_no`, `court`, `complex`, `address`, `dong_name`, `dongtan_zone`, `exclusive_m2`, `supply_pyeong_est`, `rooms_baths`, `room_bath_check{status,label}`, `size_40pyeong_match`, `appraisal_krw`, `min_bid_krw`, `discount_pct`, `fail_count`, `sale_date`, `status`, `risk_grade`(`low`|`mid`|`high`|`unknown`), `risk_summary`, `rights_details{malso_basis_right_est, tenant_status, opposing_power, special_notes, sale_spec_checked}`, `registry_status`, `source_url`, `cross_check_urls[]`, `notes`, `market_ref_krw`, `market_ref_label`, `calc_prefill{appraisal_man, minbid_man, bid_man, market_man, baseline, movein, dividend, no_tenant, mortgage}`
 - `recommendation`: `dongtan2_40pyeong_candidate`(null 가능), `comment`, `nearby_cheapest_low_risk[]`(추천 id·이유), `dongtan2_same_region_cheap_but_small[]`
 - `attachments_and_next_steps[]`
+- `reflected_at`: 탭 상단 배지에 표시하는 `최종 반영 YYYY-MM-DD HH:MM KST`
+- `commercial_items[]` — 경기 남부(화성 동탄구·수원 영통구·오산·용인 기흥구) 진행 중 **상가·근린생활시설·업무시설(법원 물건종별: 상가)** 경매물건. 공통 필드: `id`, `case_no`, `court`, `complex`, `address`, `region_group`, `region_label`, `dong_name`, `usage_type`, `building_use`, `exclusive_m2`, `flat_pyeong`, `land_share_m2`, `floor`, `appraisal_krw`, `min_bid_krw`, `discount_pct`, `fail_count`, `sale_date`, `status`, `claim_krw`, `claim_label`, `dividend_end`, `appraisal_date`, `occupancy`, `risk_grade`(공개 화면에서 권리가 가려져 `unknown`), `risk_summary`, `rights_details{malso_basis_right_est, tenant_status, opposing_power, special_notes, sale_spec_checked}`, `registry_status`, `source_url`, `cross_check_urls[]`(미공 원문), `notes`, `commercial_ctx{hwan_threshold_man, hwan_threshold_note}`(상가임대차법 시행령 제2조 지역별 환산보증금 기준), `calc_prefill`
+- `commercial_meta`: `as_of`, `checked_at`, `reflected_at`, `scope`, `source`, `regions[]`, `count`, `sources_checked[]`, `limitations[]`, `disclaimer`
+- `commercial_checklist[]`: 상가 전용 권리분석 체크리스트 7개 항목(`key`, `title`, `detail`, `check`)
+
+상가·근린 물건은 미공(migong.kr — 대법원 법원경매정보 공개 물건 전재)에서 2026-12-28 21시경 직접 조회한 값만 수록했습니다. 말소기준권리·임차인 보증금·대항력·관리비 체납·상가 시세는 공개 화면에서 가려져 있어 모두 `미확인`으로 표기하며, 등기부등본·매각물건명세서·현황조사서·관리비 체납 원본 열람이 필수입니다.
 
 등기부등본(인터넷등기소 유료 700~1,000원)은 자동으로 발급하지 않으며, 물건 카드의 `이 물건 입찰가 계산기로 불러오기`는 `calc_prefill` 값으로 아래 로컬 분석기(감정가·최저입찰가·예상 시세·말소기준일·전입일·임차인 없음·근저당)를 채웁니다. 개인 이름은 공개자료의 가림 표기(OO) 그대로이며 연락처·생년월일 등 개인 정보는 넣지 않습니다.
 
