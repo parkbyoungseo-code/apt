@@ -24,6 +24,7 @@ python3 -m http.server 8000 --directory public
 - **동탄 예측** — 동탄 시세 변화·폭락 시기 예측 차트만 보기
 - **청약 공고** — 맞춤 청약 공고(무주택 · 다자녀 3자녀 · 통장 있음(비1순위) · 40평 전후(전용 100㎡+) · 경기 남부). `public/data.json`의 `cheongyak` 섹션을 읽어 표시하며, 매일 오전 8시 보고에서 갱신됩니다.
 - **경매 권리분석** — 탭 상단에 **동탄2·인근 실전 경매·공매 리스트업**(`auction_listings`)을 두고, 그 아래에서 등기부등본·매각물건명세서 파일/원문 붙여넣기/수동 체크로 1차 권리분석(소멸 예상 vs 낙찰자 인수 위험)과 입찰가 손익·안전마진을 계산합니다. **모든 분석은 브라우저 로컬(Client-side)에서만 실행되며, 올린 파일과 입력 내용은 서버·GitHub로 전송·저장되지 않습니다.** (참고용 1차 스크리닝이며 법률 자문이 아닙니다.)
+- **우리집 관리비** — 아파트아이(APT i) 스타일의 개인 관리비 대시보드. 고지서 JSON 가져오기/백업 내보내기/직접 입력(월 추가)/가상 샘플 보기/초기화를 제공하고, 요약 카드(D-day)·에너지 비교(우리집 vs 동일면적 평균)·절감 인사이트(월별 단가 추적·평균 대비 초과액·절감 체크리스트)·전년동월 비교·13개월 사용량 추이·25개 세부 항목 명세(정렬·검색·급증 TOP 3)·검침 지침을 표시합니다. **모든 데이터는 브라우저 `localStorage`(`apt_homefee_v1`)에만 저장되며 서버·GitHub로 전송·저장되지 않습니다.** 공개 저장소에는 익명 템플릿과 가상 샘플만 포함합니다.
 
 ## `auction_listings` 데이터 섹션 (동탄2·인근 경매·공매 리스트업)
 `public/data.json`의 `auction_listings` 객체와 `public/index.html`의 `<script id="seed">`(같은 JSON의 compact 직렬화)는 항상 동일하게 유지합니다. 매일 오전 8시 자동 갱신 기준은 **평형 제한 없이 「방 4개 · 화장실 2개」 아파트 진행 경매·공매(동탄2 우선, 인근은 별도 분리)**입니다 (`daily_update.criteria`).
@@ -47,3 +48,9 @@ python3 -m http.server 8000 --directory public
 - `items[]`: `id`(청약홈 공고번호), `region`, `name`, `noticeType`, `areaTypes[]`, `householdCount`, `status`(`open`|`upcoming`|`closed`), `statusNote`, `applyStart`, `applyEnd`, `announceDate`, `fitTrack`, `fitLevel`(`partial`|`low`), `fitVerdict`, `fitReason`, `cautions[]`, `competition`, `priceInfo`, `sourceLabel`, `sourceUrl`, `adjacent`(관심 4개 시 외 참고 공고 여부)
 
 청약 공고는 공개된 청약홈(한국부동산원)·LH 청약플러스 공고만 옮기며, 개인 정보·연락처·가족 정보는 넣지 않습니다.
+
+## 우리집 관리비 — 브라우저 로컬 데이터 (`localStorage`)
+`우리집 관리비` 메뉴는 서버 API나 `public/data.json`을 쓰지 않고, 사용자가 올린 JSON(또는 직접 입력)을 **현재 브라우저의 `localStorage` 키 `apt_homefee_v1`**에만 보관합니다. 서버·GitHub로 전송·저장하지 않으며, 공개 저장소에는 실제 고지서·동호수·금액을 넣지 않습니다(가상 샘플만 코드에 포함).
+- 가져오기(JSON) 형식 — 단일 월 객체, 배열, `{"months":[...]}`, `{"months":{"YYYY-MM":{...}}}`, 백업 `{"schema":"apt-homefee-backup-v1","months":[...]}` 모두 지원.
+- 월 객체 주요 필드: `month`(YYYY-MM), `total`, `prevTotal`, `delta`, `dueDate`, `household`, `areaM2`, `periodElectric`, `periodWaterHeat`, `cardDiscountTotal`, `discountAmount`, `yoyComparison[{month,prevYear,currYear}]`, `energyCompare{electric{ours,avg,detail},heat{ours,avg,detail}}`, `items[{name,prev,curr,delta}]`, `usageHistory[{month,e,hw,w,h}]`, `meters{electric,hotwater,water,heat{label,unit,prev,curr,usage}}`.
+- 절감 인사이트(단가 추적·평균 대비 초과액 연간 환산·절감 체크리스트)는 모두 이 화면의 입력값으로 계산한 참고 추정치입니다.
