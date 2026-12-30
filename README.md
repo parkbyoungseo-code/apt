@@ -66,6 +66,15 @@ python3 -m http.server 8000 --directory public
 ## `dongtan_urgent_sales` 데이터 섹션 (🔥 동탄1·2 급매)
 네이버 부동산 실조회 `급매` 표기 매매 매물입니다. **`items[]`는 `price_man`(만원) 오름차순 — 가장 싼 매물이 맨 위**이며(`sort_order: "price_man_asc"`), `index.html` 렌더러도 `price_man` 오름차순으로 정렬해 기본 정렬은 `가격 낮은 순(최저가 → 높은 가격)`입니다. `items[]` 필드: `id`, `complex`, `zone`(동탄1|동탄2), `dong`, `building_dong`, `type_label`, `pyeong`, `area_class`, `rooms`, `baths`, `price_man`, `price_text`, `price_band`, `urgent_quote`, `confirm_date`, `owner_verified`, `provider`, `realtor`, `url`, `flags[]`, `recent_trade_text`(미확인 가능) 등.
 
+## 방3·화1 제외 필터 (2026-12-30, `room_bath_filter`)
+사용자 지시("apt에서 방3개, 화1은 제외해 주세요")에 따라 **방 3개 이하 또는 화장실 1개 이하**인 주거용 물건을 모든 탭의 목록에서 제외했습니다. 기준은 방4·화장실2 유지입니다.
+- `room_bath_filter`(최상위): `rule`, `user_instruction`, `applied_at`, `excluded_total`(17), `breakdown[]`(섹션·탭별 before/excluded/after/unknown_kept)
+- `dongtan_urgent_sales.room_filter`: 급매 16건 중 방3 7건 제외 → 9건(전부 방4·화2, `price_man` 오름차순 유지). 제외 7건은 `excluded_items[]`에 기록
+- `auction_listings.room_filter`: 주거용 경매 방3·화2 10건 제외 — 동탄2 3건(1722·1745·1163), 동탄1 3건(58284·57177·1642), 서울 40평대 후보 4건(트리마제·항동제일풍경채포레스트·갤러리아팰리스·장안삼성쉐르빌 119.78㎡). 상가·근린 9건은 주거용이 아니므로 유지
+- **미확인·상충은 임의 추정 없이 유지(따로 표기)**: 경매 동탄2 3건(12063·57733·54762) · 동탄1 2건(1813-1·2) · 인근 3건(56229 미확인, 57062·58323 방4·욕실 미확인) · 서울 40평대 상충 1건(건영신림5차: 평면도 방4·욕실2 vs 감정평가서 화장실1개) · 매매 레이더 표기 엇갈림 1개 단지(한빛마을5단지캐슬앤칸타빌: 단지정보 3/2 vs 매물 설명 방4)
+- `cheongyak_price_table.meta.roomBathFilter`: 청약 데이터에는 주택형별 방·욕실 수가 없어 41개 타입 전부 `미확인` → 제외 0건(추정 안 함). `cheongyak.criteria.labels`에 `방3·화1 제외 적용` 배지 추가
+- UI: 상단 `#room-filter-badge`(방3·화1 제외 적용 · 17건 제외), 매매 레이더 필터 칩, 경매 탭 `#al-roomfilter`, 급매 KPI·유의사항, 청약 notes에 제외 건수 표시
+
 ## 우리집 관리비 — 브라우저 로컬 데이터 (`localStorage`)
 `우리집 관리비` 메뉴는 서버 API나 `public/data.json`을 쓰지 않고, 사용자가 올린 JSON(또는 직접 입력)을 **현재 브라우저의 `localStorage` 키 `apt_homefee_v1`**에만 보관합니다. 서버·GitHub로 전송·저장하지 않으며, 공개 저장소에는 실제 고지서·동호수·금액을 넣지 않습니다(가상 샘플만 코드에 포함).
 - 가져오기(JSON) 형식 — 단일 월 객체, 배열, `{"months":[...]}`, `{"months":{"YYYY-MM":{...}}}`, 백업 `{"schema":"apt-homefee-backup-v1","months":[...]}` 모두 지원.
