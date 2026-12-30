@@ -75,6 +75,23 @@ python3 -m http.server 8000 --directory public
 - `cheongyak_price_table.meta.roomBathFilter`: 청약 데이터에는 주택형별 방·욕실 수가 없어 41개 타입 전부 `미확인` → 제외 0건(추정 안 함). `cheongyak.criteria.labels`에 `방3·화1 제외 적용` 배지 추가
 - UI: 상단 `#room-filter-badge`(방3·화1 제외 적용 · 17건 제외), 매매 레이더 필터 칩, 경매 탭 `#al-roomfilter`, 급매 KPI·유의사항, 청약 notes에 제외 건수 표시
 
+## `radar_integrated_insight` (🎯 방4·화2 통합 저평가 분석·예측, 2026-12-30)
+`매매 레이더` 탭 최상단의 4축 통합 패널이 읽는 데이터입니다. 사용자 확정 결정("경매는 경매 권리분석에 그대로 두고 매매, 동탄예측, SNS팩트체크 급매 데이터만 활용해서 매매레이더에 반영하겠습니다.")에 따라 **경매(`auction_listings`)·청약(`cheongyak`)·상가(`commercial_items`)는 포함하지 않습니다.**
+- 4축: ① `complexes`(일반 매매 10개 단지, 방4·화2 제외 규칙 유지) ② `dongtan_forecast`(동탄 예측) ③ `sns_factcheck`(SNS 팩트체크) ④ `dongtan_urgent_sales`(동탄1·2 급매 9건, 가격 낮은 순 유지)
+- `axes_summary[4]`: 4축 요약 스트립 값(최저 호가·핵심 할인율 / 급매 최저 / 동탄 예측 국면 / SNS 사실 확인·과장 주의 건수)
+- `comparison[19]`: 통합 비교표 행 — `kind`(`매매`|`급매`), `name`, `region`, `type_text`, `pyeong_text`, `rooms:4`, `baths:2`, `price_man`, `price_text`, `recent_trade_man`, `recent_trade_text`(`미확인` 가능), `discount_text`, `diff_man`/`diff_text`(호가 − 최근 동일 평형 실거래, 음수 = 호가가 더 낮음), `constraints_text`(세안고/입주 제약), `evidence{key,label,note}`(충분|일부 미확인), `sns_badge{label,signal_id,note}`(과장 주의|사실 확인|해당 없음)
+- `top_candidates[5]` + `top_candidates_basis`: 가짜 종합 점수·억지 확률 없이 "호가가 최근 동일 평형 실거래보다 낮은지, 3년 최고 대비 할인"이라는 화면 기준의 단순 정렬
+- `hypothesis`: `blocks[3]`(동탄 예측 국면 / SNS 심리 과열·과장 여부 / 매매·급매 가격 위치) + `actions.watch`(지금 관망할 조건) · `actions.precheck`(선제 검토할 가격대) · `actions.falsify`(가설 반증 조건) — 모두 **추론·예측 가설, 투자 권유 아님**으로 명시
+- `sns_relations[]`: SNS 신호와 행의 연결 근거(과장 주의 sns-04 → 급매, 사실 확인 sns-05 → 김포, extra-01 → 평택, sns-07 → 시장 배경)
+- `verification`: `auction_rows_included:0`, `cheongyak_rows_included:0`, `non_room4_or_non_bath2_rows:0`, `urgent_prices_man`(오름차순), `urgent_recent_trade`(확인·최근 3년 7 / 2019년 마지막 거래 1 / 미확인 1)
+- `scope.excluded` / `scope.excluded_keys`: 제외 데이터 명시 · `caveats[]` · `sources[]` · `reflected_at`
+
+## 급매 9건 동일 평형 실거래 보강 (2026-12-30, `dongtan_urgent_sales`)
+`dongtan_urgent_sales.items[]`의 `recent_trade_text`·`recent_trade_man`·`recent_trade_date`·`recent_trade_floor`·`recent_trade_diff`(문자열)·`recent_trade_diff_man`·`recent_trade_diff_pct`·`recent_trade_status`(`confirmed`|`old`|`not_found`)·`recent_trade_3y_range`·`recent_trade_avg_3m_man`·`trade_lookup`을 2026-12-30 네이버페이 부동산 단지 시세(실거래가) 탭에서 직접 조회해 채웠습니다(국토교통부 실거래가 기준, 전화 금지).
+- 9건 중 8건 확인: 최근 3년 내 거래 7건 + 서해더블루스페이스(2019.11.21이 마지막 거래 → 차액 계산 보류) 1건
+- 미확인 1건: 중흥에스클래스더테라스리버파크3차 155.68D㎡ — 단지 시세 탭 실거래 정보 없음 → `미확인` 유지
+- `summary`에 `recent_trade_confirmed:7` · `recent_trade_old:1` · `recent_trade_unknown:1` 추가
+
 ## 우리집 관리비 — 브라우저 로컬 데이터 (`localStorage`)
 `우리집 관리비` 메뉴는 서버 API나 `public/data.json`을 쓰지 않고, 사용자가 올린 JSON(또는 직접 입력)을 **현재 브라우저의 `localStorage` 키 `apt_homefee_v1`**에만 보관합니다. 서버·GitHub로 전송·저장하지 않으며, 공개 저장소에는 실제 고지서·동호수·금액을 넣지 않습니다(가상 샘플만 코드에 포함).
 - 가져오기(JSON) 형식 — 단일 월 객체, 배열, `{"months":[...]}`, `{"months":{"YYYY-MM":{...}}}`, 백업 `{"schema":"apt-homefee-backup-v1","months":[...]}` 모두 지원.
