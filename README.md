@@ -56,6 +56,16 @@ python3 -m http.server 8000 --directory public
 
 청약 공고는 공개된 청약홈(한국부동산원)·LH 청약플러스 공고만 옮기며, 개인 정보·연락처·가족 정보는 넣지 않습니다.
 
+## `cheongyak_price_table` 데이터 섹션 (청약 공고 평수 기준 분양가)
+`cheongyak`을 주택형 단위로 정규화한 표로, `public/index.html`의 `청약 공고` 탭(KPI·정렬/필터·41행 타입 표·카드 미니 표)이 이 데이터를 사용합니다. `meta.cheongyakUpdatedAt`이 `cheongyak.updatedAt`과 같은 스냅샷일 때만 표시되고, 다르면 기존 문자열 분양가 카드로 자동 폴백합니다. **`cheongyak`을 갱신할 때 이 섹션도 함께 재생성**하고 `<script id="seed">`는 `data.json`과 동일하게 유지합니다.
+- `meta`: `cheongyakUpdatedAt`, `statusBasis`, `formula`(1㎡ = 0.3025평), `today` 등
+- `notices[]`: `cheongyak.items`에서 파생한 공고 목록(이름·지역·상태·일정·cautions·옵션 등)
+- `rows[]`: 주택형 행 — `typeSpec`, `exclM2Min/Max` → `exclPyeongMin/Max/Mid`(전용 평), `band`(`40plus`|`30s`|`small`), `priceMin/Max`(원), `supplyM2`·`supplyPyeong`(원문 명시 없으면 null → UI `공급 미확인`), `ppExclMin/Max`·`ppSupplyMin/Max`(평당가, 만원/평)
+- 공급면적은 원문에 타입별로 명시된 경우만 채우고 추정하지 않습니다.
+
+## `dongtan_urgent_sales` 데이터 섹션 (🔥 동탄1·2 급매)
+네이버 부동산 실조회 `급매` 표기 매매 매물입니다. **`items[]`는 `price_man`(만원) 오름차순 — 가장 싼 매물이 맨 위**이며(`sort_order: "price_man_asc"`), `index.html` 렌더러도 `price_man` 오름차순으로 정렬해 기본 정렬은 `가격 낮은 순(최저가 → 높은 가격)`입니다. `items[]` 필드: `id`, `complex`, `zone`(동탄1|동탄2), `dong`, `building_dong`, `type_label`, `pyeong`, `area_class`, `rooms`, `baths`, `price_man`, `price_text`, `price_band`, `urgent_quote`, `confirm_date`, `owner_verified`, `provider`, `realtor`, `url`, `flags[]`, `recent_trade_text`(미확인 가능) 등.
+
 ## 우리집 관리비 — 브라우저 로컬 데이터 (`localStorage`)
 `우리집 관리비` 메뉴는 서버 API나 `public/data.json`을 쓰지 않고, 사용자가 올린 JSON(또는 직접 입력)을 **현재 브라우저의 `localStorage` 키 `apt_homefee_v1`**에만 보관합니다. 서버·GitHub로 전송·저장하지 않으며, 공개 저장소에는 실제 고지서·동호수·금액을 넣지 않습니다(가상 샘플만 코드에 포함).
 - 가져오기(JSON) 형식 — 단일 월 객체, 배열, `{"months":[...]}`, `{"months":{"YYYY-MM":{...}}}`, 백업 `{"schema":"apt-homefee-backup-v1","months":[...]}` 모두 지원.
