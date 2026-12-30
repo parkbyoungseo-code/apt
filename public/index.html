@@ -147,6 +147,8 @@
   .section-box h2 { margin: 0 0 10px; font-size: 15.5px; }
   table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+  /* 숫자 열(금액·수량·면적·비율·증감 등)은 오른쪽 정렬 + 자릿수 고정폭 */
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
   th { color: var(--muted); font-weight: 600; }
   .miss { color: var(--warn); font-weight: 600; }
   .price-tabs {
@@ -770,7 +772,7 @@
   table.hf-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 430px; }
   table.hf-table th { text-align: left; font-size: 11px; color: var(--muted); font-weight: 600; padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   table.hf-table td { padding: 8px; border-bottom: 1px solid rgba(148,163,184,0.09); white-space: nowrap; }
-  table.hf-table .num { text-align: left; font-variant-numeric: tabular-nums; }
+  table.hf-table .num { text-align: right; font-variant-numeric: tabular-nums; }
   table.hf-table tbody tr:hover { background: rgba(56,189,248,0.05); }
   table.hf-table tfoot td { font-weight: 800; border-top: 1px solid var(--line); border-bottom: none; padding-top: 10px; }
   table.hf-table .hf-noresult { white-space: normal; text-align: center; padding: 16px 8px; }
@@ -838,8 +840,9 @@
     table.hf-table tbody td:nth-child(1) { grid-area: name; font-weight: 700; }
     table.hf-table tbody td:nth-child(2) { grid-area: prev; font-size: 11px; color: var(--muted); }
     table.hf-table tbody td:nth-child(3) { grid-area: curr; font-size: 11.5px; color: #cbd5e1; }
-    table.hf-table tbody td:nth-child(4) { grid-area: delta; text-align: left; font-weight: 800; font-size: 12px; }
-    table.hf-table tbody td:nth-child(5) { grid-area: rate; text-align: left; font-size: 11.5px; }
+    table.hf-table tbody td:nth-child(4) { grid-area: delta; text-align: right; font-weight: 800; font-size: 12px; }
+    table.hf-table tbody td:nth-child(5) { grid-area: rate; text-align: right; font-size: 11.5px; }
+    table.hf-table tbody td.num { text-align: right; }
     table.hf-table tbody td[data-label]::before { content: attr(data-label) " "; color: var(--muted); font-weight: 500; font-size: 10.5px; }
     table.hf-table tbody td.hf-noresult { grid-area: name; grid-column: 1 / -1; text-align: center; padding: 14px 4px; }
     table.hf-table tfoot { display: block; border-top: 1px solid var(--line); margin-top: 2px; padding-top: 6px; }
@@ -849,9 +852,9 @@
     table.hf-table tfoot td:last-child { margin-left: auto; }
   }
 
-  /* ===== 숫자 입력(콤마·왼쪽 정렬) · 날짜/월 달력 아이콘 ===== */
-  input.num-fmt, input[type="date"], input[type="month"], input[type="time"] { text-align: left; }
-  input.num-fmt { font-variant-numeric: tabular-nums; letter-spacing: 0.005em; }
+  /* ===== 숫자 입력(콤마·오른쪽 정렬) · 날짜/월 달력 아이콘 ===== */
+  input[type="date"], input[type="month"], input[type="time"] { text-align: left; }
+  input.num-fmt { text-align: right; font-variant-numeric: tabular-nums; letter-spacing: 0.005em; }
   input[type="date"], input[type="month"] { color-scheme: dark; cursor: pointer; }
   input[type="date"]::-webkit-datetime-edit, input[type="month"]::-webkit-datetime-edit { color: var(--text); }
   input[type="date"]::-webkit-calendar-picker-indicator,
@@ -870,7 +873,7 @@
     <div>
       <h1>🏠 서울·경기 40평대 저평가 레이더 <span class="badge" id="date-badge">2026-12-24</span></h1>
       <div class="meta-line" id="meta-line">데이터 불러오는 중...</div>
-      <div class="reflect-row"><span class="reflect-badge" id="last-reflected">최종 반영 2026-12-30 11:18 KST</span></div>
+      <div class="reflect-row"><span class="reflect-badge" id="last-reflected">최종 반영 2026-12-30 11:31 KST</span></div>
     </div>
     <button id="refresh-btn" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;">↻ 새로고침</button>
   </header>
@@ -926,7 +929,7 @@
     <h2>❌ 기존 동탄·오산 후보 재검증 결과 (새 기준 미충족)</h2>
     <div style="overflow-x:auto;">
       <table>
-        <thead><tr><th>단지</th><th>세대수</th><th>사용승인</th><th>판정</th></tr></thead>
+        <thead><tr><th>단지</th><th class="num">세대수</th><th>사용승인</th><th>판정</th></tr></thead>
         <tbody id="ref-body"></tbody>
       </table>
     </div>
@@ -963,13 +966,13 @@
       <summary>📋 시나리오별 트리거 · 반증 조건 &amp; 대표 단지 실거래 비교</summary>
       <div style="overflow-x:auto;margin-top:8px;">
         <table>
-          <thead><tr><th>시나리오</th><th>확률(추정)</th><th>저점 시기·수준</th><th>발생 트리거</th><th>반증 조건</th></tr></thead>
+          <thead><tr><th>시나리오</th><th class="num">확률(추정)</th><th class="num">저점 시기·수준</th><th>발생 트리거</th><th>반증 조건</th></tr></thead>
           <tbody id="fc-scenario-tbody"></tbody>
         </table>
       </div>
       <div style="overflow-x:auto;margin-top:12px;">
         <table>
-          <thead><tr><th>동탄 대표 단지</th><th>21~22 고점</th><th>저점</th><th>최근(26-12)</th><th>비고</th></tr></thead>
+          <thead><tr><th>동탄 대표 단지</th><th class="num">21~22 고점</th><th class="num">저점</th><th class="num">최근(26-12)</th><th>비고</th></tr></thead>
           <tbody id="fc-bench-tbody"></tbody>
         </table>
       </div>
@@ -1610,7 +1613,7 @@ function render() {
   (d.reference_complexes_check || []).forEach(rc => {
     rb.appendChild(el('tr', {}, [
       el('td', {}, [rc.name]),
-      el('td', {}, [rc.households ? `${Number(rc.households).toLocaleString('ko-KR')}세대` : '—']),
+      el('td', { class: 'num' }, [rc.households ? `${Number(rc.households).toLocaleString('ko-KR')}세대` : '—']),
       el('td', {}, [rc.approval_date || '—']),
       el('td', { class: 'miss' }, [rc.verdict || '—']),
     ]));
@@ -1622,9 +1625,10 @@ function render() {
   (d.caveats || []).forEach(cv => cl.appendChild(el('li', {}, [cv])));
   const scannedRegions = (d.sweep?.direct_region_select_with_full_filters || []).map(r => `${r.region}(${r.result})`).join(' · ');
   document.getElementById('sweep-note').textContent = scannedRegions ? `스캔 결과: ${scannedRegions}` : '';
-  renderForecast();
-  if (d.cheongyak) renderCheongyak();
-  if (d.auction_listings) renderAuctionListings();
+  /* 한 섹션의 오류가 다른 탭 렌더를 막지 않도록 각각 분리 실행 */
+  try { renderForecast(); } catch (err) { console.error('[apt] renderForecast 오류', err); }
+  try { if (d.cheongyak) renderCheongyak(); } catch (err) { console.error('[apt] renderCheongyak 오류', err); }
+  try { if (d.auction_listings) renderAuctionListings(); } catch (err) { console.error('[apt] renderAuctionListings 오류', err); }
 }
 
 /* ===== Dongtan Forecast Chart (Zero-dependency SVG) ===== */
@@ -1703,8 +1707,8 @@ function renderForecast() {
     const invs = (sc.invalidations || []).slice(0, 1).join(' · ');
     stb.appendChild(el('tr', {}, [
       el('td', { style: `font-weight:700;color:${FC_META[key].color};white-space:nowrap;` }, [sc.label]),
-      el('td', { style: 'white-space:nowrap;' }, [`${sc.prob_pct}%`]),
-      el('td', { style: 'white-space:nowrap;' }, [`${minPt.quarter} · ${minPt.implied_price_eok_from_8_5.toFixed(2)}억 (${(minPt.index_2026Q4_100 - 100).toFixed(1)}%)`]),
+      el('td', { class: 'num', style: 'white-space:nowrap;' }, [`${sc.prob_pct}%`]),
+      el('td', { class: 'num', style: 'white-space:nowrap;' }, [`${minPt.quarter} · ${minPt.implied_price_eok_from_8_5.toFixed(2)}억 (${(minPt.index_2026Q4_100 - 100).toFixed(1)}%)`]),
       el('td', {}, [trigs]),
       el('td', { style: 'color:#94a3b8;' }, [invs]),
     ]));
@@ -1716,9 +1720,9 @@ function renderForecast() {
   (df.benchmark_complexes || []).forEach(bc => {
     btb.appendChild(el('tr', {}, [
       el('td', { style: 'font-weight:600;' }, [bc.name]),
-      el('td', {}, [bc.peak]),
-      el('td', {}, [bc.trough]),
-      el('td', { style: 'color:var(--deal);font-weight:600;' }, [bc.now]),
+      el('td', { class: 'num' }, [bc.peak]),
+      el('td', { class: 'num' }, [bc.trough]),
+      el('td', { class: 'num', style: 'color:var(--deal);font-weight:600;' }, [bc.now]),
       el('td', { style: 'color:#94a3b8;' }, [bc.note]),
     ]));
   });
@@ -2962,26 +2966,82 @@ function initAuctionListings() {
 initAuctionListings();
 
 function getSeed() {
-  const n = document.getElementById('seed');
-  return n ? JSON.parse(n.textContent) : null;
+  try {
+    const n = document.getElementById('seed');
+    return n ? JSON.parse(n.textContent) : null;
+  } catch (err) {
+    console.error('[apt] 내장 seed JSON을 읽지 못했습니다', err);
+    return null;
+  }
+}
+
+/* data.json 응답 검증 — 로그인 페이지 HTML·오류 JSON 등 잘못된 응답은 데이터로 쓰지 않는다 */
+function isValidAptData(d) {
+  return !!(d && typeof d === 'object' && !Array.isArray(d) && Array.isArray(d.complexes) && d.complexes.length > 0);
+}
+
+/* 한 섹션이 실패해도 나머지 섹션은 반드시 그려지도록 render()를 감싼다 */
+function renderSafe() {
+  if (!RAW) return;
+  try {
+    render();
+  } catch (err) {
+    console.error('[apt] render 오류', err);
+    try { renderForecast(); } catch (e) { console.error('[apt] renderForecast 오류', e); }
+    try { if (RAW.cheongyak) renderCheongyak(); } catch (e) { console.error('[apt] renderCheongyak 오류', e); }
+    try { if (RAW.auction_listings) renderAuctionListings(); } catch (e) { console.error('[apt] renderAuctionListings 오류', e); }
+  }
+}
+
+async function fetchDataJson() {
+  const ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 6000) : null;
+  try {
+    const res = await fetch('data.json?ts=' + Date.now(), {
+      cache: 'no-store',
+      headers: { 'Accept': 'application/json' },
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const ct = String(res.headers.get('content-type') || '').toLowerCase();
+    const data = await res.json();
+    if (!isValidAptData(data)) throw new Error('데이터 형식이 올바르지 않음' + (ct ? ' (' + ct + ')' : ''));
+    return data;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 async function loadData() {
   try {
-    const res = await fetch('data.json', { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    RAW = await res.json();
-    render();
+    const data = await fetchDataJson();
+    RAW = data;
+    renderSafe();
     return;
   } catch (err) {
-    const seed = getSeed();
-    if (seed) { RAW = seed; render(); return; }
-    document.getElementById('meta-line').textContent = '데이터 로드 오류: ' + err.message;
+    console.warn('[apt] data.json 최신 데이터를 불러오지 못해 내장 seed 데이터를 표시합니다: ' + (err && err.message ? err.message : err));
+    if (!RAW) {
+      const seed = getSeed();
+      if (seed) { RAW = seed; renderSafe(); return; }
+      document.getElementById('meta-line').textContent = '데이터 로드 오류: ' + (err && err.message ? err.message : err);
+    }
   }
 }
 
+/* [핵심] 화면을 열자마자 내장 seed로 즉시 그린다.
+   - data.json 요청이 늦어지거나 실패·리다이렉트(Cloudflare Access 로그인 HTML 등)를 받아도
+     매매 레이더 · 동탄 예측 · 청약 공고 탭이 빈 화면으로 남지 않는다.
+   - 이어서 data.json을 받아오면 최신 데이터로 다시 그린다. */
+(function bootApt() {
+  const seed = getSeed();
+  if (isValidAptData(seed)) {
+    RAW = seed;
+    renderSafe();
+  }
+  loadData();
+})();
+
 document.getElementById('refresh-btn').addEventListener('click', () => loadData());
-loadData();
 </script>
 <script>
 /* ===== 우리집 관리비 (아파트아이 스타일 · 100% 브라우저 로컬 · 서버/GitHub 저장 없음) ===== */
@@ -3800,7 +3860,7 @@ loadData();
       var ok = sp === bill.prevTotal && sc === bill.total && sd === bill.delta;
       foot.innerHTML = '<tr><td>합계 <span class="hf-mini">' + items.length + '개 항목</span></td>'
         + '<td class="num" data-label="전월">' + esc(fmt(sp)) + '</td><td class="num" data-label="당월">' + esc(fmt(sc)) + '</td><td class="num" data-label="증감">' + esc(signedWon(sd)) + '</td>'
-        + '<td class="num"><span class="hf-verify' + (ok ? '' : ' bad') + '">' + (ok ? '검증 ✓' : '⚠ 불일치') + '</span></td></tr>';
+        + '<td><span class="hf-verify' + (ok ? '' : ' bad') + '">' + (ok ? '검증 ✓' : '⚠ 불일치') + '</span></td></tr>';
     }
     var cnt = $('hf-items-count');
     if (cnt) cnt.textContent = items.length + '개 항목' + (q ? ' · 검색 ' + rows.length + '개' : '');
