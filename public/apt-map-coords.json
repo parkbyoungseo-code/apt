@@ -1,0 +1,461 @@
+{
+ "schema_version": 1,
+ "id": "apt-map-coords",
+ "generated_at": "2026-12-31",
+ "description": "apt 저평가 지도용 단지 좌표(18곳: 매매 레이더 10 + 동탄1·2 급매 8, 경매·상가 제외). 가격·평형·실거래 괴리는 data.json의 radar_integrated_insight.comparison에서 id로 결합한다.",
+ "anchor": {
+  "id": "gtx-dongtan",
+  "name": "GTX-A 동탄역",
+  "lat": 37.2003594,
+  "lon": 127.0955764,
+  "source": "OpenStreetMap node/5535381367 (동탄역, railway=station)",
+  "url": "https://www.openstreetmap.org/node/5535381367"
+ },
+ "coordinate_policy": "가짜 좌표 없음. 모든 단지 좌표는 공개 페이지(apt.wiki 단지 위치 좌표)에서 확보하고 OpenStreetMap(Nominatim/Overpass) 폴리곤·건물·도로명주소와 교차확인했다. 좌표 미확인 단지는 이번 18곳 중 0곳(18/18 확인).",
+ "sources": [
+  {
+   "name": "apt.wiki 단지 페이지 (좌표 JSON)",
+   "license": "공개 웹페이지(단지 위치 표시용 좌표)",
+   "note": "각 단지 페이지에 latitude·longitude 포함"
+  },
+  {
+   "name": "OpenStreetMap (Nominatim·Overpass API)",
+   "license": "ODbL 1.0 © OpenStreetMap contributors",
+   "note": "교차확인용. 요청 간 1초 이상 간격, 1회성 조회"
+  }
+ ],
+ "items": [
+  {
+   "id": "deal-01",
+   "kind": "deal",
+   "name": "파주한양수자인리버팰리스",
+   "lat": 37.865648,
+   "lon": 126.773764,
+   "dist_gtx_km": 79.2,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "파주한양수자인리버팰리스",
+    "lat": 37.865648,
+    "lon": 126.773764,
+    "url": "https://apt.wiki/wiki/%ED%8C%8C%EC%A3%BC%ED%95%9C%EC%96%91%EC%88%98%EC%9E%90%EC%9D%B8%EB%A6%AC%EB%B2%84%ED%8C%B0%EB%A6%AC%EC%8A%A4"
+   },
+   "osm": {
+    "ref": "way/1051232393",
+    "lat": 37.865554,
+    "lon": 126.773929,
+    "match": "파주한양수자인리버팰리스아파트 (landuse=residential, 당동1로 52)",
+    "delta_km": 0.018
+   },
+   "osm_delta_km": 0.018
+  },
+  {
+   "id": "deal-02",
+   "kind": "deal",
+   "name": "평택장안마을코오롱하늘채",
+   "lat": 37.059074,
+   "lon": 127.079055,
+   "dist_gtx_km": 15.8,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "평택장안마을코오롱하늘채",
+    "lat": 37.059074,
+    "lon": 127.079055,
+    "url": "https://apt.wiki/wiki/%ED%8F%89%ED%83%9D%EC%9E%A5%EC%95%88%EB%A7%88%EC%9D%84%EC%BD%94%EC%98%A4%EB%A1%B1%ED%95%98%EB%8A%98%EC%B1%84"
+   },
+   "osm": {
+    "ref": "way/525276080",
+    "lat": 37.058968,
+    "lon": 127.078958,
+    "match": "평택장안마을코오롱하늘채아파트 (landuse=residential)",
+    "delta_km": 0.015
+   },
+   "osm_delta_km": 0.015
+  },
+  {
+   "id": "deal-03",
+   "kind": "deal",
+   "name": "평택효성해링턴플레이스2단지",
+   "lat": 36.987806,
+   "lon": 127.129172,
+   "dist_gtx_km": 23.8,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "평택효성해링턴플레이스2단지",
+    "lat": 36.987806,
+    "lon": 127.129172,
+    "url": "https://apt.wiki/wiki/%ED%8F%89%ED%83%9D%ED%9A%A8%EC%84%B1%ED%95%B4%EB%A7%81%ED%84%B4%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A42%EB%8B%A8%EC%A7%80"
+   },
+   "osm": {
+    "ref": "way/596148746",
+    "lat": 36.987372,
+    "lon": 127.130184,
+    "match": "평택효성해링턴플레이스2단지 (landuse=residential, 소사3로 22)",
+    "delta_km": 0.102
+   },
+   "osm_delta_km": 0.102
+  },
+  {
+   "id": "deal-04",
+   "kind": "deal",
+   "name": "한강신도시중흥S-클래스파크애비뉴",
+   "lat": 37.651139,
+   "lon": 126.669027,
+   "dist_gtx_km": 62.7,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "한강신도시중흥S-클래스파크애비뉴",
+    "lat": 37.651139,
+    "lon": 126.669027,
+    "url": "https://apt.wiki/wiki/%ED%95%9C%EA%B0%95%EC%8B%A0%EB%8F%84%EC%8B%9C%EC%A4%91%ED%9D%A5S-%ED%81%B4%EB%9E%98%EC%8A%A4%ED%8C%8C%ED%81%AC%EC%95%A0%EB%B9%84%EB%89%B4"
+   },
+   "osm": {
+    "ref": "way/657924299",
+    "lat": 37.651349,
+    "lon": 126.6685073,
+    "match": "중흥S클래스 파크애비뉴 (landuse=residential)",
+    "delta_km": 0.051
+   },
+   "osm_delta_km": 0.051
+  },
+  {
+   "id": "deal-05",
+   "kind": "deal",
+   "name": "중봉마을신안실크밸리",
+   "lat": 37.622096,
+   "lon": 126.696863,
+   "dist_gtx_km": 58.6,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "중봉마을신안실크밸리",
+    "lat": 37.622096,
+    "lon": 126.696863,
+    "url": "https://apt.wiki/wiki/%EC%A4%91%EB%B4%89%EB%A7%88%EC%9D%84%EC%8B%A0%EC%95%88%EC%8B%A4%ED%81%AC%EB%B0%B8%EB%A6%AC"
+   },
+   "osm": {
+    "ref": "way/657924287",
+    "lat": 37.621904,
+    "lon": 126.695309,
+    "match": "중봉마을신안실크밸리3차아파트 (landuse=residential, 감정동 696)",
+    "delta_km": 0.139
+   },
+   "osm_delta_km": 0.139
+  },
+  {
+   "id": "deal-06",
+   "kind": "deal",
+   "name": "e편한세상용인한숲시티6단지",
+   "lat": 37.15459,
+   "lon": 127.174089,
+   "dist_gtx_km": 8.6,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "e편한세상용인한숲시티6단지",
+    "lat": 37.15459,
+    "lon": 127.174089,
+    "url": "https://apt.wiki/wiki/e%ED%8E%B8%ED%95%9C%EC%84%B8%EC%83%81%EC%9A%A9%EC%9D%B8%ED%95%9C%EC%88%B2%EC%8B%9C%ED%8B%B06%EB%8B%A8%EC%A7%80"
+   },
+   "osm": {
+    "ref": "way/704160926",
+    "lat": 37.154669,
+    "lon": 127.173663,
+    "match": "e편한세상한숲시티6단지 (landuse=residential, 한숲로 84)",
+    "delta_km": 0.039
+   },
+   "osm_delta_km": 0.039
+  },
+  {
+   "id": "deal-07",
+   "kind": "deal",
+   "name": "e편한세상용인한숲시티3단지",
+   "lat": 37.159084,
+   "lon": 127.173151,
+   "dist_gtx_km": 8.3,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "e편한세상용인한숲시티3단지",
+    "lat": 37.159084,
+    "lon": 127.173151,
+    "url": "https://apt.wiki/wiki/e%ED%8E%B8%ED%95%9C%EC%84%B8%EC%83%81%EC%9A%A9%EC%9D%B8%ED%95%9C%EC%88%B2%EC%8B%9C%ED%8B%B03%EB%8B%A8%EC%A7%80"
+   },
+   "osm": {
+    "ref": "way/704160922",
+    "lat": 37.159024,
+    "lon": 127.172981,
+    "match": "e편한세상한숲시티3단지 (landuse=residential, 한숲로 123)",
+    "delta_km": 0.016
+   },
+   "osm_delta_km": 0.016
+  },
+  {
+   "id": "deal-08",
+   "kind": "deal",
+   "name": "해솔마을7단지롯데캐슬",
+   "lat": 37.721734,
+   "lon": 126.751481,
+   "dist_gtx_km": 65.4,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "해솔마을7단지롯데캐슬",
+    "lat": 37.721734,
+    "lon": 126.751481,
+    "url": "https://apt.wiki/wiki/%ED%95%B4%EC%86%94%EB%A7%88%EC%9D%847%EB%8B%A8%EC%A7%80%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC"
+   },
+   "osm": {
+    "ref": "way/302749950",
+    "lat": 37.721557,
+    "lon": 126.75129,
+    "match": "해솔마을7단지 롯데캐슬아파트 (landuse=residential)",
+    "delta_km": 0.026
+   },
+   "osm_delta_km": 0.026
+  },
+  {
+   "id": "deal-09",
+   "kind": "deal",
+   "name": "양주옥정신도시디에트르프레스티지",
+   "lat": 37.829552,
+   "lon": 127.089176,
+   "dist_gtx_km": 70.0,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "양주옥정신도시디에트르프레스티지",
+    "lat": 37.829552,
+    "lon": 127.089176,
+    "url": "https://apt.wiki/wiki/%EC%96%91%EC%A3%BC%EC%98%A5%EC%A0%95%EC%8B%A0%EB%8F%84%EC%8B%9C%EB%94%94%EC%97%90%ED%8A%B8%EB%A5%B4%ED%94%84%EB%A0%88%EC%8A%A4%ED%8B%B0%EC%A7%80"
+   },
+   "osm": {
+    "ref": "way/1250822542",
+    "lat": 37.829705,
+    "lon": 127.08945,
+    "match": "옥정디에트르프레스티지아파트 (landuse=residential)",
+    "delta_km": 0.029
+   },
+   "osm_delta_km": 0.029
+  },
+  {
+   "id": "deal-10",
+   "kind": "deal",
+   "name": "한빛마을5단지캐슬앤칸타빌",
+   "lat": 37.715574,
+   "lon": 126.757755,
+   "dist_gtx_km": 64.6,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "한빛마을5단지캐슬앤칸타빌",
+    "lat": 37.715574,
+    "lon": 126.757755,
+    "url": "https://apt.wiki/wiki/%ED%95%9C%EB%B9%9B%EB%A7%88%EC%9D%845%EB%8B%A8%EC%A7%80%EC%BA%90%EC%8A%AC%EC%95%A4%EC%B9%B8%ED%83%80%EB%B9%8C"
+   },
+   "osm": {
+    "ref": "way/302749886",
+    "lat": 37.715275,
+    "lon": 126.756812,
+    "match": "한빛마을5단지 캐슬앤칸타빌아파트 (landuse=residential, 한빛로 70)",
+    "delta_km": 0.089
+   },
+   "osm_delta_km": 0.089
+  },
+  {
+   "id": "urg-01",
+   "kind": "urgent",
+   "name": "서해더블루스페이스(주상복합)",
+   "lat": 37.202297,
+   "lon": 127.07226,
+   "dist_gtx_km": 2.1,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "서해더블루스페이스(주상복합)",
+    "lat": 37.202297,
+    "lon": 127.07226,
+    "url": "https://apt.wiki/wiki/%EC%84%9C%ED%95%B4%EB%8D%94%EB%B8%94%EB%A3%A8%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4(%EC%A3%BC%EC%83%81%EB%B3%B5%ED%95%A9)"
+   },
+   "osm": {
+    "ref": null,
+    "lat": null,
+    "lon": null,
+    "match": "OSM에 단지 폴리곤 없음. 같은 주소(메타폴리스로 47-7, 반송동 93-8) 도로변·인접 건물(메타폴리스로 47-11, way/751468499, 37.202605,127.072179) 약 0.04km 내 — 도로명주소·KB·apt.wiki 주소 일치",
+    "delta_km": null
+   },
+   "osm_delta_km": null
+  },
+  {
+   "id": "urg-03",
+   "kind": "urgent",
+   "name": "동탄나루마을동탄역유보라여울숲2.0",
+   "lat": 37.191703,
+   "lon": 127.078427,
+   "dist_gtx_km": 1.8,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "동탄나루마을동탄역유보라여울숲2.0",
+    "lat": 37.191703,
+    "lon": 127.078427,
+    "url": "https://apt.wiki/wiki/%EB%8F%99%ED%83%84%EB%82%98%EB%A3%A8%EB%A7%88%EC%9D%84%EB%8F%99%ED%83%84%EC%97%AD%EC%9C%A0%EB%B3%B4%EB%9D%BC%EC%97%AC%EC%9A%B8%EC%88%B22.0"
+   },
+   "osm": {
+    "ref": "way/491463300",
+    "lat": 37.191489,
+    "lon": 127.078051,
+    "match": "동탄나루마을동탄역유보라여울숲2.0아파트 (landuse=residential, 동탄나루로 55)",
+    "delta_km": 0.041
+   },
+   "osm_delta_km": 0.041
+  },
+  {
+   "id": "urg-04",
+   "kind": "urgent",
+   "name": "동탄위버폴리스(주상복합)",
+   "lat": 37.204582,
+   "lon": 127.071725,
+   "dist_gtx_km": 2.2,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "동탄위버폴리스(주상복합)",
+    "lat": 37.204582,
+    "lon": 127.071725,
+    "url": "https://apt.wiki/wiki/%EB%8F%99%ED%83%84%EC%9C%84%EB%B2%84%ED%8F%B4%EB%A6%AC%EC%8A%A4%28%EC%A3%BC%EC%83%81%EB%B3%B5%ED%95%A9%29"
+   },
+   "osm": {
+    "ref": "way/1097954646",
+    "lat": 37.20471,
+    "lon": 127.072072,
+    "match": "동탄위버폴리스아파트 (building=apartments, 동탄지성로 17)",
+    "delta_km": 0.034
+   },
+   "osm_delta_km": 0.034
+  },
+  {
+   "id": "urg-09",
+   "kind": "urgent",
+   "name": "중흥에스클래스더테라스리버파크3차",
+   "lat": 37.184968,
+   "lon": 127.084802,
+   "dist_gtx_km": 2.0,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "중흥에스클래스더테라스리버파크3차",
+    "lat": 37.184968,
+    "lon": 127.084802,
+    "url": "https://apt.wiki/wiki/%EC%A4%91%ED%9D%A5%EC%97%90%EC%8A%A4%ED%81%B4%EB%9E%98%EC%8A%A4%EB%8D%94%ED%85%8C%EB%9D%BC%EC%8A%A4%EB%A6%AC%EB%B2%84%ED%8C%8C%ED%81%AC3%EC%B0%A8"
+   },
+   "osm": {
+    "ref": "way/1271634565",
+    "lat": 37.184646,
+    "lon": 127.085371,
+    "match": "중흥S클래스더테라스리버파크3차 (landuse=residential)",
+    "delta_km": 0.062
+   },
+   "osm_delta_km": 0.062
+  },
+  {
+   "id": "urg-10",
+   "kind": "urgent",
+   "name": "동탄역롯데캐슬알바트로스",
+   "lat": 37.195654,
+   "lon": 127.113162,
+   "dist_gtx_km": 1.6,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "동탄역롯데캐슬알바트로스",
+    "lat": 37.195654,
+    "lon": 127.113162,
+    "url": "https://apt.wiki/wiki/%EB%8F%99%ED%83%84%EC%97%AD%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%EC%95%8C%EB%B0%94%ED%8A%B8%EB%A1%9C%EC%8A%A4"
+   },
+   "osm": {
+    "ref": "way/495716654",
+    "lat": 37.1957671,
+    "lon": 127.113213,
+    "match": "롯데캐슬 알바트로스 (landuse=residential, 청계동 53)",
+    "delta_km": 0.013
+   },
+   "osm_delta_km": 0.013
+  },
+  {
+   "id": "urg-12",
+   "kind": "urgent",
+   "name": "동탄역신안인스빌리베라",
+   "lat": 37.194257,
+   "lon": 127.117977,
+   "dist_gtx_km": 2.1,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "동탄역신안인스빌리베라",
+    "lat": 37.194257,
+    "lon": 127.117977,
+    "url": "https://apt.wiki/wiki/%EB%8F%99%ED%83%84%EC%97%AD%EC%8B%A0%EC%95%88%EC%9D%B8%EC%8A%A4%EB%B9%8C%EB%A6%AC%EB%B2%A0%EB%9D%BC"
+   },
+   "osm": {
+    "ref": "way/520725749",
+    "lat": 37.194025,
+    "lon": 127.117915,
+    "match": "신안인스빌 리베라1차 (landuse=residential) — apt.wiki의 동탄역신안인스빌리베라(913세대·청계동 545)와 일치",
+    "delta_km": 0.026
+   },
+   "osm_delta_km": 0.026
+  },
+  {
+   "id": "urg-13",
+   "kind": "urgent",
+   "name": "동탄2신도시호반베르디움33차",
+   "lat": 37.157447,
+   "lon": 127.11185,
+   "dist_gtx_km": 5.0,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "동탄2신도시호반베르디움33차",
+    "lat": 37.157447,
+    "lon": 127.11185,
+    "url": "https://apt.wiki/wiki/%EB%8F%99%ED%83%842%EC%8B%A0%EB%8F%84%EC%8B%9C%ED%98%B8%EB%B0%98%EB%B2%A0%EB%A5%B4%EB%94%94%EC%9B%8033%EC%B0%A8"
+   },
+   "osm": {
+    "ref": "way/614136547",
+    "lat": 37.157643,
+    "lon": 127.112356,
+    "match": "동탄2호반베르디움 6차 (landuse=residential) — 별칭 호반베르디움33단지/33차, 동탄대로4다길 78",
+    "delta_km": 0.05
+   },
+   "osm_delta_km": 0.05
+  },
+  {
+   "id": "urg-15",
+   "kind": "urgent",
+   "name": "동탄금강펜테리움센트럴파크Ⅳ",
+   "lat": 37.190263,
+   "lon": 127.12861,
+   "dist_gtx_km": 3.1,
+   "coord_status": "확인",
+   "coord_source": "apt.wiki 단지 위치 좌표 + OpenStreetMap 교차확인",
+   "aptwiki": {
+    "name": "동탄금강펜테리움센트럴파크Ⅳ",
+    "lat": 37.190263,
+    "lon": 127.12861,
+    "url": "https://apt.wiki/wiki/%EB%8F%99%ED%83%84%EA%B8%88%EA%B0%95%ED%8E%9C%ED%85%8C%EB%A6%AC%EC%9B%80%EC%84%BC%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%E2%85%A3"
+   },
+   "osm": {
+    "ref": "way/614136534",
+    "lat": 37.189959,
+    "lon": 127.128794,
+    "match": "금강4차 (landuse=residential) — 동탄순환대로20길 45(목동 479) 건물군과 인접",
+    "delta_km": 0.038
+   },
+   "osm_delta_km": 0.038
+  }
+ ]
+}
