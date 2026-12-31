@@ -2,7 +2,7 @@
  "schema_version": 1,
  "id": "apt-map-coords",
  "generated_at": "2026-12-31",
- "description": "apt 저평가 지도용 단지 좌표(18곳: 매매 레이더 10 + 동탄1·2 급매 8, 경매·상가 제외). 가격·평형·실거래 괴리는 data.json의 radar_integrated_insight.comparison에서 id로 결합한다.",
+ "description": "apt 저평가 지도용 단지 좌표(18곳: 매매 레이더 10 + 동탄1·2 급매 8, 경매·상가 제외). 가격·평형·실거래 괴리는 data.json의 radar_integrated_insight.comparison에서 id로 결합한다. 2026-12-31 18:35 KST 추가: 동탄 급매 4곳 GTX-A 동탄역 도보·버스(네이버 버드 2026-12-31 길찾기) · 위버폴리스 최저 호가 7억 교차 확인(직접 확인).",
  "anchor": {
   "id": "gtx-dongtan",
   "name": "GTX-A 동탄역",
@@ -287,7 +287,18 @@
     "match": "OSM에 단지 폴리곤 없음. 같은 주소(메타폴리스로 47-7, 반송동 93-8) 도로변·인접 건물(메타폴리스로 47-11, way/751468499, 37.202605,127.072179) 약 0.04km 내 — 도로명주소·KB·apt.wiki 주소 일치",
     "delta_km": null
    },
-   "osm_delta_km": null
+   "osm_delta_km": null,
+   "gtx_transit": {
+    "straight_km": 2.1,
+    "walk_min": 51,
+    "bus_min": 24,
+    "bus_no": "208",
+    "bus_from": "복합문화센터",
+    "bus_to_side": "서측",
+    "condition": "급매·세 안고(2027.10 입주)",
+    "note": "",
+    "source": "네이버 버드(2026-12-31 길찾기) · 실거래 신고 시차 유의"
+   }
   },
   {
    "id": "urg-03",
@@ -311,7 +322,18 @@
     "match": "동탄나루마을동탄역유보라여울숲2.0아파트 (landuse=residential, 동탄나루로 55)",
     "delta_km": 0.041
    },
-   "osm_delta_km": 0.041
+   "osm_delta_km": 0.041,
+   "gtx_transit": {
+    "straight_km": 1.8,
+    "walk_min": 42,
+    "bus_min": 23,
+    "bus_no": "17",
+    "bus_from": "반송고",
+    "bus_to_side": "동측",
+    "condition": "비확장·2027/3/31 입주",
+    "note": "위 조건은 버드가 지목한 10억 매물(2671394759 · 141㎡ · 16/30층 · 비확장 · 2027-03-31 입주 · 방4/욕2) 기준 — 매물 페이지 직접 확인 2026-12-31. 이 카드의 10억 7,000 급매(거실확장·즉시입주 협의)와는 다른 매물",
+    "source": "네이버 버드(2026-12-31 길찾기) · 실거래 신고 시차 유의"
+   }
   },
   {
    "id": "urg-04",
@@ -335,7 +357,26 @@
     "match": "동탄위버폴리스아파트 (building=apartments, 동탄지성로 17)",
     "delta_km": 0.034
    },
-   "osm_delta_km": 0.034
+   "osm_delta_km": 0.034,
+   "gtx_transit": {
+    "straight_km": 2.2,
+    "walk_min": 47,
+    "bus_min": 20,
+    "bus_no": "208",
+    "bus_from": "동탄파라곤",
+    "bus_to_side": "서측",
+    "condition": "저층·전세갱신권(2028.06 입주)",
+    "note": "단지 최저 호가 7억(저층 1~13/41층·북향·세안고·전세 갱신권 사용 → 2028년 6월 중순 입주 협의) — 당장 실거주 불가 · 매물 페이지 직접 확인 2026-12-31 (아래 ‘최저 호가 교차 확인’)",
+    "source": "네이버 버드(2026-12-31 길찾기) · 실거래 신고 시차 유의"
+   },
+   "lowest_listing_check": {
+    "verified": true,
+    "price_text": "7억",
+    "recent_trade_text": "7억 2,000 (2026-11-07 · 38층)",
+    "diff_text": "-2,000만 (-2.8%)",
+    "risk": "저층 1~13/41층·북향·세안고·전세 갱신권 사용 → 2028년 6월 중순 입주 협의 (당장 실거주 불가)",
+    "source": "fin.land.naver.com 2669926331·2669343670 직접 확인 2026-12-31"
+   }
   },
   {
    "id": "urg-09",
@@ -383,7 +424,18 @@
     "match": "롯데캐슬 알바트로스 (landuse=residential, 청계동 53)",
     "delta_km": 0.013
    },
-   "osm_delta_km": 0.013
+   "osm_delta_km": 0.013,
+   "gtx_transit": {
+    "straight_km": 1.6,
+    "walk_min": 34,
+    "bus_min": 20,
+    "bus_no": "18",
+    "bus_from": "호반베르디움·롯데캐슬",
+    "bus_to_side": "동측",
+    "condition": "급매·즉시입주",
+    "note": "참고: 12.1억 매물(2671414281 · 131A㎡ · 공급 131.11㎡ = 39.66평)은 40평대(132~165㎡) 비교에서 제외 — 매물 페이지 직접 확인 2026-12-31",
+    "source": "네이버 버드(2026-12-31 길찾기) · 실거래 신고 시차 유의"
+   }
   },
   {
    "id": "urg-12",
@@ -457,5 +509,7 @@
    },
    "osm_delta_km": 0.038
   }
- ]
+ ],
+ "transit_source": "네이버 버드(2026-12-31 길찾기) · 실거래 신고 시차 유의",
+ "transit_note": "GTX-A 동탄역 도보·버스 시간은 동탄1·2 급매 4곳(urg-10·urg-04·urg-03·urg-01)만 네이버 버드(2026-12-31 길찾기) 보고값 · 버스 시간은 도보 포함"
 }
