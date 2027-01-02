@@ -1562,6 +1562,18 @@
     #main-nav button[data-view="map"]:not(:disabled):not(.is-done):not(.is-fail):active,
     #main-nav button[data-view="map"]:not(:disabled):not(.is-done):not(.is-fail).is-pressing{scale:none;filter:none;opacity:.85;}
   }
+  /* ✨ ↻ 새로고침 버튼 눌림·로딩 완료 효과(2027-01-02) — 저평가 지도 버튼·radar 새로고침과 동일한 촉각 피드백 */
+  #refresh-btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;white-space:nowrap;box-shadow:0 2px 6px rgba(3,7,16,.35);transition:scale 90ms ease,box-shadow 90ms ease,filter 90ms ease,background-color .15s ease,border-color .15s ease,color .15s ease;}
+  #refresh-btn:not(:disabled):not(.is-done):not(.is-fail):active,
+  #refresh-btn:not(:disabled):not(.is-done):not(.is-fail).is-pressing{scale:.96;filter:brightness(.96);box-shadow:0 1px 3px rgba(3,7,16,.45);}
+  #refresh-btn.is-busy{cursor:progress;border-color:rgba(56,189,248,.55);background:#102539;color:var(--accent);}
+  #refresh-btn.is-done{border-color:rgba(52,211,153,.62);background:#12302c;color:#d4f7f2;scale:none;filter:none;}
+  #refresh-btn.is-fail{border-color:rgba(251,113,133,.58);background:#3a1f28;color:#ffc9c4;scale:none;filter:none;}
+  @media (prefers-reduced-motion: reduce){
+    #refresh-btn{transition:background-color .15s ease,border-color .15s ease,color .15s ease;}
+    #refresh-btn:not(:disabled):not(.is-done):not(.is-fail):active,
+    #refresh-btn:not(:disabled):not(.is-done):not(.is-fail).is-pressing{scale:none;filter:none;opacity:.85;}
+  }
 </style>
 </head>
 <body>
@@ -1572,7 +1584,7 @@
       <div class="meta-line" id="meta-line">데이터 불러오는 중...</div>
       <div class="reflect-row"><span class="reflect-badge" id="last-reflected">최종 반영 2027-01-02 07:36 KST</span><span class="reflect-badge filter-off" id="room-filter-badge" title="방 3개 이하 또는 화장실 1개 이하 주거용 물건 제외">🚫 방3·화1 제외 적용 · 17건 제외</span></div>
     </div>
-    <button id="refresh-btn" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;">↻ 새로고침</button>
+    <button id="refresh-btn">↻ 새로고침</button>
   </header>
 
   <nav class="main-nav" id="main-nav" role="tablist" aria-label="화면 메뉴">
@@ -5513,15 +5525,19 @@ async function loadData() {
     const data = await fetchDataJson();
     RAW = data;
     renderSafe();
-    return;
+    return true;
   } catch (err) {
     console.warn('[apt] data.json 최신 데이터를 불러오지 못해 내장 seed 데이터를 표시합니다: ' + (err && err.message ? err.message : err));
-    if (RAW) document.getElementById('last-reflected').textContent += ' · 기존 데이터';
+    if (RAW) {
+      const lr = document.getElementById('last-reflected');
+      if (lr && !/· 기존 데이터/.test(lr.textContent)) lr.textContent += ' · 기존 데이터';
+    }
     if (!RAW) {
       const seed = getSeed();
-      if (seed) { RAW = seed; renderSafe(); document.getElementById('last-reflected').textContent += ' · 내장본'; return; }
+      if (seed) { RAW = seed; renderSafe(); document.getElementById('last-reflected').textContent += ' · 내장본'; return false; }
       document.getElementById('meta-line').textContent = '데이터 로드 오류: ' + (err && err.message ? err.message : err);
     }
+    return false;
   }
 }
 
@@ -5539,7 +5555,71 @@ async function loadData() {
   mpLoadCoords();
 })();
 
-document.getElementById('refresh-btn').addEventListener('click', () => loadData());
+/* ✨ ↻ 새로고침 버튼 — 실제 data.json 재조회 완료 기준 + 눌림·완료·실패 상태 전환 (저평가 지도 버튼·radar 새로고침과 동일 UX) */
+(function bindRefreshBtnFeedback() {
+  const btn = document.getElementById('refresh-btn');
+  if (!btn) return;
+  const LABEL_HTML = btn.innerHTML;
+  const BUSY_TEXT = '⏳ 새로고침 중…', DONE_TEXT = '✓ 최신 반영됨', FAIL_TEXT = '⚠️ 일부 실패';
+  const MIN_BUSY_MS = 350, DONE_MS = 900, FAIL_MS = 1400, PRESS_MS = 140;
+  let busy = false, pressTimer = 0, downAt = 0;
+
+  function pressClear() { if (pressTimer) { clearTimeout(pressTimer); pressTimer = 0; } btn.classList.remove('is-pressing'); }
+  function pressRelease() { const left = Math.max(0, PRESS_MS - (performance.now() - downAt)); if (pressTimer) clearTimeout(pressTimer); pressTimer = setTimeout(pressClear, left); }
+  btn.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (btn.disabled || btn.getAttribute('aria-disabled') === 'true') return;
+    if (pressTimer) { clearTimeout(pressTimer); pressTimer = 0; }
+    downAt = performance.now(); btn.classList.add('is-pressing');
+  }, { passive: true });
+  btn.addEventListener('pointerup', pressRelease, { passive: true });
+  btn.addEventListener('pointercancel', pressClear, { passive: true });
+  btn.addEventListener('pointerleave', function () { if (btn.classList.contains('is-pressing')) pressRelease(); }, { passive: true });
+  window.addEventListener('blur', pressClear);
+
+  function measureLabelW(txt) {
+    try {
+      const cs = getComputedStyle(btn);
+      const s = document.createElement('span');
+      s.textContent = txt;
+      s.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;white-space:nowrap;top:-9999px;left:-9999px;box-sizing:' + cs.boxSizing + ';font:' + cs.font + ';font-weight:' + cs.fontWeight + ';letter-spacing:' + cs.letterSpacing + ';padding:' + cs.padding + ';border:' + cs.border + ';';
+      document.body.appendChild(s);
+      const w = Math.ceil(s.getBoundingClientRect().width);
+      s.remove();
+      return w;
+    } catch (e) { return 0; }
+  }
+
+  async function run() {
+    if (busy) return;
+    busy = true;
+    try {
+      const baseW = Math.ceil(btn.getBoundingClientRect().width);
+      const lockW = Math.max(baseW, measureLabelW(BUSY_TEXT), measureLabelW(DONE_TEXT), measureLabelW(FAIL_TEXT));
+      btn.classList.remove('is-done', 'is-fail');
+      btn.classList.add('is-busy');
+      btn.setAttribute('aria-busy', 'true');
+      if (lockW > 0) btn.style.minWidth = lockW + 'px';
+      btn.textContent = BUSY_TEXT;
+      const started = performance.now();
+      const ok = await loadData();
+      const left = MIN_BUSY_MS - (performance.now() - started);
+      if (left > 0) await new Promise(function (r) { setTimeout(r, left); });
+      btn.classList.remove('is-busy');
+      btn.removeAttribute('aria-busy');
+      btn.classList.add(ok ? 'is-done' : 'is-fail');
+      btn.textContent = ok ? DONE_TEXT : FAIL_TEXT;
+      await new Promise(function (r) { setTimeout(r, ok ? DONE_MS : FAIL_MS); });
+    } finally {
+      btn.classList.remove('is-busy', 'is-done', 'is-fail');
+      btn.removeAttribute('aria-busy');
+      btn.style.minWidth = '';
+      btn.innerHTML = LABEL_HTML;
+      busy = false;
+    }
+  }
+  btn.addEventListener('click', run);
+})();
 </script>
 <script>
 /* ===== 우리집 관리비 (아파트아이 스타일 · 100% 브라우저 로컬 · 서버/GitHub 저장 없음) ===== */
