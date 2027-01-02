@@ -1550,6 +1550,18 @@
     .mp-legend { font-size: 11px; gap: 4px 10px; }
     .mp-pop { min-width: 180px; max-width: 250px; }
   }
+  /* ✨ 🗺️ 저평가 지도 탭 버튼 눌림·로딩 완료 효과(2027-01-02) — radar ↻ 새로고침과 동일한 촉각 피드백 */
+  #main-nav button[data-view="map"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation;white-space:nowrap;justify-content:center;box-shadow:0 2px 6px rgba(3,7,16,.35);transition:scale 90ms ease,box-shadow 90ms ease,filter 90ms ease,background-color .15s ease,border-color .15s ease,color .15s ease;}
+  #main-nav button[data-view="map"]:not(:disabled):not(.is-done):not(.is-fail):active,
+  #main-nav button[data-view="map"]:not(:disabled):not(.is-done):not(.is-fail).is-pressing{scale:.96;filter:brightness(.96);box-shadow:0 1px 3px rgba(3,7,16,.45);}
+  #main-nav button[data-view="map"].is-busy{cursor:progress;border-color:rgba(56,189,248,.55);background:#102539;color:var(--accent);}
+  #main-nav button[data-view="map"].is-done{border-color:rgba(52,211,153,.62);background:#12302c;color:#d4f7f2;scale:none;filter:none;}
+  #main-nav button[data-view="map"].is-fail{border-color:rgba(251,113,133,.58);background:#3a1f28;color:#ffc9c4;scale:none;filter:none;}
+  @media (prefers-reduced-motion: reduce){
+    #main-nav button[data-view="map"]{transition:background-color .15s ease,border-color .15s ease,color .15s ease;}
+    #main-nav button[data-view="map"]:not(:disabled):not(.is-done):not(.is-fail):active,
+    #main-nav button[data-view="map"]:not(:disabled):not(.is-done):not(.is-fail).is-pressing{scale:none;filter:none;opacity:.85;}
+  }
 </style>
 </head>
 <body>
@@ -5338,24 +5350,113 @@ function mpOnDataUpdated() {
   mpEntries = mpBuildEntries();
   if (curView === 'map') renderMapPreview();
 }
-async function mpLoadCoords() {
-  if (MP_COORDS || mpCoordsLoading) return;
+let mpCoordsOk = null;      // null=미시도 · true=성공 · false=실패(다음 클릭 때 재시도)
+let mpCoordsPromise = null; // 진행 중 요청을 공유해 중복 fetch를 막는다
+function mpLoadCoords() {
+  if (mpCoordsPromise) return mpCoordsPromise;
+  if (MP_COORDS && mpCoordsOk !== false) return Promise.resolve(true);
   mpCoordsLoading = true;
-  try {
-    const res = await fetch('apt-map-coords.json?ts=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const d = await res.json();
-    if (!d || !Array.isArray(d.items)) throw new Error('좌표 데이터 형식 오류');
-    MP_COORDS = d;
-  } catch (err) {
-    console.warn('[apt-map] 좌표 파일을 불러오지 못했습니다: ' + (err && err.message ? err.message : err));
-    MP_COORDS = { generated_at: '', anchor: { lat: 37.2003594, lon: 127.0955764, name: 'GTX-A 동탄역' }, items: [] };
-  } finally {
-    mpCoordsLoading = false;
-  }
-  mpEntries = mpBuildEntries();
-  if (curView === 'map') renderMapPreview();
+  mpCoordsPromise = (async function () {
+    let ok = false;
+    try {
+      const res = await fetch('apt-map-coords.json?ts=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const d = await res.json();
+      if (!d || !Array.isArray(d.items)) throw new Error('좌표 데이터 형식 오류');
+      MP_COORDS = d; mpCoordsOk = true; ok = true;
+    } catch (err) {
+      console.warn('[apt-map] 좌표 파일을 불러오지 못했습니다: ' + (err && err.message ? err.message : err));
+      mpCoordsOk = false;
+      if (!MP_COORDS) MP_COORDS = { generated_at: '', anchor: { lat: 37.2003594, lon: 127.0955764, name: 'GTX-A 동탄역' }, items: [] };
+    } finally {
+      mpCoordsLoading = false; mpCoordsPromise = null;
+    }
+    mpEntries = mpBuildEntries();
+    if (curView === 'map') renderMapPreview();
+    return ok;
+  })();
+  return mpCoordsPromise;
 }
+
+/* ✨ 🗺️ 저평가 지도 탭 버튼 — 실제 좌표·지도 초기화 완료 기준 + 눌림·완료·실패 상태 전환 (radar ↻ 새로고침과 동일 UX) */
+(function bindMapTabFeedback() {
+  const btn = document.querySelector('#main-nav button[data-view="map"]');
+  if (!btn) return;
+  const LABEL_HTML = btn.innerHTML;
+  const MIN_BUSY_MS = 350, DONE_MS = 900, FAIL_MS = 1400, MAP_LOAD_WAIT_MS = 5000, PRESS_MS = 140;
+  let busy = false, pressTimer = 0, downAt = 0;
+
+  function pressClear() { if (pressTimer) { clearTimeout(pressTimer); pressTimer = 0; } btn.classList.remove('is-pressing'); }
+  function pressRelease() { const left = Math.max(0, PRESS_MS - (performance.now() - downAt)); if (pressTimer) clearTimeout(pressTimer); pressTimer = setTimeout(pressClear, left); }
+  btn.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (btn.disabled || btn.getAttribute('aria-disabled') === 'true') return;
+    if (pressTimer) { clearTimeout(pressTimer); pressTimer = 0; }
+    downAt = performance.now(); btn.classList.add('is-pressing');
+  }, { passive: true });
+  btn.addEventListener('pointerup', pressRelease, { passive: true });
+  btn.addEventListener('pointercancel', pressClear, { passive: true });
+  btn.addEventListener('pointerleave', function () { if (btn.classList.contains('is-pressing')) pressRelease(); }, { passive: true });
+  window.addEventListener('blur', pressClear);
+
+  function waitMapReady() {
+    return new Promise(function (resolve) {
+      if (mpMapReady && mpMap && !mpMapFailed) return resolve(true);
+      if (mpMapFailed || typeof maplibregl === 'undefined') return resolve(false);
+      let done = false;
+      function finish(ok) {
+        if (done) return; done = true;
+        clearTimeout(timer);
+        try { if (mpMap) mpMap.off('load', onLoad); } catch (e) {}
+        resolve(ok);
+      }
+      function onLoad() { finish(true); }
+      const timer = setTimeout(function () { finish(mpMapReady && !!mpMap && !mpMapFailed); }, MAP_LOAD_WAIT_MS);
+      try { if (mpMap) mpMap.once('load', onLoad); } catch (e) { return finish(false); }
+      mpEnsureMap();
+      if (!mpMap && mpMapFailed) finish(false);
+    });
+  }
+
+  async function run() {
+    if (busy) return;
+    busy = true;
+    const baseW = Math.ceil(btn.getBoundingClientRect().width);
+    try {
+      btn.classList.remove('is-done', 'is-fail');
+      btn.classList.add('is-busy');
+      btn.setAttribute('aria-busy', 'true');
+      if (baseW > 0) btn.style.minWidth = baseW + 'px';
+      btn.textContent = '⏳ 지도 불러오는 중…';
+      const started = performance.now();
+      let ok = true;
+      if (!MP_COORDS || mpCoordsOk !== true) ok = await mpLoadCoords();
+      if (ok) {
+        if (curView === 'map') renderMapPreview();
+        ok = await waitMapReady();
+      }
+      if (ok && mpMap) {
+        // 이미 초기화된 지도를 다시 누른 경우에도 실제로 크기를 다시 재고 마커 겹침을 다시 계산한다
+        try { mpMap.resize(); } catch (e) {}
+        try { mpDeclutter(); } catch (e) {}
+      }
+      const left = MIN_BUSY_MS - (performance.now() - started);
+      if (left > 0) await new Promise(function (r) { setTimeout(r, left); });
+      btn.classList.remove('is-busy');
+      btn.removeAttribute('aria-busy');
+      btn.classList.add(ok ? 'is-done' : 'is-fail');
+      btn.textContent = ok ? '✓ 지도 표시됨' : '⚠️ 일부 실패';
+      await new Promise(function (r) { setTimeout(r, ok ? DONE_MS : FAIL_MS); });
+    } finally {
+      btn.classList.remove('is-busy', 'is-done', 'is-fail');
+      btn.removeAttribute('aria-busy');
+      btn.style.minWidth = '';
+      btn.innerHTML = LABEL_HTML;
+      busy = false;
+    }
+  }
+  btn.addEventListener('click', run);
+})();
 
 function getSeed() {
   try {
